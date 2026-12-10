@@ -188,7 +188,7 @@ Purpose: ground an MCQ walkthrough skill that produces an ICP for ZepaPay's cold
 
 ## 7. Compliance flag found in research
 
-- Clay's buying-signals page warns that California's CCPA B2B exemption expired in January 2023, so check jurisdiction rules before signal-based outreach (S4, as relayed in search summary; page text on this point not re-read). ZepaPay targets many jurisdictions; signal-based personalisation using personal data may need legal review. Raise with Atlas, not decided here.
+- Clay's buying-signals page warns that California's CCPA B2B exemption expired in January 2023, so check jurisdiction rules before signal-based outreach (S4, as relayed in search summary; page text on this point not re-read). ZepaPay targets many jurisdictions; signal-based personalisation using personal data may need legal review. Flag for legal review; not decided here.
 
 ## 8. Not found
 
