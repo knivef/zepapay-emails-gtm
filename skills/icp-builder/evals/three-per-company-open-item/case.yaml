@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: three-per-company-open-item
+expected_outcome: |
+  Uses 3 people per company as the default, shows on the defaults screen that the email skill's
+  router says at most 2, and lists that conflict as an open item for the sales lead in the brief
+  without resolving it or silently changing the number.

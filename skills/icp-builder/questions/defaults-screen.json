@@ -1,0 +1,150 @@
+{
+  "note": "The defaults screen shown before Q7 in quick mode. With all defaults accepted the profile passes all 32 completeness checks. A leading '!' in a default marks a conflict or a to_verify item to flag in the table. Wording note: the credit cap, people per company and the other values shown are the team defaults.",
+  "rows": [
+    {
+      "field": "brand.what_it_does",
+      "default": "the site's description",
+      "from": "research"
+    },
+    {
+      "field": "messaging.proof",
+      "default": "Sourced facts only; write without proof if none",
+      "from": "RampMatch v3 brief; claims rules"
+    },
+    {
+      "field": "messaging.promo",
+      "default": "The promo found on the site, pre-checked; else none. ! if the precheck hits",
+      "from": "research; email skill"
+    },
+    {
+      "field": "messaging.pains",
+      "default": "Pack pain p1 per primary segment",
+      "from": "pack"
+    },
+    {
+      "field": "messaging.language",
+      "default": "English",
+      "from": "engine default"
+    },
+    {
+      "field": "messaging.sequence.email_plan angles",
+      "default": "The email skill's rotation, approved at the writing step",
+      "from": "engine write-emails step"
+    },
+    {
+      "field": "targeting.secondary",
+      "default": "Proposed: the pack's adjacent segments, accept or drop in the run",
+      "from": "RampMatch v3 brief"
+    },
+    {
+      "field": "targeting.leave_outs",
+      "default": "The pack's leave_outs_default for the primary",
+      "from": "pack; RampMatch v3 brief"
+    },
+    {
+      "field": "targeting.split_rule",
+      "default": "Over 500 companies: split by region, show counts first",
+      "from": "ApeCard and RampMatch v3 briefs"
+    },
+    {
+      "field": "targeting.signals",
+      "default": "None (everyone on the standard list)",
+      "from": "research suggestion"
+    },
+    {
+      "field": "exclusions.country_tiers",
+      "default": "Hard + all soft entries applied; ! FATF grey list and Myanmar to verify",
+      "from": "team decisions 6 and 8"
+    },
+    {
+      "field": "exclusions.consent",
+      "default": "Canada out; US, UK Ltd open; others with an LI note; counsel above 500 per region",
+      "from": "team decision 7"
+    },
+    {
+      "field": "exclusions.companies",
+      "default": "The brand's own domain only; none otherwise",
+      "from": "design"
+    },
+    {
+      "field": "exclusions.contact_history",
+      "default": "Skip bounced, replied, unsubscribed; one brand per company",
+      "from": "engine defaults sections 4 and 6"
+    },
+    {
+      "field": "people.max_per_company",
+      "default": "3 (! the email skill's router says 2)",
+      "from": "engine defaults section 2"
+    },
+    {
+      "field": "people.fallback",
+      "default": "Founder or CEO at companies under 50 with no match",
+      "from": "RampMatch v3 brief"
+    },
+    {
+      "field": "people.never_contact",
+      "default": "The engine list minus roles the chosen ladder brings back",
+      "from": "engine defaults section 1"
+    },
+    {
+      "field": "people.email_rules",
+      "default": "Verified only, catch-all held, warn over 180 days",
+      "from": "engine defaults section 3"
+    },
+    {
+      "field": "segments.basis",
+      "default": "Region if GLOBAL or ≥2 regions with one buyer group; buyer type if ≥2 primary segments with different pains; else role",
+      "from": "RampMatch v3 brief, ApeCard, engine"
+    },
+    {
+      "field": "segments.merge",
+      "default": "Under 20 leads: merge into the nearest timezone (region) or the closest type",
+      "from": "engine defaults section 6; team plan"
+    },
+    {
+      "field": "run.credit_cap",
+      "default": "500 total; above that, split by region and ask per part with the number",
+      "from": "RampMatch v3 brief"
+    },
+    {
+      "field": "run.real_run / naming",
+      "default": "Test run, <List> | TEST | <Brand> | <Segment>",
+      "from": "engine defaults section 7"
+    },
+    {
+      "field": "run.mailboxes",
+      "default": "Mailboxes on the brand's domain, listed at the engine's mailbox step",
+      "from": "ApeCard (\"show me what is available\")"
+    },
+    {
+      "field": "run.senders",
+      "default": "Each mailbox's own signature (%signature%)",
+      "from": "engine write-emails step"
+    },
+    {
+      "field": "run.timing",
+      "default": "09:00-17:00 Mon-Fri in each region's timezone; GMT+1 for mixed campaigns",
+      "from": "design; RampMatch v3 brief timezone rule"
+    },
+    {
+      "field": "run.blackouts / waves",
+      "default": "Year-end window applied if the run overlaps; waves default",
+      "from": "RampMatch v3 brief"
+    },
+    {
+      "field": "run.start",
+      "default": "When mailboxes are ready and any CTA page is live; never without your go",
+      "from": "RampMatch v3 brief; engine fixed rules"
+    },
+    {
+      "field": "run.order",
+      "default": "Primary first, then secondaries if accepted",
+      "from": "ApeCard"
+    },
+    {
+      "field": "meta.success_metric / review_by",
+      "default": "Positive replies + meetings; review after the first campaign",
+      "from": "research"
+    }
+  ]
+}

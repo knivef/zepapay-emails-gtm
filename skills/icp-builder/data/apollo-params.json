@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "self_test_protocol": "For a people param, run the same search with and without it, per_page 1, and compare total_entries. For a company param on the free lookup (no totals), compare the ids on page 1. Equal results mean ignored. Record apollo.param_checks[param] = {result: works|ignored|error, date}. build-apollo moves an ignored param into apollo.post_filters[].",
+  "params": [
+    {
+      "param": "q_organization_keyword_tags",
+      "block": "company",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "q_not_organization_keyword_tags",
+      "block": "company",
+      "free_lookup": "to_verify",
+      "cost": "free (REST documented)",
+      "fallback": "drop companies whose name or description matches a leave-out phrase when you review the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_locations",
+      "block": "company",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_not_locations",
+      "block": "company",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_num_employees_ranges",
+      "block": "company,people",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "currently_using_any_of_technology_uids",
+      "block": "company",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "note it and search without the technology filter",
+      "documented_on": "PA 1a",
+      "note": "uids to_verify except bitpay and coinbase_commerce"
+    },
+    {
+      "param": "organization_naics_codes",
+      "block": "company",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "drop companies by industry when you review the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "not_organization_naics_codes",
+      "block": "company",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "drop companies by industry when you review the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "lookalike_organization_ids",
+      "block": "company",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "search the seeds' competitors by name instead",
+      "documented_on": "PA 1a",
+      "note": "max 5"
+    },
+    {
+      "param": "q_organization_domains_list",
+      "block": "company",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "look each domain up by name instead",
+      "documented_on": "PA 1a",
+      "note": "max 1,000"
+    },
+    {
+      "param": "latest_funding_date_range",
+      "block": "signal_overlay",
+      "free_lookup": "to_verify",
+      "cost": "1 credit per page on details search",
+      "fallback": "search without signals and say there is no priority list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "q_organization_job_titles",
+      "block": "signal_overlay",
+      "free_lookup": "to_verify",
+      "cost": "1 credit per page on details search",
+      "fallback": "search without signals and say there is no priority list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_job_posted_at_range",
+      "block": "signal_overlay",
+      "free_lookup": "to_verify",
+      "cost": "1 credit per page on details search",
+      "fallback": "search without signals and say there is no priority list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_headcount_growth_past_n_months",
+      "block": "signal_overlay",
+      "free_lookup": "to_verify",
+      "cost": "1 credit per page on details search",
+      "fallback": "search without signals and say there is no priority list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_headcount_growth_range",
+      "block": "signal_overlay",
+      "free_lookup": "to_verify",
+      "cost": "1 credit per page on details search",
+      "fallback": "search without signals and say there is no priority list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "person_titles",
+      "block": "people",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "include_similar_titles",
+      "block": "people",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "organization_ids",
+      "block": "people",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "person_locations",
+      "block": "people",
+      "free_lookup": "works",
+      "cost": "free",
+      "fallback": "n/a",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "person_not_titles",
+      "block": "people",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "drop people with those titles when you sort and trim",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "person_seniorities",
+      "block": "people",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "check seniority by title when you sort and trim",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "person_not_locations",
+      "block": "people",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "drop people in those countries when you clean the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "contact_email_status",
+      "block": "people",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "keep only verified emails when you clean the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "not_organization_websites_list",
+      "block": "people",
+      "free_lookup": "to_verify",
+      "cost": "free",
+      "fallback": "drop those companies' domains when you clean the list",
+      "documented_on": "PA 1a"
+    },
+    {
+      "param": "q_organization_keyword_tags@people",
+      "block": "people",
+      "free_lookup": "undocumented",
+      "cost": "free",
+      "fallback": "search inside the company ids from step 1 only",
+      "documented_on": "PA 1a",
+      "note": "Undocumented on people search; self-test with and without it."
+    }
+  ]
+}

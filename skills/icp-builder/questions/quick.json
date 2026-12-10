@@ -1,0 +1,313 @@
+{
+  "bank": "quick",
+  "version": 1,
+  "rounds": {
+    "1": [
+      "q.offer",
+      "q.buyers",
+      "q.size",
+      "q.regions"
+    ],
+    "2": [
+      "q.roles",
+      "q.emails"
+    ],
+    "3": [
+      "q.defaults",
+      "q.change"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q.offer",
+      "slot": "Q1",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "quick": 1,
+        "advanced": 1
+      },
+      "header": "Offer",
+      "question": "Which feature should the emails lead with?",
+      "multi_select": false,
+      "fills": "`brand.lead_feature`, and confirms `brand.what_it_does`. A choice that changes what the brand *sells* triggers a rebuild and re-ask of Q2-Q4 (design §2.7).",
+      "options_source": "research",
+      "builder": "lead_feature_candidates",
+      "template": "<Feature, in the site's words>. Seen on <page path>. Email 1 leads with it; later emails rotate other angles. <Trade-off: broad appeal vs sharpness, or \"needs proof the site does not give\">.",
+      "recommended_rule": "the hero headline's feature.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "The core product (Recommended)",
+          "description": "Lead with the one thing the brand sells, in the words its own site uses. Emails stay simple and the email skill can check every line against the site. Best for a first campaign; narrower angles can be tested in later emails.",
+          "sets": "lead_feature = what_it_does"
+        },
+        {
+          "opt": "B",
+          "label": "A free offer",
+          "description": "Lead with a free listing, trial or launch offer. It gets attention fast, but the claims rules forbid fee figures and percent signs, so the offer is worded without numbers, or the sales lead approves the exact line first.",
+          "sets": "lead_feature = promo text; promo precheck runs"
+        },
+        {
+          "opt": "C",
+          "label": "One specific feature",
+          "description": "Lead with the one feature that sets the brand apart, such as a currency, a chain or a sector. Sharper emails for the buyers who need exactly that, but fewer of them care. Type the feature in Other so it is recorded word for word.",
+          "sets": "lead_feature = Other text"
+        }
+      ],
+      "downstream": "ENG step 6 (BRAND \"Feature to lead with\").",
+      "source": "Dunford, best-fit value (FW-S12); v3 \"Feature to lead with\"."
+    },
+    {
+      "id": "q.buyers",
+      "slot": "Q2",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "quick": 1,
+        "advanced": 2
+      },
+      "header": "Buyers",
+      "question": "Which companies are the primary buyers?",
+      "multi_select": false,
+      "fills": "`targeting.primary` (label, segments, as_one_group), `targeting.secondary` (status `proposed`, segments = adjacent), `targeting.leave_outs` (pack `leave_outs_default` of the chosen segments), and via build-apollo `apollo.company_search.q_organization_keyword_tags`.",
+      "options_source": "pack",
+      "builder": "segment_clusters",
+      "template": "<Segment labels joined>, as one buyer group. <Why: \"Your site says '<phrase>'\" | \"Fits <brand> per the briefs\">. Keywords: <first 3 keywords>. <Apollo: ~N senior people (estimate) | \"Apollo counts unavailable\">. <Trade-off>.",
+      "options": [],
+      "options_in_pack": "quick_fallback.q2_buyers",
+      "downstream": "ENG step 1 keywords; brand step (\"confirm this group, then propose secondaries\"); segments if the basis is buyer_type.",
+      "source": "Moore, beachhead (FW-S14); Lavender/Tomba, vertical as the main axis (FW-S26, S30); v3 one buyer group."
+    },
+    {
+      "id": "q.size",
+      "slot": "Q3",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "quick": 1,
+        "advanced": 2
+      },
+      "header": "Size",
+      "question": "What company size should we target?",
+      "multi_select": false,
+      "fills": "`apollo.company_search.organization_num_employees_ranges`, `targeting.size`.",
+      "options_source": "static_ranked",
+      "builder": "size_bands",
+      "options": [
+        {
+          "opt": "A",
+          "label": "11 to 200 employees",
+          "description": "Small and mid-size firms where a founder or one head of department decides fast. Skips 1 to 10, where Apollo's data often is not a real business. A smaller list than a wide band, but replies come from people who can say yes.",
+          "sets": "[\"11,49\",\"50,200\"]"
+        },
+        {
+          "opt": "B",
+          "label": "11 to 1,000 employees",
+          "description": "A wider net that adds established mid-market firms, close to RampMatch's 10 to 1,000. A bigger list with larger buying teams, so the role order and the 3-per-company limit matter more. Good when the niche is small.",
+          "sets": "[\"11,49\",\"50,200\",\"201,500\",\"501,1000\"]"
+        },
+        {
+          "opt": "C",
+          "label": "50 to 1,000 employees",
+          "description": "Skips young startups and aims at firms with a real team and budget. Fewer founders, more heads of department, slower decisions. Use it when small firms could not buy, pass onboarding or pay in earlier deals. The founder fallback rarely applies at this size.",
+          "sets": "[\"50,200\",\"201,500\",\"501,1000\"]"
+        }
+      ],
+      "downstream": "ENG step 1; fit score size component; people.fallback.",
+      "source": "ENG find-companies.md (\"start at 11\"); ApeCard 10-200; v3 10-1000."
+    },
+    {
+      "id": "q.regions",
+      "slot": "Q4",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "quick": 1,
+        "advanced": 4
+      },
+      "header": "Regions",
+      "question": "Which regions should we target, by company HQ?",
+      "multi_select": true,
+      "fills": "`targeting.regions.include`, via build-apollo `apollo.company_search.organization_locations` and `apollo.region_splits`; `targeting.split_rule` (default 500 by region).",
+      "options_source": "research",
+      "builder": "region_options",
+      "template": "<Label> (<n> countries) by HQ. <Apollo: ~N people (estimate)>. Excluded inside it by default: <soft/hard names, max 4, \"+k more\">. <Consent rule for the region in one clause>. <Trade-off>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Global by HQ (Recommended)",
+          "description": "Every country except the excluded ones, matched on headquarters, since Apollo has no registration country. If more than 500 companies qualify, the list is split into LATAM, NA, EU, MEA, SEA and rest of APAC, one campaign each.",
+          "sets": "include=[GLOBAL]"
+        },
+        {
+          "opt": "B",
+          "label": "Europe and UK",
+          "description": "EU, EEA, UK and Switzerland by HQ: one timezone band and a legitimate-interest note to log. A good first market for licensed firms. Smaller than global, and counsel should look at EU rules before sending to more than 500 leads.",
+          "sets": "include=[EU]"
+        },
+        {
+          "opt": "C",
+          "label": "North America",
+          "description": "US companies by HQ; Canada stays out until counsel clears CASL or you lift it with a reason. US B2B email needs an honest sender, the brand's postal address in the signature and a working opt-out. Large market, crowded inboxes.",
+          "sets": "include=[NA]"
+        },
+        {
+          "opt": "D",
+          "label": "LATAM, MEA and SEA",
+          "description": "Large and varied markets by HQ. Several FATF grey-list countries sit here and stay excluded by default, so the list shrinks; you can lift one with a reason. Timezones vary widely, so each region gets its own campaign.",
+          "sets": "include=[LATAM,MEA,SEA]"
+        }
+      ],
+      "downstream": "ENG step 1 locations and splits; consent lines; timing.",
+      "source": "PA §1 (HQ only, no region tokens); v3 regions and split."
+    },
+    {
+      "id": "q.roles",
+      "slot": "Q5",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "quick": 2,
+        "advanced": 4
+      },
+      "header": "Roles",
+      "question": "Who should we contact, and in what order?",
+      "multi_select": false,
+      "fills": "`people.priority_order`, `people.categories_mode`, `people.never_contact` (default list minus the ladder's `never_contact_delta`), and via build-apollo `apollo.people_search.person_titles`, `person_seniorities` and `person_not_titles`. `people.fallback` gets its default (founder/CEO under 50), shown on the defaults screen.",
+      "options_source": "pack",
+      "builder": "ladder_rank",
+      "template": "<Tier 1> first, then <tier 2>, then <tier 3>, at most 3 per company. <Why: offer or segment or size>. <\"Matches the engine's default\" | \"Changes the engine's order, saved as a run rule\" | \"These roles are on the engine's never-contact list, so this becomes a run-only override\">.",
+      "options": [],
+      "options_in_pack": "quick_fallback.q5_roles",
+      "downstream": "ENG steps 2 and 3; meta.engine_overrides.",
+      "source": "ENG defaults §1-2; ApeCard; v3; FW-S17 (economic buyer)."
+    },
+    {
+      "id": "q.emails",
+      "slot": "Q6",
+      "modes": [
+        "quick"
+      ],
+      "round": {
+        "quick": 2
+      },
+      "header": "Emails",
+      "question": "How many emails, and what should they ask for?",
+      "multi_select": false,
+      "fills": "`messaging.sequence` (emails, delays, threading), `messaging.cta` (type, url, in_emails, must_be_live).",
+      "options_source": "research",
+      "builder": "cta_options",
+      "template": "<n> emails (<delays>), <thread rule>, asking the reader to <CTA> at <URL>. <\"Page opened fine\" | \"Page could not be opened: must be live before a start\">. The email skill keeps links out of email 1. <Trade-off>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "3 emails, ask for replies (Recommended)",
+          "description": "The engine's default: day 0, then 2 and 3 days later, each with a new angle, asking for a short reply. No link is needed, which keeps email 1 clean for deliverability. Change any part later in advanced setup.",
+          "sets": "emails=3, delays=[0,2,3], cta.type=reply"
+        },
+        {
+          "opt": "B",
+          "label": "3 emails, book a call",
+          "description": "The same three emails, with a booking link from email 2 on, since the email skill keeps links out of email 1. Fewer replies to manage, but the booking page must be live and set up before any campaign start is offered.",
+          "sets": "emails=3, delays=[0,2,3], cta.type=call, in_emails=[2,3], must_be_live=true"
+        },
+        {
+          "opt": "C",
+          "label": "2 emails, form link",
+          "description": "A short two-step sequence, the second sent as a reply in the same thread, pointing to a form on the brand's site, as RampMatch v3 did. Fits holiday periods and partner sign-ups. The form must be live before a start is offered.",
+          "sets": "emails=2, delays=[0,4], email 2 thread, cta.type=form, in_emails=[1,2], must_be_live=true"
+        }
+      ],
+      "downstream": "ENG step 6 (EMAILS), step 7 (delays), start preconditions.",
+      "source": "ENG defaults §6; HCE \"no link in step 1\"; v3."
+    },
+    {
+      "id": "q.defaults",
+      "slot": "Q7",
+      "modes": [
+        "quick"
+      ],
+      "round": {
+        "quick": 3
+      },
+      "header": "Defaults",
+      "question": "Use these defaults for everything else?",
+      "multi_select": false,
+      "fills": "defaults accepted",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Use all defaults (Recommended)",
+          "description": "Saves the profile with the table above: exclusions, consent, segments, credit cap, mailboxes, timing, holidays and start rules. Everything stays editable later with refine. Sending stays draft-only, whatever is chosen here.",
+          "sets": "accept"
+        },
+        {
+          "opt": "B",
+          "label": "Change a few",
+          "description": "Switches to partial advanced setup: pick which rows to change and I ask only the advanced questions behind them, then come back to this screen. One or two more rounds. Use it when the credit cap, timing or mailboxes for this brand differ from the defaults.",
+          "sets": "-> Q7b"
+        },
+        {
+          "opt": "C",
+          "label": "Full advanced setup",
+          "description": "Keeps your answers so far and continues with the advanced question bank, section by section, about 30 more questions in rounds of four. Best for a brand going live for real, or one with unusual rules, holidays or exclusions.",
+          "sets": "-> advanced.md, skipping answered"
+        }
+      ]
+    },
+    {
+      "id": "q.change",
+      "slot": "Q7b",
+      "modes": [
+        "quick"
+      ],
+      "round": {
+        "quick": 3
+      },
+      "header": "Change",
+      "question": "Which rows should change?",
+      "multi_select": true,
+      "fills": "rows to change",
+      "options_source": "static_ranked",
+      "recommended_rule": "the group that holds a flagged default (a conflict or `to_verify`), otherwise \"Sending and timing\". The Recommended option moves to the top. Messaging (pains, proof, promo, angles) is reached through Other (\"messaging\" -> A3, A4, H1, H2).",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Sending and timing",
+          "description": "Mailboxes and senders, the sending window and timezone, holiday pauses and the start rule. Needs a few more questions. Use it when you know which mailboxes to use, when a holiday falls inside the run, or when a page must go live first.",
+          "sets": "I1, I2, I3, I4"
+        },
+        {
+          "opt": "B",
+          "label": "Exclusions and consent",
+          "description": "Country tiers, soft-list lifts with a reason, consent by region and companies or domains to leave out. Needs a few more questions. Hard-tier countries cannot be lifted; everything else can, with the reason saved in the profile.",
+          "sets": "D3 (+D3b), D4, D5"
+        },
+        {
+          "opt": "C",
+          "label": "People rules",
+          "description": "People per company, the small-company fallback and the never-contact list. Needs a few more questions. Use it when the brand's buyers sit in roles the engine normally skips, or when 3 per company is too many for this market.",
+          "sets": "E3, E4, E5"
+        },
+        {
+          "opt": "D",
+          "label": "Segments and credits",
+          "description": "How campaigns are split, the merge rule for small segments, the split above 500 companies, the credit cap and test or real naming. Needs a few more questions. Use it when the list is large or the run is going out for real.",
+          "sets": "G1, G2, G3, G4"
+        }
+      ]
+    }
+  ]
+}

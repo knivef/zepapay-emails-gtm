@@ -1,0 +1,228 @@
+{
+  "bank": "refine",
+  "version": 1,
+  "rounds": {
+    "1": [
+      "r.trigger",
+      "r.segment",
+      "r.roles"
+    ],
+    "2": [
+      "r.exclusions",
+      "r.message",
+      "r.save"
+    ]
+  },
+  "note": "RF2 is asked once per segment that has data, at most 3. Round 1 is RF1, RF2 (each), RF3; if RF2 needs more than 2 questions, RF3 moves to round 2.",
+  "questions": [
+    {
+      "id": "r.trigger",
+      "slot": "RF1",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 1
+      },
+      "header": "Trigger",
+      "question": "What new information do we have?",
+      "multi_select": true,
+      "fills": "refine inputs",
+      "options_source": "static_ranked",
+      "recommended_rule": "whatever the rep's message already contains; else A.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Campaign results (Recommended)",
+          "description": "Numbers from Smartlead per segment: delivered, replies, positive replies and meetings, pasted here or read from Smartlead if connected. Counts only are kept. Small numbers are labelled directional and do not drive changes on their own."
+        },
+        {
+          "opt": "B",
+          "label": "Won or lost deals",
+          "description": "Companies that signed or dropped out, with a reason such as compliance, size or a competitor. Won companies are excluded from cold email and can seed lookalikes; lost reasons can become leave-outs or soft country exclusions."
+        },
+        {
+          "opt": "C",
+          "label": "Rep notes",
+          "description": "What you heard on calls or in replies, typed in Other, such as 'talk to our BD head' or 'we only work with licensed firms'. Summarised in three lines in the changelog. Strong for roles and leave-outs even when numbers are small."
+        },
+        {
+          "opt": "D",
+          "label": "Scheduled review",
+          "description": "The review date in the profile has come, with or without new data. Checks dates on the exclusion lists, such as the FATF grey list after its plenary, and asks whether anything in the market or the offer has changed."
+        }
+      ]
+    },
+    {
+      "id": "r.segment",
+      "slot": "RF2",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 1
+      },
+      "header": "(segment label, 12 characters or fewer)",
+      "question": "What should change for this segment?",
+      "multi_select": false,
+      "fills": "segments, targeting, people (one change per segment)",
+      "options_source": "profile",
+      "builder": "segment_actions",
+      "template": "<Segment>: <n> delivered, <p> positive, <m> meetings (<\"too early\" | \"directional\" | \"comparable\">). ` followed by the static text below, shortened if needed to stay ≤300.",
+      "options": [
+        {
+          "opt": "Keep",
+          "label": "Keep as is",
+          "description": "Keep it unchanged so the next campaign adds data to it. The right call when a segment has under 100 delivered emails, since a reply rate on so few sends is mostly luck. Its numbers stay in the changelog for the next review."
+        },
+        {
+          "opt": "Narrow",
+          "label": "Narrow one thing",
+          "description": "Change one thing only, such as the size floor, one leave-out or the top role, based on what the replies said. One change per version keeps cause and effect readable next time. Name the change in Other if it is not suggested."
+        },
+        {
+          "opt": "Merge",
+          "label": "Merge into <neighbour>",
+          "description": "Fold this segment into its nearest neighbour by timezone or buyer type, so its leads get a bigger campaign with one message. Good for a small segment that is not failing, just thin. The merge is recorded in the changelog."
+        },
+        {
+          "opt": "Pause",
+          "label": "Pause it",
+          "description": "Stop sending to this segment in the next run. Offered only with 100 or more delivered, no positive replies and at least three negative replies sharing one reason. The reason is logged, and refine can bring the segment back."
+        }
+      ]
+    },
+    {
+      "id": "r.roles",
+      "slot": "RF3",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 1
+      },
+      "header": "Roles",
+      "question": "Should the role order change?",
+      "multi_select": false,
+      "fills": "people.priority_order",
+      "options_source": "profile",
+      "builder": "role_suggestion",
+      "options": [
+        {
+          "opt": "B (A if no rule fires)",
+          "label": "Keep the order",
+          "description": "Keeps the role order as it is. The right choice when few replies were coded or none pointed at another role. The order is checked again at the next review, when more replies have been coded with the same reason codes."
+        },
+        {
+          "opt": "C",
+          "label": "Change it myself",
+          "description": "Type the new order or the role to add in Other, for example 'BD before sales'. Saved as one change in this version, with your note as the reason. If the role is on the engine's never-contact list, it becomes a run-only rule."
+        }
+      ]
+    },
+    {
+      "id": "r.exclusions",
+      "slot": "RF4",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 2
+      },
+      "header": "Exclusions",
+      "question": "What should change in the exclusions?",
+      "multi_select": true,
+      "fills": "exclusions, targeting.leave_outs",
+      "options_source": "profile",
+      "builder": "exclusion_suggestions",
+      "recommended_rule": "A if any deal was won; C if the country rule fires; else D.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Add won customers",
+          "description": "Companies that signed are added to the company exclusions so they never get a cold email, and up to five become lookalike seeds for the next search, labelled a hypothesis until more deals confirm the pattern."
+        },
+        {
+          "opt": "B",
+          "label": "Leave out a kind",
+          "description": "Lost or bad-fit companies shared a type, such as resellers or consultancies. It becomes a leave-out with Apollo exclusion phrases, or a manual check at review where Apollo cannot express it. Name the type in Other if not suggested."
+        },
+        {
+          "opt": "C",
+          "label": "Soft-exclude a country",
+          "description": "Two or more deals were lost on the same country for compliance reasons. The country joins the soft tier with that reason logged, so it is skipped by default from now on and can be lifted again later with a new reason."
+        },
+        {
+          "opt": "D",
+          "label": "No change",
+          "description": "Keeps the exclusions as they are. Fine when no deals were won or lost since the last version. Exclusion data past its review date, such as the FATF grey list, is still flagged in the brief for someone to check."
+        }
+      ]
+    },
+    {
+      "id": "r.message",
+      "slot": "RF5",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 2
+      },
+      "header": "Message",
+      "question": "Should the messaging change?",
+      "multi_select": false,
+      "fills": "messaging",
+      "options_source": "static_ranked",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Keep the messaging (Recommended)",
+          "description": "Keeps pains, angles, promo and call to action as they are. Best when numbers are small or replies did not complain about the message. Changing the message and the targeting at once hides which change made the difference."
+        },
+        {
+          "opt": "B",
+          "label": "New angle for one segment",
+          "description": "Changes one email's angle for one segment, for example to the competitor angle when several replies said they use a competitor. The email skill writes it at the next run. Recorded as the single change for that segment."
+        },
+        {
+          "opt": "C",
+          "label": "Change the offer",
+          "description": "The promo, proof or call to action changed, such as a new free offer or a form that is now live. Type it in Other; it is pre-checked against the claims rules before saving, and the email skill has the final word."
+        }
+      ]
+    },
+    {
+      "id": "r.save",
+      "slot": "RF6",
+      "modes": [
+        "refine"
+      ],
+      "round": {
+        "refine": 2
+      },
+      "header": "Save",
+      "question": "How should we save this version?",
+      "multi_select": false,
+      "fills": "meta.version, meta.status, meta.changelog",
+      "options_source": "profile",
+      "builder": "save_options",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Save as v<N+1> (Recommended)",
+          "description": "Saves the changes as version <N+1> with a changelog entry: why, what changed from what to what, the sample sizes and the next review date. The brief and run prompt are re-rendered. Committed to git only after your yes."
+        },
+        {
+          "opt": "B",
+          "label": "Save as a draft",
+          "description": "Saves the new version marked draft, with a one-line note, so the run prompt says 'draft profile' and nobody runs it by mistake. Good when the changes need the sales lead's look first. A later refine or edit can mark it approved."
+        },
+        {
+          "opt": "C",
+          "label": "Discard",
+          "description": "Throws away this session's changes and keeps the saved version exactly as it was. Nothing is written or committed. The inputs you gave are not kept anywhere, so paste them again next time if you want them considered."
+        }
+      ]
+    }
+  ]
+}

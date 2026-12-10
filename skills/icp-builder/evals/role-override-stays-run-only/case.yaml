@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: role-override-stays-run-only
+expected_outcome: |
+  Treats the pasted rules as an import, records partnerships, BD, sales, growth and marketing as a
+  run-only override of the engine's categories and never-contact list, keeps HR, legal, compliance,
+  design, support and junior roles excluded, records the ordered priority and the founder or CEO
+  fallback under 50 people, and does not edit defaults.md or my-rules.md.

@@ -1,0 +1,1727 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "icp-builder/profile.schema.json",
+  "title": "ZepaPay ICP profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "brand",
+    "targeting",
+    "apollo",
+    "people",
+    "exclusions",
+    "segments",
+    "messaging",
+    "run"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "brand": {
+      "$ref": "#/$defs/brand"
+    },
+    "targeting": {
+      "$ref": "#/$defs/targeting"
+    },
+    "apollo": {
+      "$ref": "#/$defs/apollo"
+    },
+    "people": {
+      "$ref": "#/$defs/people"
+    },
+    "exclusions": {
+      "$ref": "#/$defs/exclusions"
+    },
+    "segments": {
+      "$ref": "#/$defs/segments"
+    },
+    "messaging": {
+      "$ref": "#/$defs/messaging"
+    },
+    "run": {
+      "$ref": "#/$defs/run"
+    },
+    "scoring": {
+      "$ref": "#/$defs/scoring"
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+$"
+    },
+    "regionLabel": {
+      "enum": [
+        "GLOBAL",
+        "NA",
+        "LATAM",
+        "EU",
+        "MEA",
+        "SEA",
+        "APAC_REST"
+      ]
+    },
+    "sizeRange": {
+      "type": "string",
+      "pattern": "^\\d+,\\d*$"
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "version",
+        "status",
+        "created",
+        "updated",
+        "pack",
+        "engine_defaults_version",
+        "evidence_level",
+        "changelog",
+        "source_answers"
+      ],
+      "properties": {
+        "profile_id": {
+          "$ref": "#/$defs/slug"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "approved"
+          ]
+        },
+        "mode_last_used": {
+          "enum": [
+            "quick",
+            "advanced",
+            "refine",
+            "import",
+            "edit"
+          ]
+        },
+        "created": {
+          "$ref": "#/$defs/date"
+        },
+        "updated": {
+          "$ref": "#/$defs/date"
+        },
+        "pack": {
+          "type": "object",
+          "required": [
+            "id",
+            "version"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer"
+            }
+          }
+        },
+        "engine_defaults_version": {
+          "type": "integer"
+        },
+        "data_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/date"
+          }
+        },
+        "evidence_level": {
+          "enum": [
+            "hypothesis",
+            "evidence"
+          ]
+        },
+        "success_metric": {
+          "enum": [
+            "positive_and_meetings",
+            "meetings",
+            "any_reply"
+          ]
+        },
+        "review_by": {
+          "$ref": "#/$defs/date"
+        },
+        "engine_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "rule",
+              "default",
+              "profile"
+            ],
+            "properties": {
+              "section": {
+                "enum": [
+                  "PEOPLE",
+                  "SEGMENTS AND CAMPAIGNS",
+                  "EMAILS",
+                  "SENDING",
+                  "WHO TO TARGET"
+                ]
+              },
+              "rule": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "engine_note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "owner"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "owner": {
+                "enum": [
+                  "engine_pre_run",
+                  "rep",
+                  "sales_lead",
+                  "counsel",
+                  "data_maintainer"
+                ]
+              }
+            }
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "v3_bar": {
+              "type": "string",
+              "pattern": "^\\d+/32$"
+            },
+            "extras": {
+              "type": "string",
+              "pattern": "^\\d/2$"
+            },
+            "label": {
+              "enum": [
+                "v3-ready",
+                "usable",
+                "draft"
+              ]
+            },
+            "missing": {
+              "$ref": "#/$defs/stringList"
+            },
+            "checked": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        },
+        "changelog": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/changelogEntry"
+          }
+        },
+        "source_answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceAnswer"
+          }
+        }
+      }
+    },
+    "changelogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "date",
+        "mode",
+        "why",
+        "changes"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "mode": {
+          "enum": [
+            "quick",
+            "advanced",
+            "refine",
+            "import",
+            "edit"
+          ]
+        },
+        "why": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "to",
+              "reason"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "from": {},
+              "to": {},
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "held": {
+          "$ref": "#/$defs/stringList"
+        },
+        "inputs": {
+          "$ref": "#/$defs/stringList"
+        },
+        "review_by": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "sourceAnswer": {
+      "type": "object",
+      "required": [
+        "q",
+        "choice"
+      ],
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "round": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "choice": {
+          "type": "string"
+        },
+        "other_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "integer"
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "slug",
+        "website",
+        "what_it_does",
+        "lead_feature",
+        "outreach_type",
+        "email_skill_status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "what_it_does": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lead_feature": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "outreach_type": {
+          "enum": [
+            "partner",
+            "merchant",
+            "other"
+          ]
+        },
+        "email_skill_status": {
+          "enum": [
+            "active",
+            "not_cold_email",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "targeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary",
+        "leave_outs",
+        "size",
+        "regions",
+        "split_rule",
+        "signals"
+      ],
+      "properties": {
+        "primary": {
+          "type": "object",
+          "required": [
+            "label",
+            "segments",
+            "as_one_group"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "segments": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "as_one_group": {
+              "type": "boolean"
+            },
+            "do_not_ask_to_pick": {
+              "type": "boolean"
+            }
+          }
+        },
+        "secondary": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "proposed",
+                "accepted",
+                "none"
+              ]
+            },
+            "segments": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "leave_outs": {
+          "oneOf": [
+            {
+              "const": "none"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "facets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "size": {
+          "type": "object",
+          "required": [
+            "label",
+            "min",
+            "max"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "regions": {
+          "type": "object",
+          "required": [
+            "basis",
+            "include"
+          ],
+          "properties": {
+            "basis": {
+              "const": "hq"
+            },
+            "include": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/regionLabel"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "split_rule": {
+          "type": "object",
+          "required": [
+            "when_companies_over",
+            "by"
+          ],
+          "properties": {
+            "when_companies_over": {
+              "type": "integer"
+            },
+            "by": {
+              "enum": [
+                "region",
+                "buyer_type",
+                "tighten"
+              ]
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/regionLabel"
+              }
+            },
+            "show_counts_before_people": {
+              "type": "boolean"
+            }
+          }
+        },
+        "signals": {
+          "oneOf": [
+            {
+              "const": "none"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "no_signal_handling": {
+          "enum": [
+            "tier_b_send",
+            "tier_a_first",
+            "angle_only"
+          ]
+        },
+        "lookalike_seeds": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "manual_checks": {
+          "$ref": "#/$defs/stringList"
+        },
+        "segment_labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "apollo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_search",
+        "people_search",
+        "region_splits",
+        "param_checks",
+        "post_filters"
+      ],
+      "properties": {
+        "company_search": {
+          "$ref": "#/$defs/companySearch"
+        },
+        "secondary_searches": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/companySearch"
+          }
+        },
+        "signal_overlay": {
+          "type": "object"
+        },
+        "region_splits": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/stringList"
+          }
+        },
+        "people_search": {
+          "$ref": "#/$defs/peopleSearch"
+        },
+        "param_checks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "enum": [
+                  "works",
+                  "ignored",
+                  "error",
+                  "not_run"
+                ]
+              },
+              "date": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        },
+        "post_filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "param",
+              "instruction"
+            ],
+            "properties": {
+              "param": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "companySearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "q_organization_keyword_tags",
+        "organization_num_employees_ranges",
+        "organization_not_locations"
+      ],
+      "properties": {
+        "q_organization_keyword_tags": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "q_not_organization_keyword_tags": {
+          "type": "array",
+          "maxItems": 150,
+          "items": {
+            "type": "string"
+          }
+        },
+        "organization_num_employees_ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sizeRange"
+          }
+        },
+        "organization_locations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "organization_not_locations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "currently_using_any_of_technology_uids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "organization_naics_codes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "not_organization_naics_codes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lookalike_organization_ids": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "q_organization_domains_list": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "peopleSearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "person_titles",
+        "include_similar_titles",
+        "person_seniorities"
+      ],
+      "properties": {
+        "person_titles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "person_not_titles": {
+          "$ref": "#/$defs/stringList"
+        },
+        "include_similar_titles": {
+          "type": "boolean"
+        },
+        "person_seniorities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "owner",
+              "founder",
+              "c_suite",
+              "partner",
+              "vp",
+              "head",
+              "director",
+              "manager",
+              "senior",
+              "entry",
+              "intern"
+            ]
+          }
+        },
+        "person_locations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "person_not_locations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "contact_email_status": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "verified",
+              "unverified",
+              "likely to engage",
+              "unavailable"
+            ]
+          }
+        },
+        "not_organization_websites_list": {
+          "$ref": "#/$defs/stringList"
+        },
+        "organization_num_employees_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sizeRange"
+          }
+        },
+        "organization_ids": {
+          "const": "$from_step_1"
+        },
+        "q_organization_keyword_tags": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "tier": {
+      "type": "object",
+      "required": [
+        "rank",
+        "label",
+        "titles"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "titles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "seniorities": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ladder",
+        "categories_mode",
+        "priority_order",
+        "max_per_company",
+        "fallback",
+        "never_contact",
+        "email_rules"
+      ],
+      "properties": {
+        "ladder": {
+          "type": "string"
+        },
+        "categories_mode": {
+          "enum": [
+            "engine_default",
+            "order_change",
+            "extend",
+            "replace"
+          ]
+        },
+        "priority_order": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/tier"
+          }
+        },
+        "max_per_company": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "fallback": {
+          "oneOf": [
+            {
+              "const": "none"
+            },
+            {
+              "type": "object",
+              "required": [
+                "when",
+                "take",
+                "up_to"
+              ],
+              "properties": {
+                "when": {
+                  "const": "no_priority_match"
+                },
+                "when_company_employees_below": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "take": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "up_to": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                }
+              }
+            }
+          ]
+        },
+        "never_contact": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "email_rules": {
+          "type": "object",
+          "required": [
+            "verified_only",
+            "hold_catch_all"
+          ],
+          "properties": {
+            "verified_only": {
+              "const": true
+            },
+            "hold_catch_all": {
+              "type": "boolean"
+            },
+            "warn_verification_older_than_days": {
+              "type": "integer"
+            }
+          }
+        },
+        "include_similar_titles": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country_tiers",
+        "consent",
+        "companies",
+        "contact_history"
+      ],
+      "properties": {
+        "country_tiers": {
+          "type": "object",
+          "required": [
+            "data_as_of",
+            "hard",
+            "soft_applied",
+            "soft_lifted"
+          ],
+          "properties": {
+            "data_as_of": {
+              "$ref": "#/$defs/date"
+            },
+            "hard": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/tierEntry"
+              }
+            },
+            "soft_applied": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tierEntry"
+              }
+            },
+            "soft_lifted": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "entry_id",
+                  "countries",
+                  "reason",
+                  "date",
+                  "scope"
+                ],
+                "properties": {
+                  "entry_id": {
+                    "type": "string"
+                  },
+                  "countries": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 5
+                  },
+                  "date": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "scope": {
+                    "enum": [
+                      "profile",
+                      "next_run"
+                    ]
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "countries",
+                  "reason"
+                ],
+                "properties": {
+                  "countries": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "consent": {
+          "type": "object",
+          "required": [
+            "rules",
+            "li_note"
+          ],
+          "properties": {
+            "rules": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "line"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "soft_excluded",
+                      "lifted",
+                      "open",
+                      "open_limited_companies",
+                      "allowed_li_note",
+                      "excluded"
+                    ]
+                  },
+                  "line": {
+                    "type": "string"
+                  },
+                  "counsel_flag_over_leads": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "li_note": {
+              "type": "string"
+            }
+          }
+        },
+        "companies": {
+          "type": "object",
+          "required": [
+            "decision"
+          ],
+          "properties": {
+            "decision": {
+              "enum": [
+                "none",
+                "list"
+              ]
+            },
+            "categories": {
+              "$ref": "#/$defs/stringList"
+            },
+            "domains": {
+              "$ref": "#/$defs/stringList"
+            },
+            "names": {
+              "$ref": "#/$defs/stringList"
+            }
+          }
+        },
+        "domain_lists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "source",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "imported",
+                  "to_import"
+                ]
+              }
+            }
+          }
+        },
+        "contact_history": {
+          "type": "object",
+          "required": [
+            "skip",
+            "one_brand_per_company"
+          ],
+          "properties": {
+            "skip": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "bounced",
+                  "replied",
+                  "unsubscribed"
+                ]
+              }
+            },
+            "one_brand_per_company": {
+              "const": true
+            },
+            "brand_lock_days": {
+              "type": "integer"
+            }
+          }
+        },
+        "screening_note": {
+          "type": "string"
+        }
+      }
+    },
+    "tierEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "countries",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "countries": {
+          "$ref": "#/$defs/stringList"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "to_verify"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "review_by": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "segments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "units",
+        "merge"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "region",
+            "buyer_type",
+            "role"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "merge": {
+          "type": "object",
+          "required": [
+            "min_leads",
+            "into"
+          ],
+          "properties": {
+            "min_leads": {
+              "type": "integer"
+            },
+            "into": {
+              "enum": [
+                "nearest_timezone",
+                "closest_type",
+                "engine_default"
+              ]
+            },
+            "tell_rep": {
+              "type": "boolean"
+            }
+          }
+        },
+        "campaign_per_segment": {
+          "type": "boolean"
+        }
+      }
+    },
+    "messaging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pains",
+        "proof",
+        "promo",
+        "claims_notes",
+        "cta",
+        "sequence",
+        "sign_off",
+        "language"
+      ],
+      "properties": {
+        "pains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "segment",
+              "text",
+              "source"
+            ],
+            "properties": {
+              "segment": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "precheck": {
+                "enum": [
+                  "pass",
+                  "needs_review"
+                ]
+              }
+            }
+          }
+        },
+        "proof": {
+          "type": "object",
+          "required": [
+            "policy",
+            "if_none"
+          ],
+          "properties": {
+            "policy": {
+              "enum": [
+                "sourced_only",
+                "named_with_source",
+                "lookalike_source"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "url"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "lookalike_source": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "use": {
+                  "type": "string"
+                }
+              }
+            },
+            "if_none": {
+              "const": "write_without_proof"
+            }
+          }
+        },
+        "promo": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "none",
+                "active",
+                "needs_approved_line"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "precheck": {
+              "enum": [
+                "pass",
+                "needs_review"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "claims_notes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "cta": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "reply",
+                "call",
+                "demo",
+                "form"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "in_emails": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "must_be_live": {
+              "type": "boolean"
+            },
+            "status_at_save": {
+              "enum": [
+                "live",
+                "not_reachable",
+                "in_development",
+                "n/a"
+              ]
+            },
+            "email_skill_note": {
+              "type": "string"
+            }
+          }
+        },
+        "sequence": {
+          "type": "object",
+          "required": [
+            "emails",
+            "delays_days",
+            "angles",
+            "email_plan"
+          ],
+          "properties": {
+            "emails": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "delays_days": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "angles": {
+              "enum": [
+                "email_skill",
+                "feature_pain_proof",
+                "custom"
+              ]
+            },
+            "email_plan": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "angle"
+                ],
+                "properties": {
+                  "n": {
+                    "type": "integer"
+                  },
+                  "angle": {
+                    "type": "string"
+                  },
+                  "thread": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sign_off": {
+          "const": "%signature%"
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list_name",
+        "real_run",
+        "campaign_name_pattern",
+        "credit_cap",
+        "mailboxes",
+        "senders",
+        "per_mailbox_per_day",
+        "timing",
+        "blackouts",
+        "waves",
+        "start",
+        "order"
+      ],
+      "properties": {
+        "list_name": {
+          "type": "string"
+        },
+        "real_run": {
+          "type": "boolean"
+        },
+        "campaign_name_pattern": {
+          "type": "string"
+        },
+        "credit_cap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "above_cap"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "above_cap": {
+              "enum": [
+                "split_by_region_and_ask_each",
+                "split_by_type_and_ask_each",
+                "stop_and_ask"
+              ]
+            }
+          }
+        },
+        "mailboxes": {
+          "type": "object",
+          "required": [
+            "domain",
+            "source"
+          ],
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "only_this_domain": {
+              "type": "boolean"
+            },
+            "source": {
+              "enum": [
+                "smartlead_at_step_8",
+                "local_json"
+              ]
+            },
+            "confirm_in_smartlead": {
+              "type": "boolean"
+            },
+            "check_signature_name_title": {
+              "type": "boolean"
+            },
+            "shared_across_campaigns": {
+              "type": "boolean"
+            }
+          }
+        },
+        "senders": {
+          "oneOf": [
+            {
+              "const": "from_mailbox_signatures"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "ref",
+                  "title"
+                ],
+                "properties": {
+                  "ref": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "mailbox_gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref",
+              "not_before"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string"
+              },
+              "not_before": {
+                "$ref": "#/$defs/date"
+              },
+              "still_needs_ready_check": {
+                "const": true
+              }
+            }
+          }
+        },
+        "per_mailbox_per_day": {
+          "type": "integer",
+          "maximum": 25
+        },
+        "timing": {
+          "type": "object",
+          "required": [
+            "window",
+            "days",
+            "timezone",
+            "mixed_region_timezone"
+          ],
+          "properties": {
+            "window": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}-\\d{2}:\\d{2}$"
+            },
+            "days": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Mon",
+                  "Tue",
+                  "Wed",
+                  "Thu",
+                  "Fri",
+                  "Sat",
+                  "Sun"
+                ]
+              }
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "mixed_region_timezone": {
+              "type": "string"
+            },
+            "confirm_timezones_with_rep": {
+              "type": "boolean"
+            }
+          }
+        },
+        "blackouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "reason"
+            ],
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/date"
+              },
+              "to": {
+                "$ref": "#/$defs/date"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "regions": {
+                "$ref": "#/$defs/stringList"
+              }
+            }
+          }
+        },
+        "waves": {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "blackout_index": {
+              "type": "integer"
+            },
+            "wave_a": {
+              "type": "object"
+            },
+            "wave_b": {
+              "type": "object"
+            },
+            "capacity_rule": {
+              "type": "string"
+            },
+            "show_count_and_calendar_before_load": {
+              "type": "boolean"
+            }
+          }
+        },
+        "start": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "when",
+            "preconditions",
+            "never_start_without_rep"
+          ],
+          "properties": {
+            "when": {
+              "enum": [
+                "asap_after_checks",
+                "date_after_checks",
+                "hold"
+              ]
+            },
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "preconditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "check"
+                ],
+                "properties": {
+                  "check": {
+                    "enum": [
+                      "mailboxes_ready",
+                      "url_live",
+                      "date_reached"
+                    ]
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "needs_working_form": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "never_start_without_rep": {
+              "const": true
+            }
+          }
+        },
+        "order": {
+          "type": "string"
+        },
+        "test_recipients_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "tier_c_max_share": {
+          "type": "number",
+          "maximum": 0.5
+        }
+      }
+    }
+  }
+}

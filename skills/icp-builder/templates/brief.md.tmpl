@@ -1,0 +1,83 @@
+# {{brand.name}} ICP v{{meta.version}} ({{meta.status}})
+
+{{score_line}}
+Profile: icp-profiles/{{brand.slug}}/profile.json | Pack: {{pack_name}} v{{meta.pack.version}} | Engine defaults: v{{meta.engine_defaults_version}} | Review by: {{meta.review_by}}
+
+Rendered from the profile. Change the profile (refine or edit), never this file.
+
+## BRAND
+- Name: {{brand.name}} ({{brand.website}})
+- What it does: {{brand.what_it_does}}
+- Lead with: {{brand.lead_feature}}
+- Proof: {{render_proof}}
+- Promo: {{render_promo}}
+- Email skill status: {{brand.email_skill_status}}
+{{#each messaging.claims_notes}}- Claims: {{.}}
+{{/each}}
+
+## WHO TO TARGET
+- Primary (one buyer group): {{targeting.primary.label}}
+- Secondaries: {{targeting.secondary.status}}{{#if has_secondary}}: {{secondary_labels}}{{/if}}
+- Leave out: {{leave_out_labels}}
+- Size: {{targeting.size.label}}
+- Regions by HQ: {{regions_label}}
+- Never targeted (hard): {{render_hard_countries}}
+- Excluded by default (soft): {{render_soft_countries}}{{#if v.to_verify_names}}. To verify: {{v.to_verify_names}}{{/if}}
+{{#if v.soft_lifted_lines}}- Allowed although on the soft list: {{v.soft_lifted_lines}}
+{{/if}}
+- Consent:
+{{v.consent_lines}}
+- Companies excluded: {{v.companies_or_none}}
+- Big lists: over {{targeting.split_rule.when_companies_over}} companies, split by {{v.split_axis}} ({{v.split_labels}})
+- Timing signals: {{targeting.signals}}
+
+## PEOPLE
+- {{render_categories}}
+- At most {{people.max_per_company}} per company, in this order:
+{{#each people.priority_order}}  {{rank}}. {{label}}
+{{/each}}
+{{#if v.fallback_text}}- {{v.fallback_text}}
+{{/if}}
+- Never contacted: {{people.never_contact}}
+- Verified emails only; catch-all held; warn when a verification is older than {{people.email_rules.warn_verification_older_than_days}} days
+
+## SEGMENTS AND CAMPAIGNS
+- By {{segments.basis}}: {{render_segment_units}}
+- Merge under {{segments.merge.min_leads}} leads into {{render_merge_target}}
+- Campaign name: {{render_campaign_name}} ({{#if run.real_run}}real run{{else}}test run{{/if}})
+- Credit cap: {{run.credit_cap.total}} in total. {{render_above_cap}}
+
+## EMAILS
+- {{messaging.sequence.emails}} emails, delays {{messaging.sequence.delays_days}} days. Language: {{messaging.language}}
+{{#each messaging.sequence.email_plan}}- Email {{n}}: {{angle}}{{#if thread}} (same thread){{/if}}
+{{/each}}
+- Pains: {{render_pains}}
+- Call to action: {{render_cta}}
+{{#if run.waves.enabled}}- Holiday timing: {{render_waves}}
+{{/if}}
+
+## SENDING
+- Senders (roles only; names and addresses are in local.json): {{render_senders}}
+- Mailbox domain: {{run.mailboxes.domain}} only
+- Window: {{run.timing.window}} local time, {{v.days_label}}; mixed campaigns {{run.timing.mixed_region_timezone}}
+- Start: {{render_start}}. Checks first: {{render_preconditions}}
+- The engine never starts, schedules or attaches mailboxes. The rep does that by hand in Smartlead. Campaigns are drafts.
+
+## RULES FOR THIS RUN ONLY
+These differ from the engine defaults (defaults.md v{{engine_default_version}}). They are never saved to defaults.md or my-rules.md.
+{{#each overrides_view}}- {{section}}: {{rule}}. Default: {{default}}. This profile: {{profile}}.{{engine_note_text}}
+{{/each}}
+
+## APOLLO FILTERS
+{{apollo_table}}
+
+{{#if defaults_rows}}## DEFAULTS APPLIED
+{{defaults_rows}}
+
+{{/if}}
+## OPEN ITEMS
+{{#each meta.open_items}}- [{{owner}}] {{text}}
+{{/each}}
+
+## SOURCES
+{{sources_lines}}

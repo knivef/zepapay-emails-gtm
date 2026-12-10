@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "note": "Weights are a design decision (Oracle). Apollo's own 30/30/20/15/5 is a vendor example.",
+  "weights": {
+    "buyer_primary": 40,
+    "buyer_secondary": 20,
+    "size_inside": 20,
+    "size_adjacent": 10,
+    "region": 15,
+    "timing_first": 15,
+    "timing_second": 10
+  },
+  "fit_max": 75,
+  "timing_max": 25,
+  "tiers": {
+    "A": {
+      "fit_min": 60,
+      "timing_min": 15
+    },
+    "B": {
+      "fit_min": 60,
+      "timing_min": 0
+    },
+    "C": {
+      "fit_min": 40,
+      "fit_max": 59,
+      "max_share_of_run": 0.2,
+      "label": "test only, own campaign"
+    },
+    "out": {
+      "fit_below": 40
+    }
+  },
+  "no_timing_note": "No timing data: tiers B and C only",
+  "csv_columns": [
+    "name",
+    "domain",
+    "keywords",
+    "industry",
+    "size_range",
+    "country",
+    "latest_funding_date",
+    "job_titles",
+    "matched_search"
+  ]
+}

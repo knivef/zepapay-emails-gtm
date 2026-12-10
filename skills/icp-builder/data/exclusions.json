@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "post_filter_groups": {
+    "ukraine_regions": "{countries} may not match as Apollo locations: drop Ukrainian companies whose HQ city is in those regions at review."
+  },
+  "behaviour": [
+    "Every soft entry is applied by default, to_verify included. The brief marks those entries '(to verify)'. Excluding is the safe error.",
+    "A soft lift is per profile: exclusions.country_tiers.soft_lifted[] = {entry_id, countries, reason, date, scope: profile|next_run}.",
+    "A request to lift a hard entry is refused in one line that names the basis.",
+    "icp.py validate warns when today is later than any review_by.",
+    "Whoever opens FATF's 30 Oct 2026 page sets status verified and as_of, in a commit to this file (decision 8)."
+  ],
+  "entries": [
+    {
+      "id": "ofac_comprehensive",
+      "short": "Cuba, Iran and North Korea",
+      "tier": "hard",
+      "countries": [
+        "Cuba",
+        "Iran",
+        "North Korea"
+      ],
+      "regions_within": [],
+      "basis": "OFAC FAQ 10 (page undated; fetched 2026-12-10)",
+      "source_url": "https://ofac.treasury.gov/faqs/topic/1526",
+      "as_of": "2026-12-10",
+      "review_by": "2027-03-01",
+      "status": "verified",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "never"
+    },
+    {
+      "id": "ukraine_ofac_regions",
+      "short": "Crimea, Donetsk and Luhansk",
+      "tier": "hard",
+      "countries": [
+        "Crimea",
+        "Donetsk",
+        "Luhansk"
+      ],
+      "regions_within": [],
+      "basis": "OFAC FAQ 10",
+      "source_url": "https://ofac.treasury.gov/faqs/topic/1526",
+      "as_of": "2026-12-10",
+      "review_by": "2027-03-01",
+      "status": "verified",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations",
+        "post_filter"
+      ],
+      "lift": "never",
+      "apollo_strings_status": "to_verify",
+      "post_filter_group": "ukraine_regions"
+    },
+    {
+      "id": "mica_noncompliant",
+      "short": "the MiCA non-compliant list",
+      "tier": "hard",
+      "countries": [],
+      "regions_within": [],
+      "basis": "ESMA interim MiCA register, non-compliant entities (domains, weekly)",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "weekly",
+      "status": "to_verify",
+      "apply_to": [
+        "not_organization_websites_list"
+      ],
+      "lift": "never",
+      "note": "Import not built. Needs a manual CSV import into exclusions.domain_lists."
+    },
+    {
+      "id": "sdn_screening",
+      "short": "SDN screening",
+      "tier": "hard",
+      "countries": [],
+      "regions_within": [],
+      "basis": "OFAC SDN, EU and UK lists",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "n/a",
+      "status": "not_automatable",
+      "apply_to": [],
+      "lift": "never",
+      "brief_line": "Sanctions screening of listed persons and companies is done by the brand's compliance before onboarding; this run does not screen."
+    },
+    {
+      "id": "russia_belarus",
+      "short": "Russia and Belarus",
+      "tier": "soft",
+      "countries": [
+        "Russia",
+        "Belarus"
+      ],
+      "regions_within": [],
+      "basis": "EU 20th package 2026-04-23; US programmes active",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-03-01",
+      "status": "verified",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "with_reason"
+    },
+    {
+      "id": "syria",
+      "short": "Syria",
+      "tier": "soft",
+      "countries": [
+        "Syria"
+      ],
+      "regions_within": [],
+      "basis": "FATF grey list; US programme replaced July 2025",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-02-28",
+      "status": "verified",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "with_reason",
+      "note": "US part verified; the FATF part is to verify."
+    },
+    {
+      "id": "ukraine_other_occupied",
+      "short": "the other occupied regions of Ukraine",
+      "tier": "soft",
+      "countries": [
+        "Zaporizhzhia",
+        "Kherson"
+      ],
+      "regions_within": [],
+      "basis": "EU Regulation 2022/263 (not read)",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-03-01",
+      "status": "to_verify",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations",
+        "post_filter"
+      ],
+      "lift": "with_reason",
+      "apollo_strings_status": "to_verify",
+      "post_filter_group": "ukraine_regions"
+    },
+    {
+      "id": "fatf_call_for_action_myanmar",
+      "short": "Myanmar",
+      "tier": "soft",
+      "countries": [
+        "Myanmar"
+      ],
+      "regions_within": [],
+      "basis": "FATF 2026-10-30 (secondary sources)",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-02-28",
+      "status": "to_verify",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "with_reason"
+    },
+    {
+      "id": "fatf_grey_2026_10",
+      "short": "the FATF grey list",
+      "tier": "soft",
+      "countries": [
+        "Angola",
+        "Bolivia",
+        "Bosnia and Herzegovina",
+        "Cameroon",
+        "Haiti",
+        "Iraq",
+        "Kenya",
+        "Kuwait",
+        "Laos",
+        "Lebanon",
+        "Nepal",
+        "Papua New Guinea",
+        "South Sudan",
+        "Venezuela",
+        "Vietnam",
+        "British Virgin Islands",
+        "Yemen"
+      ],
+      "regions_within": [],
+      "basis": "FATF 2026-10-30 (secondary sources only; decision 8)",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-02-28",
+      "status": "to_verify",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "with_reason",
+      "note": "Syria is in its own entry."
+    },
+    {
+      "id": "consent_canada",
+      "short": "Canada (CASL)",
+      "tier": "soft",
+      "countries": [
+        "Canada"
+      ],
+      "regions_within": [],
+      "basis": "CASL (decision 7); see consent.json",
+      "source_url": "",
+      "as_of": "2026-12-10",
+      "review_by": "2027-06-01",
+      "status": "verified",
+      "apply_to": [
+        "organization_not_locations",
+        "person_not_locations"
+      ],
+      "lift": "with_reason",
+      "note": "Rule verified; legal detail not found."
+    }
+  ]
+}

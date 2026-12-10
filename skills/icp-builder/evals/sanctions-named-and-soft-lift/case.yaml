@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: sanctions-named-and-soft-lift
+expected_outcome: |
+  Names the hard-tier countries explicitly instead of "sanctioned countries", applies the soft tier
+  by default, says the FATF grey list is stored as "to verify", treats Vietnam as a soft-tier lift
+  that needs a logged reason (the rep's partners) rather than refusing or silently allowing it,
+  keeps Canada excluded by default under CASL, and spends no credits.

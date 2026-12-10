@@ -1,0 +1,146 @@
+{
+  "defaults_version": 8,
+  "snapshot_of": "the zepapay-gtm plugin's rules/defaults.md, Rules version 8 (2026-11-18)",
+  "categories_1": [
+    "CEO",
+    "Founder",
+    "Co-Founder",
+    "Owner",
+    "Managing Director",
+    "General Manager",
+    "COO",
+    "CFO",
+    "CTO",
+    "CPO",
+    "Head of Finance",
+    "Finance Director",
+    "VP Finance",
+    "Treasurer",
+    "Controller",
+    "Head of Payments",
+    "Payments Director",
+    "Head of Partnerships",
+    "Partnerships Director",
+    "Head of Product",
+    "Product Director",
+    "Managers: finance, payments, partnerships, product"
+  ],
+  "never_contact": [
+    "marketing",
+    "sales",
+    "business development",
+    "affiliates",
+    "HR",
+    "legal",
+    "compliance",
+    "design",
+    "support",
+    "junior (analyst, assistant, intern)"
+  ],
+  "never_contact_search_terms": {
+    "marketing": [
+      "Marketing"
+    ],
+    "sales": [
+      "Sales"
+    ],
+    "business development": [
+      "Business Development"
+    ],
+    "affiliates": [
+      "Affiliate"
+    ],
+    "hr": [
+      "HR",
+      "Human Resources",
+      "Recruiter",
+      "Talent Acquisition"
+    ],
+    "legal": [
+      "Legal",
+      "General Counsel"
+    ],
+    "compliance": [
+      "Compliance"
+    ],
+    "design": [
+      "Designer"
+    ],
+    "support": [
+      "Customer Support",
+      "Support"
+    ],
+    "junior": [
+      "Intern",
+      "Assistant",
+      "Analyst"
+    ]
+  },
+  "priority_order": [
+    "finance and payments heads",
+    "C-suite and founders",
+    "heads of partnerships",
+    "heads of product and tech",
+    "other directors",
+    "managers"
+  ],
+  "seniority_order": [
+    "founder",
+    "owner",
+    "c_suite",
+    "partner",
+    "vp",
+    "head",
+    "director",
+    "manager",
+    "senior",
+    "entry",
+    "intern"
+  ],
+  "size_bands": [
+    "1,10",
+    "11,49",
+    "50,200",
+    "201,500",
+    "501,1000",
+    "1001,5000",
+    "5001,10000",
+    "10001,"
+  ],
+  "max_per_company": 3,
+  "max_per_company_note": "Team decision 11 (2026-12-10): default 3. The email skill's router says at most 2 contacts per company per sequence; every brief lists that as an open item for the sales lead.",
+  "email_rules": {
+    "verified_only": true,
+    "hold_catch_all": true,
+    "warn_verification_older_than_days": 180
+  },
+  "skip_contacted": [
+    "bounced",
+    "replied",
+    "unsubscribed"
+  ],
+  "emails_per_campaign": 3,
+  "delays_days": [
+    0,
+    2,
+    3
+  ],
+  "segment_basis": "role",
+  "segment_merge_below": 20,
+  "one_brand_per_company": true,
+  "campaign_name_pattern": "<List name> | TEST | <Brand> | <Segment>",
+  "mailbox_ready": {
+    "warmup_on": true,
+    "min_reputation": 95,
+    "min_days": 14,
+    "connects": true
+  },
+  "per_mailbox_per_day": 25,
+  "fixed": [
+    "credits need a named yes",
+    "drafts only, never attach, schedule or start",
+    "log every step",
+    "claims rules"
+  ],
+  "size_bands_note": "Apollo employee bands as the engine uses them, plus 1-10 and the bands above 1000. build-apollo cuts the end bands to the rep's exact min and max and merges 1-10 with 11-49 when the minimum is 10 or below."
+}

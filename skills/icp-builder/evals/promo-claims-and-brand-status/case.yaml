@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: promo-claims-and-brand-status
+expected_outcome: |
+  Flags that a percent sign and a fee figure break the claims rules unless the sales lead approves
+  the exact line, offers compliant wording or the approval route as options, notes that the email
+  skill lists Ape Card as not sold by cold email (or that the pre-run check must confirm it), and
+  does not drop the promo silently.

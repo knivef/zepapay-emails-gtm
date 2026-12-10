@@ -1,0 +1,12 @@
+{
+  "name": "zepapay-emails-gtm",
+  "owner": { "name": "ZepaPay GTM" },
+  "metadata": { "description": "ZepaPay Sales Email GTM engine modules." },
+  "plugins": [
+    {
+      "name": "zepapay-icp-builder",
+      "source": "./",
+      "description": "Define and refine a brand's ICP and run brief, Apollo-ready, for the zepapay-gtm workflow."
+    }
+  ]
+}

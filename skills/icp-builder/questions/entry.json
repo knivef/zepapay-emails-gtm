@@ -1,0 +1,76 @@
+{
+  "bank": "entry",
+  "version": 1,
+  "note": "ICP step 1. Ask only the missing pieces, in one tool call.",
+  "questions": [
+    {
+      "id": "e.brand",
+      "slot": "Q0",
+      "modes": [
+        "quick",
+        "advanced",
+        "refine"
+      ],
+      "round": 0,
+      "header": "Brand",
+      "question": "Which brand is this ICP for?",
+      "multi_select": false,
+      "fills": "brand.name, brand.website",
+      "options_source": "runtime_profiles",
+      "builder": "brand_options",
+      "template": "<Brand>: <\"saved profile v<N>, updated <date>\" | \"known to the email skill: <Sells line, shortened>\">. <\"Refine loads it\" | \"Starts a new profile from its website and the <pack> pack\">. <Trade-off or status note, e.g. \"not sold by cold email yet\">.",
+      "recommended_rule": "the brand named in the chat > the most recently updated profile > the first active brand in highrisk-cold-email brands.md",
+      "options": [
+        {
+          "opt": "A",
+          "label": "RampMatch (Recommended)",
+          "description": "The partner directory brand the reps briefed most recently (v3). Starts a new profile from rampmatch.com and the matching industry pack, with the v3 brief as the quality bar. Pick it to rebuild or check that brief as a saved, versioned profile.",
+          "sets": "brand=RampMatch, website=https://rampmatch.com/"
+        },
+        {
+          "opt": "B",
+          "label": "ApeCard",
+          "description": "The card programme brand from the reps' first draft brief. Note: the email skill lists Ape Card as not sold by cold email yet, so the profile can be built but the run waits for the sales lead's go-ahead.",
+          "sets": "brand=ApeCard, website asked via Other if unknown"
+        }
+      ]
+    },
+    {
+      "id": "e.mode",
+      "slot": "Q00",
+      "modes": [
+        "quick",
+        "advanced",
+        "refine"
+      ],
+      "round": 0,
+      "header": "Mode",
+      "question": "How deep should we go?",
+      "multi_select": false,
+      "fills": "mode",
+      "options_source": "static_ranked",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Quick (Recommended)",
+          "description": "Seven short questions, each with an answer pre-filled from my research; the last one is a screen of defaults to confirm. About five minutes. Gives a complete, runnable profile; any part can be deepened later with refine or advanced setup.",
+          "sets": "mode=quick"
+        },
+        {
+          "opt": "B",
+          "label": "Advanced setup",
+          "description": "About 39 questions in ten rounds of up to four: evidence, leave-outs, signals, consent, segments, messaging and sending in detail. Takes 20 to 30 minutes. Best for a brand going live for real, or one with unusual rules or exclusions.",
+          "sets": "mode=advanced"
+        },
+        {
+          "opt": "C",
+          "label": "Refine a saved profile",
+          "description": "Loads this brand's saved profile and asks what changed: campaign results, won or lost deals, or rep notes. Small samples are treated as directional only. Saves a new version with a changelog entry and leaves every other field as it was.",
+          "sets": "mode=refine"
+        }
+      ],
+      "ask_if": "no mode named and no brief pasted",
+      "recommended_rule": "Refine if a profile exists, otherwise Quick. A pasted brief sets mode import without asking."
+    }
+  ]
+}

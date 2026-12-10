@@ -1,0 +1,1350 @@
+{
+  "bank": "advanced",
+  "version": 1,
+  "question_count": 39,
+  "rounds": {
+    "1": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "2": [
+      "B1",
+      "B2",
+      "C1",
+      "C4"
+    ],
+    "3": [
+      "C2",
+      "C3",
+      "C5",
+      "C6"
+    ],
+    "4": [
+      "C7",
+      "D1",
+      "E1",
+      "F1"
+    ],
+    "5": [
+      "D3",
+      "D4",
+      "D5",
+      "E2"
+    ],
+    "6": [
+      "E3",
+      "E4",
+      "E5",
+      "F2"
+    ],
+    "7": [
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ],
+    "8": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "9": [
+      "H5",
+      "I1",
+      "I2",
+      "I4"
+    ],
+    "10": [
+      "I3",
+      "J1",
+      "J2"
+    ]
+  },
+  "questions": [
+    {
+      "id": "a.what",
+      "slot": "A1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 1
+      },
+      "header": "What",
+      "question": "Which line best describes what the brand does?",
+      "multi_select": false,
+      "fills": "up to 3 phrasings (hero, meta description, first sentence of the about page), each ≤25 words, verbatim.",
+      "options_source": "research",
+      "builder": "what_it_does_candidates",
+      "template": "\"<phrasing>\". From <page>. Sets the 'What it does' line the email skill reads to understand the offer. <Trade-off: shorter and broader | more specific>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Your words, as typed (Recommended)",
+          "description": "Uses the description you gave when you named the brand, word for word, as the 'What it does' line. Nothing from the website could be read, so check the wording: the email skill relies on this line to understand the offer.",
+          "sets": "what_it_does = rep text"
+        },
+        {
+          "opt": "B",
+          "label": "Add the website first",
+          "description": "Pause the questions so you can give the website address in Other. I then read it for free and rebuild every option from what it says. Best when the brand's site is live, because options built from the site fit far better.",
+          "sets": "restart ICP step 2"
+        }
+      ],
+      "downstream": "BRAND section; ENG step 6. Source: v3."
+    },
+    {
+      "id": "q.offer",
+      "slot": "A2",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "advanced": 1
+      },
+      "shared_with": "quick.json",
+      "options": []
+    },
+    {
+      "id": "a.proof",
+      "slot": "A3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 1
+      },
+      "header": "Proof",
+      "question": "How should the emails use proof?",
+      "multi_select": false,
+      "fills": "messaging.proof",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Sourced facts only (Recommended)",
+          "description": "Only facts on the brand's own site or in the email skill's brand card, each stored with its URL. If there are none, emails go out without proof rather than with invented proof. Safest, since partners and regulators can read what the brands send.",
+          "sets": "proof.policy=sourced_only"
+        },
+        {
+          "opt": "B",
+          "label": "Named clients or partners",
+          "description": "Names live clients or partners, but only ones listed publicly on the brand's site or confirmed in writing by the sales lead. The strongest proof, and the riskiest if a name is wrong or not approved. Each name is stored with its source.",
+          "sets": "proof.policy=named_with_source; items from Other"
+        },
+        {
+          "opt": "C",
+          "label": "Lookalikes of a public list",
+          "description": "Points to the kind of companies already on a public directory or partner page, as RampMatch v3 did with a public catalogue, without naming any of them. Good for marketplaces. The list's URL is stored; no company name appears in an email.",
+          "sets": "proof.policy=lookalike_source; url from Other"
+        }
+      ]
+    },
+    {
+      "id": "a.promo",
+      "slot": "A4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 1
+      },
+      "header": "Promo",
+      "question": "Should the emails mention a promo?",
+      "multi_select": false,
+      "fills": "messaging.promo",
+      "options_source": "research",
+      "builder": "promo_options",
+      "template": "\"<promo text>\". <\"Passes the pre-check\" | \"Hits '<pattern>': the claims rules forbid fee figures and percent signs\">. <Effect: email 1 mentions it; the email skill has the final word>. <Trade-off>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "No promo (Recommended)",
+          "description": "Emails lead with the feature alone and make no offer. Nothing to clear with the sales lead, and nothing that reads as a price claim to the banks that see these emails. A promo can be added later with refine when one is approved.",
+          "sets": "promo.status=none"
+        },
+        {
+          "opt": "B",
+          "label": "A free offer, no figures",
+          "description": "A free listing, trial or set-up, worded without any number, percent sign or fee claim, for example 'list your brand for free'. It passes the pre-check, but the email skill still has the final word on whether and how it is said.",
+          "sets": "promo.text=Other; precheck"
+        },
+        {
+          "opt": "C",
+          "label": "A promo needing approval",
+          "description": "An offer with a figure, such as a fee discount. The claims rules allow it only if the sales lead approves the exact line in the email skill's approved lines. Until then the profile stores it as an open item and emails leave it out.",
+          "sets": "promo.status=needs_approved_line"
+        }
+      ],
+      "source": "HCE compliance.md and Approved lines; ApeCard and v3 promos."
+    },
+    {
+      "id": "b.evidence",
+      "slot": "B1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 2
+      },
+      "header": "Evidence",
+      "question": "How much customer evidence do we have?",
+      "multi_select": false,
+      "fills": "meta.evidence_level, exclusions.companies, targeting.lookalike_seeds",
+      "options_source": "static_ranked",
+      "options": [
+        {
+          "opt": "A",
+          "label": "None yet, a hypothesis (Recommended)",
+          "description": "No live customers to learn from yet. The profile is marked as a hypothesis, built from the site, the pack and the reps' judgement, and the first campaign sets the baseline. Refine then adjusts it from real replies and deals.",
+          "sets": "evidence_level=hypothesis"
+        },
+        {
+          "opt": "B",
+          "label": "A few, under five",
+          "description": "Name them in Other. Their domains are excluded so they never get a cold email, and up to five become lookalike seeds, labelled as a hypothesis because a handful of customers cannot prove what converts. Good for a sharper first list.",
+          "sets": "customers -> exclusions; seeds candidates"
+        },
+        {
+          "opt": "C",
+          "label": "Five or more customers",
+          "description": "Name the best five in Other, the ones that bought fast or grew. They become lookalike seeds and are excluded from cold email, and their shared traits shape the size and segment answers. The profile is marked as evidence-based.",
+          "sets": "evidence_level=evidence; seeds"
+        }
+      ],
+      "source": "Clay, closed-won (FW-S3); Clearbit (S10); Dunford (S13); lookalike caveats (S25)."
+    },
+    {
+      "id": "b.badfit",
+      "slot": "B2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 2
+      },
+      "header": "Bad fit",
+      "question": "What went wrong with past bad-fit customers?",
+      "multi_select": true,
+      "fills": "targeting.leave_outs, exclusions.country_tiers.extra, targeting.size",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "No data yet (Recommended)",
+          "description": "No lost deals or bad-fit customers to learn from. The leave-out list comes from the pack and the reps' judgement instead, kept to about five items so it is enforced, not just listed. Refine adds to it as deals are lost.",
+          "sets": "none"
+        },
+        {
+          "opt": "B",
+          "label": "Too small to onboard",
+          "description": "Deals failed because the company was too small to pass onboarding or to be worth the work. Raises the size floor by one Apollo band, and the founder fallback then rarely applies. Fewer companies, but fewer dead ends.",
+          "sets": "size floor +1 band"
+        },
+        {
+          "opt": "C",
+          "label": "Country or compliance",
+          "description": "Deals failed on the country the company is based in, or on compliance checks. Name the countries in Other: they are added to the soft exclusion tier with this as the logged reason, and can be lifted again later with a new reason.",
+          "sets": "soft extra countries + reason"
+        },
+        {
+          "opt": "D",
+          "label": "Wrong kind of company",
+          "description": "Deals failed because the company was not really the buyer, such as a consultancy or a reseller. Name the kind in Other: it becomes a leave-out with keywords Apollo can exclude, or a manual check at review if Apollo cannot.",
+          "sets": "leave_outs + not_keywords or manual_checks"
+        }
+      ],
+      "source": "anti-ICP, about five disqualifiers (FW-S36); Rework disqualifiers (S23)."
+    },
+    {
+      "id": "q.buyers",
+      "slot": "C1",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "advanced": 2
+      },
+      "shared_with": "quick.json",
+      "options": []
+    },
+    {
+      "id": "q.size",
+      "slot": "C4",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "advanced": 2
+      },
+      "shared_with": "quick.json",
+      "options": []
+    },
+    {
+      "id": "c.secondary",
+      "slot": "C2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 3
+      },
+      "header": "Secondary",
+      "question": "Which secondary buyers should we propose?",
+      "multi_select": true,
+      "fills": "targeting.secondary",
+      "options_source": "pack",
+      "builder": "adjacent_segments",
+      "template": "<Segment label>: <one line why it is adjacent>. Keywords: <2-3>. Searched as its own list after the primary, with its own pain. <Trade-off: more volume vs a second message to write>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Propose them in the run (Recommended)",
+          "description": "Lists the adjacent kinds of company as proposed secondaries, so the engine asks you to accept or drop each one at the start of the run, as RampMatch v3 asked. Keeps this profile focused on the primary group until the counts are known.",
+          "sets": "secondary.status=proposed"
+        },
+        {
+          "opt": "fallback B",
+          "label": "No secondaries",
+          "description": "Only the primary group is searched. One message, one list, the cleanest read on whether the ICP works. Adjacent kinds of company can be added with refine once the first campaign shows replies and meetings from the primary group.",
+          "sets": "secondary.status=none"
+        }
+      ],
+      "depends_on": [
+        "q.buyers"
+      ],
+      "source": "v3 (\"propose secondaries for me to accept or drop\")."
+    },
+    {
+      "id": "c.leaveout",
+      "slot": "C3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 3
+      },
+      "header": "Leave out",
+      "question": "Which kinds of company should we leave out?",
+      "multi_select": true,
+      "fills": "targeting.leave_outs",
+      "options_source": "pack",
+      "builder": "leave_out_options",
+      "template": "<Label>. Excluded with the Apollo phrases '<not_keyword 1>' and '<not_keyword 2>'; anything Apollo misses is dropped at review by name. <Why>. A few real targets that use these words may drop out.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Agencies and consultancies",
+          "description": "Consulting firms and digital or software agencies that use the industry's words because they serve it, not because they buy. Excluded with phrases such as 'consulting firm' and 'digital agency'; a few real targets may drop out.",
+          "sets": "leave_out agencies_consultancies"
+        },
+        {
+          "opt": "B",
+          "label": "Media, blogs and events",
+          "description": "News sites, trade publications and conference organisers that write about the industry. Apollo's keyword search returns them often, as the engine warns. Excluded with two-word phrases and checked again by name when the list is reviewed.",
+          "sets": "leave_out media_events"
+        },
+        {
+          "opt": "C",
+          "label": "Directories and comparison sites",
+          "description": "Business directories and comparison websites listing companies in the space. They are rarely buyers and may be competitors of a marketplace brand. Excluded with 'business directory' and 'comparison website', then checked by name at review.",
+          "sets": "leave_out directories"
+        }
+      ],
+      "depends_on": [
+        "q.buyers"
+      ],
+      "source": "FW-S23 (\"disqualifiers shape the list\"); v3 leave-outs; ENG prepare-list.md."
+    },
+    {
+      "id": "c.facet1",
+      "slot": "C5",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 3
+      },
+      "header": "(from pack)",
+      "question": "(from pack facet)",
+      "multi_select": false,
+      "fills": "targeting.facets",
+      "options_source": "pack",
+      "options_in_pack": "facets[0]",
+      "ask_if": "pack has at least 1 facet(s)",
+      "options": []
+    },
+    {
+      "id": "c.facet2",
+      "slot": "C6",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 3
+      },
+      "header": "(from pack)",
+      "question": "(from pack facet)",
+      "multi_select": false,
+      "fills": "targeting.facets",
+      "options_source": "pack",
+      "options_in_pack": "facets[1]",
+      "ask_if": "pack has at least 2 facet(s)",
+      "options": []
+    },
+    {
+      "id": "c.filters",
+      "slot": "C7",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 4
+      },
+      "header": "Fit filters",
+      "question": "Should we add any extra company filters?",
+      "multi_select": true,
+      "fills": "apollo.company_search extra filters",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Keywords only (Recommended)",
+          "description": "Uses the segment keywords, size, regions and exclusions only. Every filter is free to run and proven in the engine. Best for a first campaign; extra filters can be added with refine once you know which companies reply.",
+          "sets": "no extra filters"
+        },
+        {
+          "opt": "B",
+          "label": "Add a technology they use",
+          "description": "Keeps only companies Apollo sees using a named tool, such as a named checkout tool. Very precise, but Apollo detects few tools in many industries and each one needs a free test first. Name the tool in Other; untested tools are dropped.",
+          "sets": "currently_using_any_of_technology_uids"
+        },
+        {
+          "opt": "C",
+          "label": "Load a named list",
+          "description": "Searches a list of domains instead of keywords, such as firms on a public licence register or a competitor's partner page. The most exact list; it must be imported by hand first. Paste the source in Other; its URL is stored.",
+          "sets": "q_organization_domains_list (source url)"
+        },
+        {
+          "opt": "D",
+          "label": "Lookalikes of customers",
+          "description": "Adds up to five customer companies as seeds for Apollo's lookalike filter, labelled a hypothesis. Needs the customers named in the Evidence question. The filter is not yet tested on the free search, so it is checked before use.",
+          "sets": "lookalike_organization_ids (≤5)"
+        }
+      ],
+      "source": "technographics (FW-S7); PA §1b; lookalike caveats (FW-S25)."
+    },
+    {
+      "id": "q.regions",
+      "slot": "D1",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "advanced": 4
+      },
+      "shared_with": "quick.json",
+      "options": []
+    },
+    {
+      "id": "q.roles",
+      "slot": "E1",
+      "modes": [
+        "quick",
+        "advanced"
+      ],
+      "round": {
+        "advanced": 4
+      },
+      "shared_with": "quick.json",
+      "options": []
+    },
+    {
+      "id": "f.signals",
+      "slot": "F1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 4
+      },
+      "header": "Signals",
+      "question": "Which timing signals should rank the list?",
+      "multi_select": true,
+      "fills": "targeting.signals",
+      "options_source": "pack",
+      "builder": "signal_options",
+      "options": [
+        {
+          "opt": "last (or first)",
+          "label": "No signals yet",
+          "description": "Every company that fits is treated alike (standard list) and no timing filter is run. Simplest and fully free, and the first campaign still sets a baseline. Signals can be added with refine once you know which companies reply.",
+          "sets": "signals=none"
+        }
+      ],
+      "options_in_pack": "signals",
+      "source": "Clay, fit vs intent, max 2-3 signals (FW-S3, S4, S5); PA §2c."
+    },
+    {
+      "id": "d.tiers",
+      "slot": "D3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 5
+      },
+      "header": "Exclusions",
+      "question": "How should countries be excluded?",
+      "multi_select": false,
+      "fills": "exclusions.country_tiers",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Hard and soft tiers (Recommended)",
+          "description": "Hard: Cuba, Iran, North Korea, Crimea, Donetsk and Luhansk, never targeted. Soft, on by default: Russia, Belarus, Syria, Myanmar, other occupied Ukrainian regions, the FATF grey list (to verify) and Canada. Fits banks' scrutiny.",
+          "sets": "all entries applied"
+        },
+        {
+          "opt": "B",
+          "label": "Lift a soft country",
+          "description": "Keeps both tiers but allows one or more soft-tier countries, for example where the brand is licensed or has partners. Name them in Other; the next question asks the reason, which is saved in the profile and shown in every brief.",
+          "sets": "-> D3b"
+        },
+        {
+          "opt": "C",
+          "label": "Add more countries",
+          "description": "Keeps both tiers and adds countries the brand cannot serve, for example where its partners do not operate. Name them in Other; they join the soft tier with your reason, so a later run can lift them again if things change.",
+          "sets": "soft extra + reason"
+        }
+      ]
+    },
+    {
+      "id": "d.liftwhy",
+      "slot": "D3b",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 5
+      },
+      "header": "Reason",
+      "question": "Why is this country allowed?",
+      "multi_select": false,
+      "fills": "exclusions.country_tiers.soft_lifted",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Brand serves there (Recommended)",
+          "description": "The brand or its regulated partners are licensed for, or already serve, companies based there. Saved as the reason with today's date. Hard-tier countries cannot be lifted for any reason, and the lift is shown in every brief.",
+          "sets": "soft_lifted scope=profile"
+        },
+        {
+          "opt": "B",
+          "label": "Counsel cleared it",
+          "description": "Legal or compliance has confirmed outreach to companies based there is fine for this brand. Saved as the reason with today's date; add who cleared it and when in Other if you can, so the next rep can see it at a glance.",
+          "sets": "soft_lifted scope=profile"
+        },
+        {
+          "opt": "C",
+          "label": "This run only",
+          "description": "A business reason for one run only, typed in Other. Use it for a test in a new market. The country is allowed for the next run and then goes back on the soft list automatically, and the run prompt shows it under the run-only rules.",
+          "sets": "soft_lifted scope=next_run"
+        }
+      ],
+      "ask_if": "answer to d.tiers is 'Lift a soft country'",
+      "depends_on": [
+        "d.tiers"
+      ],
+      "follow_up_of": "d.tiers"
+    },
+    {
+      "id": "d.consent",
+      "slot": "D4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 5
+      },
+      "header": "Consent",
+      "question": "How should consent be handled by region?",
+      "multi_select": false,
+      "fills": "exclusions.consent",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Team default by region (Recommended)",
+          "description": "Canada out under CASL. US and UK limited companies open, with sole traders and free-mail addresses skipped in the UK. Elsewhere allowed with a logged legitimate-interest note, flagged for counsel before sending to more than 500 in a region.",
+          "sets": "consent=defaults"
+        },
+        {
+          "opt": "B",
+          "label": "Include Canada, with checks",
+          "description": "Lifts Canada for this brand, for example a Canadian-registered brand. Only published business addresses that fit the role are used, the sender is clearly identified and every email has a working unsubscribe, as the email skill's CASL note requires.",
+          "sets": "CA lifted (reason) + CASL lines"
+        },
+        {
+          "opt": "C",
+          "label": "UK and US only",
+          "description": "Targets only the two markets whose rules were confirmed from primary guidance, and drops the EU and other regions. The safest choice, but it cuts the EU, which is a core region for several brands. Use until counsel reviews the rest.",
+          "sets": "regions narrowed to GB, US"
+        }
+      ],
+      "source": "D7; PA §4b; HCE compliance.md."
+    },
+    {
+      "id": "d.companies",
+      "slot": "D5",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 5
+      },
+      "header": "Exclude cos",
+      "question": "Which companies should never be contacted?",
+      "multi_select": false,
+      "fills": "exclusions.companies",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Customers, partners, rivals (Recommended)",
+          "description": "Leaves out the brand's own customers, partners and direct competitors, plus the brand itself. Paste names or domains in Other, or say where the list is. Matched on all known domains in Apollo, so a renamed company is still caught.",
+          "sets": "exclusions.companies from Other"
+        },
+        {
+          "opt": "B",
+          "label": "Nothing extra",
+          "description": "No company list beyond the defaults: the brand's own domain, anyone who bounced, replied or unsubscribed before, and any company another brand has contacted. Fine for a brand with no customers yet; the brief records 'none' explicitly.",
+          "sets": "companies=none"
+        },
+        {
+          "opt": "C",
+          "label": "Import a file",
+          "description": "Use a CSV of company names or domains that you name in Other, such as a CRM export. Large lists are fine. Only names and domains are read, never people, and the domains are stored in the profile so every run of this brand skips them.",
+          "sets": "companies from file (names/domains only)"
+        }
+      ],
+      "source": "Rework account disqualifiers (FW-S23); ENG defaults §4; v3."
+    },
+    {
+      "id": "e.order",
+      "slot": "E2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 5
+      },
+      "header": "Order",
+      "question": "In what order should people be kept?",
+      "multi_select": false,
+      "fills": "people.priority_order",
+      "options_source": "static_ranked",
+      "template": "<1. tier 1>, <2. tier 2>, <3. tier 3>, then <rest>. When a company has more than the limit, the top people in this order are kept. <Engine relation clause>.",
+      "options": [
+        {
+          "opt": "A",
+          "label": "This order (Recommended)",
+          "description": "",
+          "sets": "ladder order",
+          "runtime": true
+        },
+        {
+          "opt": "B",
+          "label": "Most senior first",
+          "description": "Ranks people only by seniority, founders and C-suite first, then heads, directors and managers, whatever their department. Simple and close to the engine's own sort, but a CEO may crowd out the partnerships head who really decides.",
+          "sets": "order by seniority"
+        },
+        {
+          "opt": "C",
+          "label": "Function first",
+          "description": "Ranks by department first, in the order of the chosen roles, then by seniority inside each department. Puts the real decision makers on top in larger companies. Saved as a run rule, since it changes the engine's order.",
+          "sets": "order by function then seniority"
+        }
+      ],
+      "depends_on": [
+        "q.roles"
+      ]
+    },
+    {
+      "id": "e.max",
+      "slot": "E3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 6
+      },
+      "header": "Per company",
+      "question": "How many people per company?",
+      "multi_select": false,
+      "fills": "people.max_per_company",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "At most 3 (Recommended)",
+          "description": "The engine's default and what both rep briefs asked for. Three people reach the decision maker, a champion and a backup without the same email landing on many desks. Note the email skill's router says 2; the run's pre-checks flag it.",
+          "sets": "max=3"
+        },
+        {
+          "opt": "B",
+          "label": "At most 2",
+          "description": "Matches the email skill's router rule of two contacts per company per sequence. Fewer emails per office and less spam risk, but one less chance to reach the real decision maker. Saved as a run rule, passed to the engine's sort step.",
+          "sets": "max=2"
+        },
+        {
+          "opt": "C",
+          "label": "Only 1",
+          "description": "One person per company, the top of the role order. The lightest touch and the cleanest for small companies, but replies depend on one inbox. Best for very small firms or a sensitive market. Saved as a run rule for this brand.",
+          "sets": "max=1"
+        }
+      ]
+    },
+    {
+      "id": "e.fallback",
+      "slot": "E4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 6
+      },
+      "header": "Fallback",
+      "question": "What if nobody matches the chosen roles?",
+      "multi_select": false,
+      "fills": "people.fallback",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Founder or CEO under 50 (Recommended)",
+          "description": "At a company under 50 people where nobody matches the chosen roles, take the founder or CEO instead, as RampMatch v3 did. Small firms often have no partnerships or finance head, so this keeps good small companies in the list.",
+          "sets": "fallback below 50, up_to 1"
+        },
+        {
+          "opt": "B",
+          "label": "Founder or CEO, any size",
+          "description": "Wherever nobody matches the chosen roles, take the founder or CEO, whatever the company's size. Keeps more companies in, but at large firms the CEO rarely answers cold email about one product, so expect fewer replies there.",
+          "sets": "fallback any size"
+        },
+        {
+          "opt": "C",
+          "label": "No fallback",
+          "description": "A company with nobody in the chosen roles is skipped and logged with that reason. The cleanest list, and the log shows how many companies were lost this way, which tells you whether to widen the roles in a later version.",
+          "sets": "fallback=none"
+        }
+      ]
+    },
+    {
+      "id": "e.never",
+      "slot": "E5",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 6
+      },
+      "header": "Never",
+      "question": "Which roles are never contacted?",
+      "multi_select": false,
+      "fills": "people.never_contact",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Engine list, adjusted (Recommended)",
+          "description": "The engine's never-contact roles, minus any the chosen roles bring back in. HR, legal, compliance, design, support and junior roles always stay out. Any role brought back is shown under the run-only rules, as RampMatch v3 did.",
+          "sets": "never = default - delta"
+        },
+        {
+          "opt": "B",
+          "label": "Engine list as is",
+          "description": "Marketing, sales, business development, affiliates, HR, legal, compliance, design, support and junior roles are all skipped. No override at all. Pick this only if the chosen roles do not include any of them, or they will be dropped.",
+          "sets": "never = default"
+        },
+        {
+          "opt": "C",
+          "label": "Add more roles",
+          "description": "Keeps the adjusted engine list and adds roles you name in Other, such as finance at a brand sold to product teams. Added roles go into Apollo's excluded titles, so they never reach the sort step and never cost a credit.",
+          "sets": "never += Other; person_not_titles"
+        }
+      ]
+    },
+    {
+      "id": "f.nosignal",
+      "slot": "F2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 6
+      },
+      "header": "No signal",
+      "question": "What happens to companies with no signal?",
+      "multi_select": false,
+      "fills": "targeting.no_signal_handling",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Standard list, send anyway (Recommended)",
+          "description": "Companies that fit but show no signal are still emailed with the standard segment message, after the priority list. Nothing good is held back, and the first campaign shows whether signals matter for this brand at all. Near-fits stay a small test list.",
+          "sets": "tiers A then B; C ≤20%"
+        },
+        {
+          "opt": "B",
+          "label": "Priority list first, rest later",
+          "description": "Only companies with a live signal go into the first campaigns; the rest wait for a second wave. Sharper first emails and fewer credits up front, but a smaller first list and slower learning about the wider market.",
+          "sets": "tier A only, B in wave 2"
+        },
+        {
+          "opt": "C",
+          "label": "Signals as angle only",
+          "description": "Every company that fits is emailed at once, and a signal only changes the first line of its email, not the order. Simplest to run. Loses the chance to spend credits on the warmest companies first if the cap is reached.",
+          "sets": "no ordering by tier"
+        }
+      ],
+      "ask_if": "targeting.signals != none",
+      "depends_on": [
+        "f.signals"
+      ]
+    },
+    {
+      "id": "g.basis",
+      "slot": "G1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 7
+      },
+      "header": "Segment by",
+      "question": "How should campaigns be segmented?",
+      "multi_select": false,
+      "fills": "segments.basis, segments.merge",
+      "options_source": "static_ranked",
+      "recommended_rule": "≥2 primary segments with different pains -> B; GLOBAL or ≥2 regions -> A; otherwise C. C is never Recommended when `categories_mode = replace` (the role groups finance, leadership and tech do not fit replaced roles).",
+      "options": [
+        {
+          "opt": "A",
+          "label": "By region",
+          "description": "One campaign per region (LATAM, NA, EU, MEA, SEA, rest of APAC), sent in each region's timezone, as RampMatch v3 did. Best with one buyer group across many countries. A region under 20 leads merges into the nearest timezone.",
+          "sets": "basis=region; merge=nearest_timezone"
+        },
+        {
+          "opt": "B",
+          "label": "By buyer type",
+          "description": "One campaign per kind of company, such as two quite different customer types, each with its own pain and angle, as the ApeCard brief asked. Best when buyer types differ. A type under 20 leads merges into the closest type.",
+          "sets": "basis=buyer_type; merge=closest_type"
+        },
+        {
+          "opt": "C",
+          "label": "By role (engine default)",
+          "description": "One campaign per role group: finance, leadership and tech, the engine's default split, because the same product hurts a CFO and a CTO in different places. Best for one buyer type in one region. Groups under 20 leads merge.",
+          "sets": "basis=role; merge=engine"
+        }
+      ],
+      "depends_on": [
+        "q.regions",
+        "q.roles"
+      ]
+    },
+    {
+      "id": "g.split",
+      "slot": "G2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 7
+      },
+      "header": "Big lists",
+      "question": "What if more than 500 companies qualify?",
+      "multi_select": false,
+      "fills": "targeting.split_rule",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Split by region over 500 (Recommended)",
+          "description": "If more than 500 companies qualify, split them by region and show the count per region before finding people, as both rep briefs asked. Keeps each list workable and lets you approve credits region by region. The 500 matches the engine's own stop point.",
+          "sets": "split 500 by region"
+        },
+        {
+          "opt": "B",
+          "label": "Split by buyer type",
+          "description": "If more than 500 companies qualify, split them by kind of company first, then by region if a type is still over 500. Fits brands with several buyer types. Counts are shown per type before people are searched, and credits are approved type by type.",
+          "sets": "split 500 by type then region"
+        },
+        {
+          "opt": "C",
+          "label": "Tighten filters instead",
+          "description": "If more than 500 companies qualify, stop and tighten the keywords or size first, since a list that big usually means a loose filter, as the engine warns. Slower, but the list stays focused on the best-fitting companies.",
+          "sets": "split=tighten"
+        }
+      ]
+    },
+    {
+      "id": "g.credits",
+      "slot": "G3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 7
+      },
+      "header": "Credit cap",
+      "question": "What is the Apollo credit cap?",
+      "multi_select": false,
+      "fills": "run.credit_cap",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "500, split and ask (Recommended)",
+          "description": "Never more than 500 Apollo credits in total without asking. If the list needs more, it is split by region and you approve an allowance for each part, with the number, as RampMatch v3 set. Every spend still needs your named yes.",
+          "sets": "cap 500; above: split_and_ask"
+        },
+        {
+          "opt": "B",
+          "label": "250 to test first",
+          "description": "Caps the first run at 250 credits, enough for a test list across one or two segments. Learn which segments reply before spending more. Every spend still needs your named yes, and the cap can be raised with refine.",
+          "sets": "cap 250"
+        },
+        {
+          "opt": "C",
+          "label": "1,000 for a full run",
+          "description": "Allows up to 1,000 credits before asking, for a brand going live across several regions. Fewer pauses, but more spent before results come in. Each spend still needs your named yes with the number; this cap only sets the ceiling.",
+          "sets": "cap 1000"
+        }
+      ]
+    },
+    {
+      "id": "g.real",
+      "slot": "G4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 7
+      },
+      "header": "Run type",
+      "question": "Is this a test run or a real run?",
+      "multi_select": false,
+      "fills": "run.real_run, run.campaign_name_pattern",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Test run (Recommended)",
+          "description": "Campaign names carry TEST, the engine's default, so the team can tell trial runs from real ones in Smartlead and in the log. Campaigns are drafts either way. Switch to real in refine once the list and emails are approved.",
+          "sets": "real_run=false"
+        },
+        {
+          "opt": "B",
+          "label": "Real run",
+          "description": "Campaign names drop TEST, as RampMatch v3 asked, with the pattern '<List> | <Brand> | <Segment>'. The engine allows this on your word, and this profile records it. Campaigns are still created as drafts that you start yourself.",
+          "sets": "real_run=true"
+        }
+      ]
+    },
+    {
+      "id": "h.pain",
+      "slot": "H1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 8
+      },
+      "header": "Pain",
+      "question": "Which pain should the first email open on?",
+      "multi_select": false,
+      "fills": "messaging.pains",
+      "options_source": "pack",
+      "builder": "pain_options",
+      "template": "\"<pain text>\". The situation <segment label> are in, from <pack | site page>. Email 1 opens on it; later emails rotate angles. Stated as their problem, never as a promised result. <Trade-off>.",
+      "options": [
+        {
+          "opt": "C (static)",
+          "label": "Both, one per email",
+          "description": "Email 1 opens on the first pain and a later email on the second, so each email has its own angle, as the engine requires. Covers more readers, but each email has less room for the feature and the call to action.",
+          "sets": "pains=[p1,p2]"
+        },
+        {
+          "opt": "fallback B (generic, no pack pains)",
+          "label": "Type the pain",
+          "description": "Describe in Other the problem these companies have that the brand solves, in a sentence. It is stored word for word, checked against the claims rules, and used for email 1's opening. Best when you hear it on calls every week.",
+          "sets": "pains=[Other]"
+        }
+      ],
+      "depends_on": [
+        "q.buyers"
+      ],
+      "source": "CHAMP and GPCT, challenges first (FW-S18, S21); persona pains by vertical (S30)."
+    },
+    {
+      "id": "h.angles",
+      "slot": "H2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 8
+      },
+      "header": "Angles",
+      "question": "How should the email angles be set?",
+      "multi_select": false,
+      "fills": "messaging.sequence.angles, messaging.sequence.email_plan",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Email skill's rotation (Recommended)",
+          "description": "The email skill proposes its rotation for the brand, one new angle per email, and you approve it at the writing step. It knows which angles stay inside the claims rules, so this is the safest and fastest choice for a first run.",
+          "sets": "angles=email_skill"
+        },
+        {
+          "opt": "B",
+          "label": "Feature, pain, then proof",
+          "description": "Email 1 leads with the feature and any promo, email 2 with the segment's pain, email 3 with proof such as lookalike companies. A clear story arc. Saved as the angle order; the email skill still checks every line.",
+          "sets": "angles=[feature,pain,proof]"
+        },
+        {
+          "opt": "C",
+          "label": "I'll name them",
+          "description": "Type the angle of each email in Other, in order, for example 'free listing, then how matching works'. They are used as written if they pass the claims rules; if one does not, you get a compliant version to approve.",
+          "sets": "angles=Other"
+        }
+      ]
+    },
+    {
+      "id": "h.sequence",
+      "slot": "H3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 8
+      },
+      "header": "Sequence",
+      "question": "How many emails in the sequence?",
+      "multi_select": false,
+      "fills": "messaging.sequence.emails, messaging.sequence.delays_days",
+      "options_source": "static_ranked",
+      "options": [
+        {
+          "opt": "A",
+          "label": "3 emails: 0, +2, +3 (Recommended)",
+          "description": "The engine's default: email 1 on day 0, email 2 two days later and email 3 three days after that, each with a new angle and the later ones in the same thread. Nothing to override, and enough touches to get a reply.",
+          "sets": "3, [0,2,3]"
+        },
+        {
+          "opt": "B",
+          "label": "2 emails, second in thread",
+          "description": "Email 1, then a reply in the same thread four days later, as RampMatch v3 did. Shorter, kinder over holidays and easy to schedule around a blackout. Fewer touches, so fewer replies; saved as a run rule, since the engine's default is three.",
+          "sets": "2, [0,4]"
+        },
+        {
+          "opt": "C",
+          "label": "4 emails, short close",
+          "description": "The default three plus a short closing email a few days later, which the engine allows when the rules ask for four. One more chance to reply, but more load on the mailboxes and more risk of annoying the reader. Saved as a run rule.",
+          "sets": "4, [0,2,3,4]"
+        }
+      ]
+    },
+    {
+      "id": "h.cta",
+      "slot": "H4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 8
+      },
+      "header": "CTA",
+      "question": "What should the emails ask the reader to do?",
+      "multi_select": false,
+      "fills": "messaging.cta",
+      "options_source": "research",
+      "builder": "cta_options",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Ask for a reply (Recommended)",
+          "description": "Every email ends with a short question the reader can answer in one line, with no link. Best for deliverability and needs nothing to be ready before the start. Replies come to the sending mailbox, so someone must watch it.",
+          "sets": "cta.type=reply"
+        },
+        {
+          "opt": "B",
+          "label": "Book a call",
+          "description": "Later emails link to a booking page you give in Other; email 1 asks for a reply, since the email skill keeps links out of it. Saves back-and-forth, but the page must be live, and the start check confirms it before a start is offered.",
+          "sets": "cta.type=call, in_emails=[2..]"
+        },
+        {
+          "opt": "C",
+          "label": "Fill in a form",
+          "description": "Emails point to a sign-up or partner form on the brand's site, given in Other, as RampMatch v3 did. Good for partner programmes. The form must be live and working before any start is offered, and that is checked.",
+          "sets": "cta.type=form"
+        }
+      ],
+      "source": "`<CTA type> at <URL>. <\"Page opened fine\" | \"Page could not be opened\">. The email skill keeps links out of email 1, so email 1 asks for a reply and later emails carry the link. <Start rule: must be live>.`"
+    },
+    {
+      "id": "h.lang",
+      "slot": "H5",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 9
+      },
+      "header": "Language",
+      "question": "Which language should the emails use?",
+      "multi_select": false,
+      "fills": "messaging.language",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "English (Recommended)",
+          "description": "Every email in English, the engine's default and what all rep briefs used. Works for most business buyers in every region and is the simplest to check against the claims rules. Replies in other languages are handled by the reps by hand.",
+          "sets": "language=English"
+        },
+        {
+          "opt": "B",
+          "label": "Local language by region",
+          "description": "Spanish or Portuguese for LATAM and the local language elsewhere where the email skill can write it, English otherwise. Warmer opening, but every version needs the claims check and a reader for that language. Saved as a run rule.",
+          "sets": "language=by_region"
+        },
+        {
+          "opt": "C",
+          "label": "English plus LATAM",
+          "description": "English everywhere except LATAM, which gets Spanish, or Portuguese for Brazil. A middle path: the local language where it is likely to matter most, with two extra versions to check. Needs a reader for each language before approval.",
+          "sets": "language=en+latam"
+        }
+      ]
+    },
+    {
+      "id": "i.mailboxes",
+      "slot": "I1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 9
+      },
+      "header": "Mailboxes",
+      "question": "Which mailboxes and senders will be used?",
+      "multi_select": false,
+      "fills": "run.mailboxes, run.senders, run.mailbox_gates (names and addresses go to local.json)",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Brand domain, check later (Recommended)",
+          "description": "Uses mailboxes on the brand's own domain, as found in Smartlead at the mailbox step, with each mailbox's own signature as the sender. Nothing personal is stored here. The engine shows which are warmed up before you attach any.",
+          "sets": "mailboxes.domain; senders=from_signatures"
+        },
+        {
+          "opt": "B",
+          "label": "Name the senders",
+          "description": "Name each sender and their title, with the mailbox address, in Other. They are saved in a local file that git ignores, and filled into your copy of the run prompt so the engine checks each one exists and is warmed up.",
+          "sets": "senders -> local.json; titles -> profile"
+        },
+        {
+          "opt": "C",
+          "label": "Senders, with a date gate",
+          "description": "As naming the senders, plus a date before which a mailbox must not be attached, for example while it is still warming up, as RampMatch v3 set. On or after that date the mailbox still has to pass the ready check.",
+          "sets": "+ mailbox_gates"
+        }
+      ]
+    },
+    {
+      "id": "i.timing",
+      "slot": "I2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 9
+      },
+      "header": "Timing",
+      "question": "When should the emails be sent?",
+      "multi_select": false,
+      "fills": "run.timing",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Office hours, local (Recommended)",
+          "description": "09:00 to 17:00, Monday to Friday, in each campaign's region timezone, and GMT+1 for a campaign that mixes regions. Emails land in the working day. The engine shows the timezone it proposes for each campaign for your answer.",
+          "sets": "09:00-17:00 Mon-Fri, region tz, mixed UTC+01:00"
+        },
+        {
+          "opt": "B",
+          "label": "09:00 to 21:00, local",
+          "description": "09:00 to 21:00, Monday to Friday, in each region's timezone, GMT+1 for mixed campaigns, as RampMatch v3 set. A longer window spreads the load over fewer days, but evening emails sit unread until the next morning.",
+          "sets": "09:00-21:00"
+        },
+        {
+          "opt": "C",
+          "label": "One timezone for all",
+          "description": "Every campaign sends 09:00 to 17:00, Monday to Friday, in one timezone you name in Other. Simplest to schedule and check, but companies far from that timezone get emails at night and may reply less. Fits a single-region run.",
+          "sets": "fixed tz"
+        }
+      ]
+    },
+    {
+      "id": "i.start",
+      "slot": "I4",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 9
+      },
+      "header": "Start",
+      "question": "When may the run start?",
+      "multi_select": false,
+      "fills": "run.start",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "When checks pass (Recommended)",
+          "description": "As soon as every attached mailbox is ready and any CTA page is live with a working form. The engine shows both results, then you start by hand in Smartlead: it never starts, schedules or attaches anything itself.",
+          "sets": "start=asap_after_checks"
+        },
+        {
+          "opt": "B",
+          "label": "On a set date",
+          "description": "Not before a date you give in Other, and only once the same checks pass. Useful for a product launch or after a holiday. The engine never starts a campaign itself: it reports the checks on that date, and you start by hand in Smartlead.",
+          "sets": "start=date"
+        },
+        {
+          "opt": "C",
+          "label": "Hold until I say",
+          "description": "No start date at all: campaigns stay as drafts after loading until you say the word in a later chat. Use it when something outside the run, such as a partner's approval, must happen first. The checks still run when you return.",
+          "sets": "start=hold"
+        }
+      ]
+    },
+    {
+      "id": "i.holidays",
+      "slot": "I3",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 10
+      },
+      "header": "Holidays",
+      "question": "How should the holiday period be handled?",
+      "multi_select": false,
+      "fills": "run.blackouts, run.waves",
+      "options_source": "static_ranked",
+      "builder": "holiday_options",
+      "options": [
+        {
+          "opt": "A",
+          "label": "No pause needed (Recommended)",
+          "description": "No known blackout falls inside this run's dates, so emails go out on the normal schedule. If a local holiday matters, such as a national holiday in one region, pick the next option and type its dates in Other.",
+          "sets": "blackouts=[]"
+        },
+        {
+          "opt": "B",
+          "label": "Add a blackout",
+          "description": "Type the dates and the regions in Other, for example a national holiday. No email is sent to those regions on those dates, and later emails are pushed past them. Saved in the profile, so the next run of this brand sees it too.",
+          "sets": "blackouts += Other"
+        }
+      ],
+      "source": "`data/blackouts.json` + `run.blackouts`, against start date + sequence span. Asked with templates when there is an overlap; with the static set otherwise."
+    },
+    {
+      "id": "j.metric",
+      "slot": "J1",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 10
+      },
+      "header": "Success",
+      "question": "What counts as success?",
+      "multi_select": false,
+      "fills": "meta.success_metric",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "Positive replies and meetings (Recommended)",
+          "description": "A segment works if it brings positive replies and booked meetings, counted per segment. Replies alone mislead, and small lists only give a direction. Refine uses this to decide what to keep, narrow or drop in the next version.",
+          "sets": "success_metric=positive_and_meetings"
+        },
+        {
+          "opt": "B",
+          "label": "Meetings only",
+          "description": "Only booked meetings count. The truest measure of fit, but meetings are few, so most segments will be too small to judge for several campaigns. Good for brands with a long sales cycle where replies rarely mean intent.",
+          "sets": "meetings"
+        },
+        {
+          "opt": "C",
+          "label": "Any reply",
+          "description": "Every reply counts, positive or not. Gives a reading fastest on small lists, but out-of-office notes and 'not interested' inflate it, so it can keep a weak segment alive. Use it only for a first quick test of a brand-new market.",
+          "sets": "any_reply"
+        }
+      ]
+    },
+    {
+      "id": "j.review",
+      "slot": "J2",
+      "modes": [
+        "advanced"
+      ],
+      "round": {
+        "advanced": 10
+      },
+      "header": "Review",
+      "question": "When should this profile be reviewed?",
+      "multi_select": false,
+      "fills": "meta.review_by",
+      "options_source": "static",
+      "options": [
+        {
+          "opt": "A",
+          "label": "After the first campaign (Recommended)",
+          "description": "Review when the first campaign's sequence has finished for every lead, usually two to three weeks after the start. The first real numbers for this brand arrive then, and refine sets the next review date from that point onward.",
+          "sets": "review_by = last scheduled email + 14d"
+        },
+        {
+          "opt": "B",
+          "label": "Monthly",
+          "description": "Review on the same day each month, whatever has been sent. Keeps the profile fresh while volumes are low, though early months may show too little data to change anything. The review date is saved and shown in each brief.",
+          "sets": "+30d"
+        },
+        {
+          "opt": "C",
+          "label": "Quarterly",
+          "description": "Review every three months, the cadence vendors such as Apollo suggest for an ICP. Less effort, and more data per review, but a weak segment can run for weeks before anyone looks. Signals and exclusions may date in between.",
+          "sets": "+90d"
+        }
+      ]
+    }
+  ],
+  "note": "39 questions in 10 rounds of at most 4. Slots A2, C1, C4, D1 and E1 are the quick questions (same ids, same texts): read them from quick.json. D3b is a follow-up to D3 and is not counted. Facet slots C5 and C6 are read from the pack."
+}

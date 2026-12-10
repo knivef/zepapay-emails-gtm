@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "labels": {
+    "v3-ready": {
+      "blockers": "all pass",
+      "min_v3_bar": 30
+    },
+    "usable": {
+      "blockers": "all pass",
+      "min_v3_bar": 24
+    },
+    "draft": {
+      "otherwise": true
+    }
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "kind": "v3_bar",
+      "check": "Brand identified",
+      "fields": "brand.name, website, what_it_does",
+      "pass_when": "all set",
+      "blocker": true
+    },
+    {
+      "id": "C02",
+      "kind": "v3_bar",
+      "check": "Lead feature",
+      "fields": "brand.lead_feature",
+      "pass_when": "set",
+      "blocker": true
+    },
+    {
+      "id": "C03",
+      "kind": "v3_bar",
+      "check": "Proof policy",
+      "fields": "messaging.proof.policy",
+      "pass_when": "set; every item has a source URL",
+      "blocker": false
+    },
+    {
+      "id": "C04",
+      "kind": "v3_bar",
+      "check": "Promo decided",
+      "fields": "messaging.promo",
+      "pass_when": "none, or text with precheck pass, or needs_approved_line with an open item",
+      "blocker": false
+    },
+    {
+      "id": "C05",
+      "kind": "v3_bar",
+      "check": "Email skill status known",
+      "fields": "brand.email_skill_status",
+      "pass_when": "active, or an open item for the pre-run check",
+      "blocker": false
+    },
+    {
+      "id": "C06",
+      "kind": "v3_bar",
+      "check": "Primary as one named buyer group",
+      "fields": "targeting.primary, apollo.company_search.q_organization_keyword_tags",
+      "pass_when": "label set; 3-6 keywords",
+      "blocker": true
+    },
+    {
+      "id": "C07",
+      "kind": "v3_bar",
+      "check": "Secondaries decided",
+      "fields": "targeting.secondary.status",
+      "pass_when": "proposed, accepted or none",
+      "blocker": false
+    },
+    {
+      "id": "C08",
+      "kind": "v3_bar",
+      "check": "Leave-outs (negative ICP)",
+      "fields": "targeting.leave_outs",
+      "pass_when": "at least 1, or explicit none",
+      "blocker": false
+    },
+    {
+      "id": "C09",
+      "kind": "v3_bar",
+      "check": "Size band",
+      "fields": "apollo.company_search.organization_num_employees_ranges",
+      "pass_when": "at least 1 range",
+      "blocker": true
+    },
+    {
+      "id": "C10",
+      "kind": "v3_bar",
+      "check": "Regions by HQ",
+      "fields": "targeting.regions",
+      "pass_when": "include set; basis hq",
+      "blocker": true
+    },
+    {
+      "id": "C11",
+      "kind": "v3_bar",
+      "check": "Sanctioned countries named",
+      "fields": "exclusions.country_tiers.hard",
+      "pass_when": "at least 1 entry with countries listed",
+      "blocker": true
+    },
+    {
+      "id": "C12",
+      "kind": "v3_bar",
+      "check": "Soft tier logged",
+      "fields": "exclusions.country_tiers.soft_applied, soft_lifted",
+      "pass_when": "every soft entry is applied or lifted with a reason",
+      "blocker": false
+    },
+    {
+      "id": "C13",
+      "kind": "v3_bar",
+      "check": "Consent by region",
+      "fields": "exclusions.consent",
+      "pass_when": "rules present for each included region",
+      "blocker": false
+    },
+    {
+      "id": "C14",
+      "kind": "v3_bar",
+      "check": "Company exclusions decided",
+      "fields": "exclusions.companies",
+      "pass_when": "list or explicit none",
+      "blocker": false
+    },
+    {
+      "id": "C15",
+      "kind": "v3_bar",
+      "check": "Role priority order",
+      "fields": "people.priority_order",
+      "pass_when": "at least 3 ranked tiers with titles",
+      "blocker": true
+    },
+    {
+      "id": "C16",
+      "kind": "v3_bar",
+      "check": "People per company",
+      "fields": "people.max_per_company",
+      "pass_when": "1 to 3",
+      "blocker": true
+    },
+    {
+      "id": "C17",
+      "kind": "v3_bar",
+      "check": "Small-company fallback",
+      "fields": "people.fallback",
+      "pass_when": "set, or explicit none",
+      "blocker": false
+    },
+    {
+      "id": "C18",
+      "kind": "v3_bar",
+      "check": "Never-contact list",
+      "fields": "people.never_contact",
+      "pass_when": "explicit list",
+      "blocker": false
+    },
+    {
+      "id": "C19",
+      "kind": "v3_bar",
+      "check": "Role overrides flagged",
+      "fields": "meta.engine_overrides",
+      "pass_when": "every conflict with engine-defaults is listed as run-only",
+      "blocker": true
+    },
+    {
+      "id": "C20",
+      "kind": "v3_bar",
+      "check": "Email quality",
+      "fields": "people.email_rules",
+      "pass_when": "verified_only true; catch-all held",
+      "blocker": false
+    },
+    {
+      "id": "C21",
+      "kind": "v3_bar",
+      "check": "Credit cap with split",
+      "fields": "run.credit_cap",
+      "pass_when": "total set; above-cap rule set",
+      "blocker": true
+    },
+    {
+      "id": "C22",
+      "kind": "v3_bar",
+      "check": "Segment basis and merge",
+      "fields": "segments.basis, segments.merge",
+      "pass_when": "both set",
+      "blocker": false
+    },
+    {
+      "id": "C23",
+      "kind": "v3_bar",
+      "check": "Split rule for big lists",
+      "fields": "targeting.split_rule",
+      "pass_when": "threshold and axis set",
+      "blocker": false
+    },
+    {
+      "id": "C24",
+      "kind": "v3_bar",
+      "check": "Contact history and one brand",
+      "fields": "exclusions.contact_history",
+      "pass_when": "skip bounced, replied, unsubscribed; one brand per company",
+      "blocker": false
+    },
+    {
+      "id": "C25",
+      "kind": "v3_bar",
+      "check": "Campaign naming and run type",
+      "fields": "run.campaign_name_pattern, run.real_run",
+      "pass_when": "both set",
+      "blocker": false
+    },
+    {
+      "id": "C26",
+      "kind": "v3_bar",
+      "check": "Sequence",
+      "fields": "messaging.sequence",
+      "pass_when": "count, delays or waves, angle rule",
+      "blocker": true
+    },
+    {
+      "id": "C27",
+      "kind": "v3_bar",
+      "check": "CTA",
+      "fields": "messaging.cta",
+      "pass_when": "type set; if a URL is given, must_be_live is set",
+      "blocker": false
+    },
+    {
+      "id": "C28",
+      "kind": "v3_bar",
+      "check": "Language",
+      "fields": "messaging.language",
+      "pass_when": "set",
+      "blocker": false
+    },
+    {
+      "id": "C29",
+      "kind": "v3_bar",
+      "check": "Mailboxes and senders",
+      "fields": "run.mailboxes",
+      "pass_when": "domain set; senders referenced or 'from mailbox signatures'",
+      "blocker": false
+    },
+    {
+      "id": "C30",
+      "kind": "v3_bar",
+      "check": "Timing",
+      "fields": "run.timing",
+      "pass_when": "window, days, timezone rule",
+      "blocker": false
+    },
+    {
+      "id": "C31",
+      "kind": "v3_bar",
+      "check": "Holidays checked",
+      "fields": "run.blackouts, run.waves",
+      "pass_when": "overlap computed; waves set if it overlaps",
+      "blocker": false
+    },
+    {
+      "id": "C32",
+      "kind": "v3_bar",
+      "check": "Start rule",
+      "fields": "run.start",
+      "pass_when": "preconditions listed; never_start_without_rep true",
+      "blocker": true
+    },
+    {
+      "id": "X1",
+      "kind": "extra",
+      "check": "Pain per segment",
+      "fields": "messaging.pains",
+      "pass_when": "at least 1 per primary segment",
+      "blocker": false
+    },
+    {
+      "id": "X2",
+      "kind": "extra",
+      "check": "Timing triggers",
+      "fields": "targeting.signals",
+      "pass_when": "1 to 3, or explicit none",
+      "blocker": false
+    }
+  ]
+}

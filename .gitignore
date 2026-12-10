@@ -1,0 +1,17 @@
+# Lead data is personal data. It stays on this machine, never in git.
+gtm-runs/
+*.csv
+
+# Secrets
+.env
+.env.*
+
+# The rep's own rules hold their name
+my-rules.md
+
+.DS_Store
+
+# Team data: sender names, mailbox addresses, test recipients (decision 10)
+local.json
+**/local.json
+**/run-prompt.local.md

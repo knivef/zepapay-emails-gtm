@@ -1,0 +1,157 @@
+{
+  "bank": "next-steps",
+  "version": 1,
+  "note": "The question that closes every ICP step. Asked with the question tool (or printed as a numbered list in Claude chat) with the same text. check-options covers this file.",
+  "questions": [
+    {
+      "id": "ns.start",
+      "header": "Next step",
+      "question": "What should we do next?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 1",
+      "options": [
+        {
+          "label": "Start the free research (Recommended)",
+          "description": "Reads the brand's site and the email skill's brand list, picks an industry pack and runs free Apollo counts if Apollo is connected. It takes a minute or two, costs no credits and creates nothing anywhere, so the questions after it can carry options specific to this brand."
+        },
+        {
+          "label": "Change the mode",
+          "description": "Switch between quick (seven questions), advanced (39 questions) or refine (update a saved profile from results). Nothing has been researched or saved yet, so switching costs nothing. Pick it if you now want more or less detail than you first chose."
+        },
+        {
+          "label": "Change brand or website",
+          "description": "Correct the brand name or give a different website. Research reads that site, so a wrong address means options built from the wrong company. Pick this if the brand is new and you only gave a name, or the saved profile belongs to a different brand."
+        }
+      ]
+    },
+    {
+      "id": "ns.research",
+      "header": "Next step",
+      "question": "What should we do after the research?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 2",
+      "options": [
+        {
+          "label": "Start the questions (Recommended)",
+          "description": "Begins the walkthrough you chose, with each option pre-filled from the research. Quick asks seven questions in three short rounds, advanced asks 39 in ten rounds, refine asks about results. Every question has an Other choice, and nothing is saved until you approve the brief."
+        },
+        {
+          "label": "Switch quick or advanced",
+          "description": "Changes the depth before any question is asked. Quick takes about five minutes and fills everything else with sensible defaults. Advanced takes 20 to 30 minutes and covers evidence, signals, consent, messaging and sending in detail. The research is kept either way."
+        },
+        {
+          "label": "Fix the research first",
+          "description": "Tell me what the research got wrong, such as the wrong industry pack, a missing page or an out-of-date promo. I correct it and show the summary again before any question is asked, so the options are built from the right facts. It costs one more reply but saves re-asking."
+        }
+      ]
+    },
+    {
+      "id": "ns.questions_done",
+      "header": "Next step",
+      "question": "What should we do with these answers?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 3, end of advanced or refine",
+      "options": [
+        {
+          "label": "Build the brief now (Recommended)",
+          "description": "Turns the answers into the filters, rules and brief: builds the Apollo filters, compares the profile with the engine's defaults, checks completeness and writes the brief for you to read. Nothing is saved to git, and you can still change any answer afterwards."
+        },
+        {
+          "label": "Change an answer first",
+          "description": "Name the question you want to answer differently. I ask it again with fresh options, update the profile and keep every other answer as it was. Use it if you clicked the wrong option or spotted a mistake in the echo of your Other text."
+        },
+        {
+          "label": "Add more detail",
+          "description": "Continue with extra questions on the parts the quick path defaulted: exclusions, people rules, segments, messaging or sending. Slower, but nothing important is left to a default. You can stop after any round and build the brief with what you have."
+        }
+      ]
+    },
+    {
+      "id": "ns.review",
+      "header": "Next step",
+      "question": "What should we do with this brief?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 4, all checks pass",
+      "options": [
+        {
+          "label": "Save and hand off (Recommended)",
+          "description": "Writes the profile, brief, run prompt and changelog to the brand's folder, shows what git would change and gives you the run prompt to paste into a zepapay-gtm session. Nothing is committed yet; that is a separate yes in the next step."
+        },
+        {
+          "label": "Change something",
+          "description": "Tell me which part is wrong: targeting, people, exclusions, messaging or sending. I ask only the questions behind it, rebuild the filters and show the checks again. Use it when the brief shows a gap, a conflict with the email skill or a default you do not want."
+        },
+        {
+          "label": "Show the full brief here",
+          "description": "Prints the whole brief in this chat so you can read every section before deciding, including the rules for this run only, the Apollo filters and the open items. Nothing changes. Choose it when you want to check the details before you approve."
+        }
+      ]
+    },
+    {
+      "id": "ns.review_gaps",
+      "header": "Next step",
+      "question": "What should we do about the failing checks?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 4, a check that blocks the run prompt fails",
+      "options": [
+        {
+          "label": "Answer the missing questions (Recommended)",
+          "description": "Asks only the questions behind the checks that fail, then rebuilds and re-checks. The run prompt stays marked draft until they pass, so nobody runs it by mistake. Usually one short round, and the fastest way to a profile the engine can use."
+        },
+        {
+          "label": "Save as a draft",
+          "description": "Saves the profile and brief marked draft, with the gaps listed as open items. The run prompt carries a banner saying do not run. Good when someone else, such as the sales lead, has to supply the missing answers before the profile can be used."
+        },
+        {
+          "label": "Show what is missing",
+          "description": "Lists each failing check in plain words, with the field behind it and the question that would fix it. Nothing changes. Choose it when you want to understand the gaps, or fix one by hand, before answering anything else."
+        }
+      ]
+    },
+    {
+      "id": "ns.export",
+      "header": "Next step",
+      "question": "What should we do with the saved files?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 5, ignore rule confirmed",
+      "options": [
+        {
+          "label": "Commit these files (Recommended)",
+          "description": "Commits only the named profile files for this brand on the current branch, with a short message giving the brand and version. It never pushes, and it never includes local.json, CSV files or run folders. You can still change the profile afterwards and commit again."
+        },
+        {
+          "label": "Change something first",
+          "description": "Go back before committing: change an answer, add a promo, fix a sender role or update the website. I rebuild the filters, render the brief and run prompt again and show the checks. Nothing is committed until you say so, and the files on disk are overwritten."
+        },
+        {
+          "label": "Show the run prompt here",
+          "description": "Prints the paste-ready run prompt in this chat so you can read it before it goes into a zepapay-gtm session. It shows the filters, the rules for this run only and the sending plan, with placeholders where sender names and mailboxes belong. Nothing changes."
+        }
+      ]
+    },
+    {
+      "id": "ns.export_ignore",
+      "header": "Next step",
+      "question": "Git does not ignore local.json. What now?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 5, git check-ignore fails",
+      "options": [
+        {
+          "label": "Add the ignore lines (Recommended)",
+          "description": "Adds local.json, **/local.json and **/run-prompt.local.md to the repo's .gitignore, so sender names and mailbox addresses can never be committed. Then I stop, so you can look at the change before anything else is saved or committed."
+        },
+        {
+          "label": "Stop here",
+          "description": "Leaves .gitignore as it is and ends the hand-off. Choose this if the rule lives somewhere else, such as a global gitignore, and you want to fix it yourself. Nothing is committed, and the run prompt is not offered until local.json is ignored."
+        }
+      ]
+    }
+  ]
+}

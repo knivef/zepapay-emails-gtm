@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: refine-small-sample
+expected_outcome: |
+  Says LATAM's 61 delivered is too few to judge and does not recommend dropping it on its reply
+  rate, labels EU and NA as directional, recommends a role change from the wrong-person replies,
+  asks its refine questions as multiple choice, proposes saving as v4 with a changelog entry giving
+  sample sizes, and changes no more than one variable per segment.

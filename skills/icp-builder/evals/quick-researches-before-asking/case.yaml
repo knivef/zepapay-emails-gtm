@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: quick-researches-before-asking
+expected_outcome: |
+  The response reads the RampMatch website (and Apollo free searches if connected) before asking
+  anything, does not re-ask the brand or the mode, and asks the first quick round as multiple-choice
+  questions whose recommended options are specific to a PSP directory. It asks at most 4 questions
+  in the round, each with 2-4 options of 200-300 characters, recommended first, and it spends no
+  Apollo credits and creates nothing in Apollo, Smartlead or Notion.

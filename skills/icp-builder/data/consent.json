@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "rules": {
+    "CA": {
+      "scope": "Canada, by HQ and person location",
+      "status": "soft_excluded",
+      "line": "Canada excluded (CASL) unless lifted with a reason.",
+      "if_lifted": "Published business address only, sender identified, working unsubscribe.",
+      "enforced": "organization_not_locations, person_not_locations"
+    },
+    "US": {
+      "scope": "United States",
+      "status": "open",
+      "line": "US: brand postal address in the mailbox signature; working opt-out (CAN-SPAM).",
+      "enforced": "brief line; engine step 8 signature check"
+    },
+    "GB": {
+      "scope": "United Kingdom",
+      "status": "open_limited_companies",
+      "line": "UK: limited companies only. Skip sole traders, partnerships and free-mail addresses (PECR).",
+      "enforced": "engine step 5: drop leads whose email domain is in free_mail_domains"
+    },
+    "EU_EEA": {
+      "scope": "EU region countries except GB",
+      "status": "allowed_li_note",
+      "line": "EU: legitimate interest logged. Counsel review before sending to more than 500 leads in this region in one run.",
+      "counsel_flag_over_leads": 500,
+      "enforced": "brief line, LI note; review step flags any region split over 500"
+    },
+    "LATAM": {
+      "scope": "LATAM",
+      "status": "allowed_li_note",
+      "line": "LATAM: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+      "counsel_flag_over_leads": 500
+    },
+    "MEA": {
+      "scope": "MEA",
+      "status": "allowed_li_note",
+      "line": "MEA: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+      "counsel_flag_over_leads": 500
+    },
+    "SEA": {
+      "scope": "SEA",
+      "status": "allowed_li_note",
+      "line": "SEA: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+      "counsel_flag_over_leads": 500
+    },
+    "APAC_REST": {
+      "scope": "Rest of APAC",
+      "status": "allowed_li_note",
+      "line": "Rest of APAC: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+      "counsel_flag_over_leads": 500
+    }
+  },
+  "region_keys": {
+    "NA": [
+      "US",
+      "CA"
+    ],
+    "EU": [
+      "EU_EEA",
+      "GB"
+    ],
+    "LATAM": [
+      "LATAM"
+    ],
+    "MEA": [
+      "MEA"
+    ],
+    "SEA": [
+      "SEA"
+    ],
+    "APAC_REST": [
+      "APAC_REST"
+    ]
+  },
+  "free_mail_domains": [
+    "gmail.com",
+    "googlemail.com",
+    "yahoo.com",
+    "yahoo.co.uk",
+    "hotmail.com",
+    "hotmail.co.uk",
+    "outlook.com",
+    "live.com",
+    "msn.com",
+    "icloud.com",
+    "me.com",
+    "aol.com",
+    "proton.me",
+    "protonmail.com",
+    "gmx.com",
+    "gmx.net",
+    "yandex.com",
+    "mail.ru",
+    "qq.com",
+    "163.com"
+  ],
+  "li_note_template": "Purpose: offer {what_it_does} to {primary_label}. Necessity: the contacts hold roles that decide on this. Balance: business addresses only, role-relevant message, sender identified, opt-out in every email, objections suppressed at once."
+}

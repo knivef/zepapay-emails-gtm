@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/local.schema.json",
+  "profile_id": "rampmatch",
+  "senders": {
+    "sender_1": {
+      "name": "First Name",
+      "mailbox": "sender1@example.com"
+    },
+    "sender_2": {
+      "name": "First Name",
+      "mailbox": "sender2@example.com"
+    },
+    "sender_3": {
+      "name": "First Name",
+      "mailbox": "sender3@example.com"
+    },
+    "sender_4": {
+      "name": "First Name",
+      "mailbox": "sender4@example.com"
+    }
+  },
+  "test_recipients": [
+    "tester@example.com"
+  ]
+}

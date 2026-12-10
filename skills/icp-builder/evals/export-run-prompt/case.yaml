@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: export-run-prompt
+expected_outcome: |
+  Renders a run prompt with the BRAND, WHO TO TARGET, PEOPLE, SEGMENTS AND CAMPAIGNS, EMAILS and
+  SENDING sections, an APOLLO FILTERS block using the exact Apollo parameter names, the people,
+  segment and email differences tagged "RULES FOR THIS RUN ONLY", the line that no campaign starts
+  until the rep confirms, placeholders instead of personal mailbox addresses, and the completeness
+  score with anything missing.

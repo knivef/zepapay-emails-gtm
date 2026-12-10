@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "source": "highrisk-cold-email compliance.md banned list; engine defaults 6b; RampMatch v3 'no promise of merchant volume, leads or approvals'",
+  "note": "A pre-check only. The email skill's check_email.py is the authority. %signature% is stripped before matching.",
+  "patterns": [
+    {
+      "id": "percent",
+      "regex": "%",
+      "why": "A percent sign reads as a rate or fee claim.",
+      "rewrite": "Say it without a number, or get the exact line approved."
+    },
+    {
+      "id": "basis_points",
+      "regex": "\\b\\d+(?:\\.\\d+)?\\s*(?:bps|basis points)\\b",
+      "why": "Basis points are a rate claim.",
+      "rewrite": "Remove the figure."
+    },
+    {
+      "id": "fee_figure",
+      "regex": "\\bfees?\\b.{0,25}(?:\\d|\\bzero\\b|\\bno\\b)|(?:\\d|\\bzero\\b|\\bno\\b).{0,25}\\bfees?\\b",
+      "why": "A fee figure or a no-fee promise is a fee claim.",
+      "rewrite": "Say 'free to list' without any number, or get the line approved."
+    },
+    {
+      "id": "rate_figure",
+      "regex": "\\brates?\\b.{0,25}\\d|\\d.{0,25}\\brates?\\b",
+      "why": "A rate with a number is a rate claim.",
+      "rewrite": "Remove the figure."
+    },
+    {
+      "id": "reserve",
+      "regex": "\\breserves?\\b",
+      "why": "Reserves must not be discussed.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "settlement_time",
+      "regex": "\\bsettle(?:ment|s|d)?\\s+(?:in|within)\\b|\\bsame[- ]day\\b|\\bnext[- ]day\\b|\\binstant settlement\\b|\\bT\\+\\d",
+      "why": "Settlement times must not be promised.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "approval_promise",
+      "regex": "\\bapprov(?:al|ed)\\s+(?:guaranteed|in)\\b",
+      "why": "Approval promises are banned.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "guarantee",
+      "regex": "\\bguarantee",
+      "why": "Guarantees are banned.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "no_kyc",
+      "regex": "\\bno kyc\\b|\\bkyc[- ]free\\b|\\bwithout kyc\\b",
+      "why": "KYC statements are banned.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "risk_free",
+      "regex": "\\brisk[- ]free\\b",
+      "why": "Risk-free is a promise.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "superlative_price",
+      "regex": "\\blowest\\b|\\bcheapest\\b",
+      "why": "Price superlatives are a rate claim.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "sister_brand",
+      "regex": "\\bsister (?:brand|company)\\b|\\bour other brand\\b",
+      "why": "Never link brands to each other.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "volume_promise",
+      "regex": "\\b(?:send|bring|deliver|guarantee|promise)s?\\b(?:\\s+\\w+){0,3}?\\s+(?:\\d[\\d,]*\\+?\\s+)?(?:\\w+\\s+)?(?:leads?|merchants?|customers?|clients?|volume)\\b",
+      "why": "Promising to send, bring or deliver leads, customers or volume is a volume promise.",
+      "rewrite": "Describe what the brand offers, not what it will bring."
+    },
+    {
+      "id": "volume_per_period",
+      "regex": "\\b\\d[\\d,]*\\+?\\s+(?:new\\s+)?(?:merchants?|leads?|customers?|clients?)\\s+(?:a|per|each|every)\\s+(?:day|week|month|year)\\b",
+      "why": "A number of leads or customers per period is a volume promise.",
+      "rewrite": "Remove the figure."
+    },
+    {
+      "id": "more_volume",
+      "regex": "\\bmore\\s+(?:\\w+\\s+)?(?:volume|leads|customers|clients)\\b",
+      "why": "Promising more volume, leads or customers is a volume promise.",
+      "rewrite": "Say what the product does, not the result it brings."
+    },
+    {
+      "id": "volume_guaranteed",
+      "regex": "\\b(?:merchant )?(?:volume|leads)\\s+(?:guaranteed|promised|of \\d)",
+      "why": "Lead or volume promises are banned.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "approval_quality",
+      "regex": "\\b(?:high|fast|quick|easy|instant|guaranteed|better)\\s+approval\\b|\\bapproval\\s+rates?\\b",
+      "why": "Approval quality or speed is an approval promise.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "low_price",
+      "regex": "\\b(?:low|lower|lowest|best|cheap(?:er|est)?)\\s+(?:rates?|fees?|prices?|pricing|costs?)\\b",
+      "why": "An unquantified low price is still a price claim.",
+      "rewrite": "Remove."
+    },
+    {
+      "id": "instant_payout",
+      "regex": "\\binstant\\s+(?:payouts?|settlements?)\\b|\\bsame[- ]day\\s+(?:payouts?|settlements?)\\b",
+      "why": "Payout and settlement speed must not be promised.",
+      "rewrite": "Remove."
+    }
+  ],
+  "tests": {
+    "must_hit": [
+      "We bring you 100 merchants a month",
+      "We will send you merchant leads",
+      "more merchant volume",
+      "high approval rates",
+      "fast approval for high-risk merchants",
+      "low rates",
+      "lowest fees",
+      "instant payouts",
+      "instant payout",
+      "same-day settlement",
+      "0% fee for a limited period",
+      "No KYC needed",
+      "Guaranteed results"
+    ],
+    "must_pass": [
+      "Set up an account and list your payment brand for free.",
+      "Create and set up an account for your payment brand and get connected to merchants looking for payment options in ecommerce, marketing, iGaming, nutra and other sectors.",
+      "Each new merchant vertical needs its own sales effort and acquiring set-up.",
+      "Sub-merchant growth depends on a steady flow of new merchants.",
+      "We help finance teams close the month faster.",
+      "Send us a short reply if this is relevant.",
+      "Lead with the feature and the free listing",
+      "highrisk-cold-email keeps links out of email 1; it decides how email 1 points to the form."
+    ]
+  }
+}

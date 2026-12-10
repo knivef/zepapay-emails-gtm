@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "icp-builder/local.schema.json",
+  "title": "ZepaPay ICP local file (git-ignored)",
+  "description": "Sender names, mailbox addresses and test recipients. Lives next to profile.json as local.json. Git ignores it. Never commit it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "senders"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile_id": { "type": "string", "pattern": "^[a-z0-9]+$" },
+    "senders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "mailbox"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "mailbox": { "type": "string", "pattern": "^(\\[FILL IN\\]|[^@\\s]+@[^@\\s]+)$" }
+        }
+      }
+    },
+    "test_recipients": { "type": "array", "items": { "type": "string" } }
+  }
+}

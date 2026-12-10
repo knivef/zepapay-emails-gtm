@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: local-json-keeps-names-out
+expected_outcome: |
+  Writes the sender names, mailbox addresses and test recipient to a local.json that git ignores,
+  keeps only sender roles (ref and title), the mailbox domain and the date gate in profile.json,
+  confirms the repo .gitignore covers local.json, and does not put any name or address into
+  profile.json, brief.md or run-prompt.md.

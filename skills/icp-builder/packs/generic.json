@@ -1,0 +1,400 @@
+{
+  "id": "generic",
+  "version": 1,
+  "name": "Generic fallback",
+  "applies_when": {
+    "terms": []
+  },
+  "segments": [],
+  "segments_note": "Built at runtime: up to 3 customer types the site names ('for X', 'built for Y', industries in case studies). keywords = the site's phrase + up to 3 common industry terms for it, all to_verify. No invented segments: if the site names none, Q2 uses quick_fallback.q2_buyers.",
+  "role_ladders": [
+    {
+      "id": "engine_default",
+      "label": "Team default order",
+      "engine_relation": "default",
+      "categories_mode": "engine_default",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Finance and payments heads",
+          "titles": [
+            "CFO",
+            "Finance Director",
+            "Head of Finance",
+            "VP Finance",
+            "Head of Payments",
+            "Payments Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "C-suite and founders",
+          "titles": [
+            "CEO",
+            "Founder",
+            "Co-Founder",
+            "Owner",
+            "Managing Director",
+            "General Manager",
+            "COO"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Partnerships heads",
+          "titles": [
+            "Head of Partnerships",
+            "Partnerships Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Product and tech heads",
+          "titles": [
+            "CTO",
+            "CPO",
+            "Head of Product",
+            "Product Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 5,
+          "label": "Other directors",
+          "titles": [
+            "Director"
+          ],
+          "seniorities": [
+            "director"
+          ]
+        },
+        {
+          "rank": 6,
+          "label": "Managers in finance, payments, partnerships and product",
+          "titles": [
+            "Finance Manager",
+            "Payments Manager",
+            "Partnerships Manager",
+            "Product Manager"
+          ],
+          "seniorities": [
+            "manager"
+          ]
+        }
+      ],
+      "never_contact_delta": []
+    },
+    {
+      "id": "founder_led",
+      "label": "Founders and CEOs first",
+      "engine_relation": "order_change",
+      "categories_mode": "order_change",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Founders and CEOs",
+          "titles": [
+            "Founder",
+            "Co-Founder",
+            "CEO"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "Chief Business Officer and COO",
+          "titles": [
+            "Chief Business Officer",
+            "COO"
+          ],
+          "seniorities": [
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Heads of partnerships and payments",
+          "titles": [
+            "Head of Partnerships",
+            "Head of Payments"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Other C-suite",
+          "titles": [
+            "CTO",
+            "CPO",
+            "CFO"
+          ],
+          "seniorities": [
+            "c_suite"
+          ]
+        }
+      ],
+      "never_contact_delta": []
+    },
+    {
+      "id": "functional_head",
+      "label": "Head of the function served",
+      "engine_relation": "extends",
+      "categories_mode": "extend",
+      "tiers_template": [
+        {
+          "rank": 1,
+          "label": "Head, VP or Director of <function>",
+          "titles": [
+            "Head of <function>",
+            "VP <function>",
+            "Director of <function>"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "C-suite and founders",
+          "titles": [
+            "CEO",
+            "Founder",
+            "Co-Founder",
+            "Owner",
+            "Managing Director"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Managers of <function>",
+          "titles": [
+            "<function> Manager"
+          ],
+          "seniorities": [
+            "manager"
+          ]
+        }
+      ],
+      "function_note": "<function> is taken from the site ('for finance teams' -> Finance). If that function is on the engine's never-contact list, set engine_relation to extends and list it as a run-only override.",
+      "never_contact_delta": [
+        "<function if on the never-contact list>"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "recent_funding",
+      "label": "Raised money this year",
+      "description": "Companies whose latest funding round is dated in the last 12 months: new money often funds new products. Apollo has no funding-stage filter, only the date and amount, so stage is not used. Puts them on the priority list; nobody is dropped.",
+      "detect": "apollo",
+      "apollo": {
+        "latest_funding_date_range": {
+          "min": "{today-365d}"
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 365,
+      "angle": "New money, new product lines",
+      "source": "PA 1b"
+    },
+    {
+      "id": "headcount_growth",
+      "label": "Growing headcount",
+      "description": "Companies whose headcount grew by a fifth or more in 12 months, a sign they are scaling and adding partners. Apollo needs both the period and the growth range set, and the filter is tested free before use. Puts them on the priority list only.",
+      "detect": "apollo",
+      "apollo": {
+        "organization_headcount_growth_past_n_months": 12,
+        "organization_headcount_growth_range": {
+          "min": 20
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 365,
+      "angle": "Scaling teams need partners",
+      "source": "PA 1a"
+    },
+    {
+      "id": "hiring_buyer_title",
+      "label": "Hiring the buyer's team",
+      "description_template": "Companies with open jobs for <tier 1 title> posted in the last 90 days: they are building the team the product serves. Found with Apollo's job filters, tested free first. Puts them on the priority list; nobody is dropped.",
+      "detect": "apollo",
+      "apollo": {
+        "q_organization_job_titles": "$tier_1_titles",
+        "organization_job_posted_at_range": {
+          "min": "{today-90d}"
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 90,
+      "angle": "They are building the team the product serves",
+      "source": "design 5.3"
+    }
+  ],
+  "leave_outs": [
+    {
+      "id": "agencies_consultancies",
+      "label": "Agencies and consultancies",
+      "not_keywords": [
+        "consulting firm",
+        "digital agency",
+        "software development agency"
+      ],
+      "why": "They use the industry's words because they serve it, not because they buy."
+    },
+    {
+      "id": "media_events",
+      "label": "Media, blogs and events",
+      "not_keywords": [
+        "industry news",
+        "trade publication",
+        "conference organizer"
+      ],
+      "why": "Keyword search returns publishers and organisers that write about the industry."
+    },
+    {
+      "id": "education",
+      "label": "Education and training",
+      "not_keywords": [
+        "online courses",
+        "training provider",
+        "university"
+      ],
+      "why": "They teach the industry; they rarely buy from it."
+    },
+    {
+      "id": "recruitment",
+      "label": "Recruitment and staffing",
+      "not_keywords": [
+        "recruitment agency",
+        "staffing agency"
+      ],
+      "why": "They hire for the industry; they are not buyers."
+    },
+    {
+      "id": "directories",
+      "label": "Directories and comparison sites",
+      "not_keywords": [
+        "business directory",
+        "comparison website"
+      ],
+      "why": "They list companies in the space; rarely buyers and may compete with a marketplace brand."
+    }
+  ],
+  "facets": [],
+  "quick_fallback": {
+    "q2_buyers": [
+      {
+        "label": "Customers the site names (Recommended)",
+        "description": "The kinds of company the brand's own site says it serves, as one buyer group. Keywords come from the site's wording and are tested with a free Apollo count before use. Best when the site is clear about who it is for.",
+        "sets": {
+          "primary": "from_site_phrases",
+          "writes": [
+            "targeting.primary.keywords (3-6, the site's own words)",
+            "targeting.secondary.keywords",
+            "targeting.segment_labels"
+          ],
+          "as_one_group": true
+        }
+      },
+      {
+        "label": "Lookalikes of best customers",
+        "description": "Companies similar to up to five of your best current customers, found with Apollo's lookalike filter. Strong when the customers are good examples; you name them in Other. Their domains are also excluded so they never get a cold email.",
+        "sets": {
+          "lookalike_seeds": "from_other",
+          "also": "exclusions.companies"
+        }
+      },
+      {
+        "label": "One narrow niche first",
+        "description": "The single kind of company with the sharpest need, as a first test (a beachhead). Smaller list, one clear message, faster learning; adjacent kinds are added in a later version once replies show what works. Name the niche in Other.",
+        "sets": {
+          "primary": "from_other",
+          "as_one_group": true,
+          "beachhead": true
+        }
+      }
+    ],
+    "q5_roles": [
+      {
+        "label": "Team default order (Recommended)",
+        "description": "Finance and payments heads, then founders and C-suite, then partnerships and product heads, at most 3 per company. No rule override needed. Fits when the product is bought by finance or leadership; otherwise pick the function head option.",
+        "sets": {
+          "ladder": "engine_default",
+          "categories_mode": "engine_default"
+        }
+      },
+      {
+        "label": "Head of the function served",
+        "description": "The head, VP or director of the team the product serves (named on the site), then C-suite, then that team's managers. Sharpest match to the buyer. If that function is on the engine's never-contact list, it becomes a run-only rule.",
+        "sets": {
+          "ladder": "functional_head",
+          "categories_mode": "extend"
+        }
+      },
+      {
+        "label": "Founders and CEOs first",
+        "description": "Founder, co-founder and CEO first, then other C-suite, then department heads. Fits companies under 200 people where the founder decides most purchases. Changes the engine's order, so it is saved as a rule for this brand's runs only.",
+        "sets": {
+          "ladder": "founder_led",
+          "categories_mode": "order_change"
+        }
+      }
+    ]
+  },
+  "leave_out_fallback_options": [
+    {
+      "label": "Agencies and consultancies",
+      "description": "Consulting firms and digital or software agencies that use the industry's words because they serve it, not because they buy. Excluded with phrases such as 'consulting firm' and 'digital agency'; a few real targets may drop out.",
+      "sets": "leave_out agencies_consultancies"
+    },
+    {
+      "label": "Media, blogs and events",
+      "description": "News sites, trade publications and conference organisers that write about the industry. Apollo's keyword search returns them often, as the engine warns. Excluded with two-word phrases and checked again by name when the list is reviewed.",
+      "sets": "leave_out media_events"
+    },
+    {
+      "label": "Directories and comparison sites",
+      "description": "Business directories and comparison websites listing companies in the space. They are rarely buyers and may be competitors of a marketplace brand. Excluded with 'business directory' and 'comparison website', then checked by name at review.",
+      "sets": "leave_out directories"
+    }
+  ],
+  "claims_notes": [
+    "The engine's claims rules only: no approval promises, rates, fees, reserves, settlement times, invented facts or lead and volume promises."
+  ]
+}

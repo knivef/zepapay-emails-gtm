@@ -1,0 +1,1765 @@
+{
+  "id": "payments",
+  "version": 1,
+  "name": "Payments and fintech",
+  "applies_when": {
+    "min_hits": 3,
+    "terms": [
+      "psp",
+      "acquiring",
+      "acquirer",
+      "payfac",
+      "payment facilitator",
+      "payment aggregator",
+      "payment processing",
+      "payment processor",
+      "payment service provider",
+      "merchant account",
+      "merchant acquiring",
+      "card issuing",
+      "stablecoin",
+      "crypto payments",
+      "on-ramp",
+      "high risk payments",
+      "igaming",
+      "forex broker"
+    ],
+    "note": "Specific terms only. Generic words (merchant, gateway, wallet, payout, payment alone) never pick this pack on their own: at least 3 distinct terms must appear."
+  },
+  "segments": [
+    {
+      "id": "psp_processor",
+      "label": "Payment processors (PSPs)",
+      "vocabulary": [
+        "payment service provider",
+        "payment processor",
+        "merchant services provider"
+      ],
+      "keywords": [
+        "payment processing",
+        "payment service provider",
+        "payment processor",
+        "merchant services"
+      ],
+      "primary_keywords": [
+        "payment processing",
+        "payment service provider",
+        "merchant services"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Founder",
+        "CEO",
+        "Managing Director",
+        "Chief Business Officer",
+        "Head of Partnerships",
+        "Head of Payments",
+        "Head of Business Development",
+        "Head of Sales"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Each new merchant vertical needs its own sales effort and acquiring set-up."
+        },
+        {
+          "id": "p2",
+          "text": "Merchant acquisition is slow and costly next to the processing margin."
+        }
+      ],
+      "signals": [
+        "hiring_partnerships",
+        "recent_funding",
+        "new_licence_emi_pi"
+      ],
+      "adjacent": [
+        "payment_gateway",
+        "payfac_aggregator",
+        "orchestration"
+      ],
+      "leave_outs_default": [
+        "psp_directories",
+        "consultants_brokers",
+        "banks",
+        "card_schemes"
+      ],
+      "brand_fit": [
+        "RampMatch primary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "payment_gateway",
+      "label": "Payment gateways",
+      "vocabulary": [],
+      "keywords": [
+        "payment gateway",
+        "online payments",
+        "checkout",
+        "payment api"
+      ],
+      "primary_keywords": [
+        "payment gateway",
+        "online payments",
+        "checkout"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Founder",
+        "CEO",
+        "CTO",
+        "Head of Partnerships",
+        "Head of Product"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Gateways compete on coverage of methods and merchants."
+        },
+        {
+          "id": "p2",
+          "text": "Growth depends on merchants finding them."
+        }
+      ],
+      "signals": [
+        "hiring_partnerships",
+        "recent_funding"
+      ],
+      "adjacent": [
+        "psp_processor",
+        "orchestration"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "payfac_aggregator",
+      "label": "Payment facilitators and aggregators",
+      "vocabulary": [],
+      "keywords": [
+        "payment facilitator",
+        "payfac",
+        "payment aggregator",
+        "sub-merchant"
+      ],
+      "primary_keywords": [
+        "payment facilitator",
+        "payment aggregator",
+        "payfac"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "CEO",
+        "Head of Payments",
+        "Head of Partnerships",
+        "Head of Sales",
+        "COO"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Sub-merchant growth depends on a steady flow of new merchants."
+        },
+        {
+          "id": "p2",
+          "text": "Onboarding and risk work grows with every merchant added."
+        }
+      ],
+      "signals": [
+        "headcount_growth",
+        "hiring_partnerships"
+      ],
+      "adjacent": [
+        "psp_processor",
+        "iso_acquirer"
+      ],
+      "leave_outs_default": [
+        "psp_directories",
+        "consultants_brokers",
+        "banks",
+        "card_schemes"
+      ],
+      "brand_fit": [
+        "RampMatch primary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "label": "Payment orchestration platforms",
+      "vocabulary": [],
+      "keywords": [
+        "payment orchestration",
+        "orchestration platform",
+        "payment routing"
+      ],
+      "primary_keywords": [
+        "payment orchestration",
+        "orchestration platform",
+        "payment routing"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Founder",
+        "CEO",
+        "Chief Product Officer",
+        "Head of Partnerships"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Value grows with every PSP and method connected."
+        },
+        {
+          "id": "p2",
+          "text": "Gaps in regional coverage lose merchant deals."
+        }
+      ],
+      "signals": [
+        "recent_funding",
+        "hiring_partnerships"
+      ],
+      "adjacent": [
+        "payment_gateway",
+        "psp_processor"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "iso_acquirer",
+      "label": "ISOs and merchant acquirers (non-bank)",
+      "vocabulary": [],
+      "keywords": [
+        "independent sales organization",
+        "merchant acquiring",
+        "merchant acquirer",
+        "merchant accounts"
+      ],
+      "primary_keywords": [
+        "independent sales organization",
+        "merchant acquiring",
+        "merchant acquirer"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Owner",
+        "Managing Director",
+        "CEO",
+        "Head of Merchant Acquiring",
+        "Head of Sales",
+        "Chief Commercial Officer"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Finding merchants that fit their acquirers' appetite."
+        },
+        {
+          "id": "p2",
+          "text": "Margins depend on volume per sales hour."
+        }
+      ],
+      "signals": [
+        "hiring_partnerships"
+      ],
+      "adjacent": [
+        "payfac_aggregator",
+        "highrisk_merchant_accounts"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3). Data under 11 employees is unreliable (ENG)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "highrisk_merchant_accounts",
+      "label": "High-risk merchant account providers",
+      "vocabulary": [],
+      "keywords": [
+        "high risk merchant account",
+        "high risk payments",
+        "high risk payment processing"
+      ],
+      "primary_keywords": [
+        "high risk merchant account",
+        "high risk payments",
+        "high risk payment processing"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Founder",
+        "CEO",
+        "Managing Director",
+        "Head of Sales",
+        "Head of Partnerships"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Acquirer appetite for high-risk sectors changes often."
+        },
+        {
+          "id": "p2",
+          "text": "Each placement takes manual underwriting work."
+        }
+      ],
+      "signals": [
+        "hiring_partnerships"
+      ],
+      "adjacent": [
+        "iso_acquirer",
+        "psp_processor"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "crypto_gateway",
+      "label": "Crypto payment gateways and processors",
+      "vocabulary": [],
+      "keywords": [
+        "crypto payment gateway",
+        "crypto payments",
+        "crypto payment processing",
+        "cryptocurrency payments"
+      ],
+      "primary_keywords": [
+        "crypto payment gateway",
+        "crypto payments",
+        "crypto payment processing"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200"
+      ],
+      "ladder_default": "founder_led",
+      "titles": [
+        "Founder",
+        "CEO",
+        "Chief Business Officer",
+        "Head of Partnerships",
+        "Head of Payments"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Merchants ask for fiat settlement and card spend."
+        },
+        {
+          "id": "p2",
+          "text": "Banking partners de-risk crypto flows."
+        }
+      ],
+      "signals": [
+        "crypto_checkout_tech",
+        "hiring_payments_roles",
+        "mica_casp_authorised"
+      ],
+      "adjacent": [
+        "onoff_ramp",
+        "crypto_exchange"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "ApeCard primary; RampMatch secondary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "onoff_ramp",
+      "label": "On/off-ramps",
+      "vocabulary": [],
+      "keywords": [
+        "fiat to crypto",
+        "crypto on-ramp",
+        "crypto off-ramp",
+        "ramp provider"
+      ],
+      "primary_keywords": [
+        "fiat to crypto",
+        "crypto on-ramp",
+        "crypto off-ramp"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200"
+      ],
+      "ladder_default": "founder_led",
+      "titles": [
+        "CEO",
+        "Chief Business Officer",
+        "Head of Partnerships"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Coverage by country and payment method decides growth."
+        },
+        {
+          "id": "p2",
+          "text": "Users want to spend balances, not only convert them."
+        }
+      ],
+      "signals": [
+        "recent_funding",
+        "mica_casp_authorised"
+      ],
+      "adjacent": [
+        "crypto_gateway",
+        "crypto_wallet"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3); ApeCard adjacent"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "apm_openbanking",
+      "label": "Open banking and alternative payment method providers",
+      "vocabulary": [],
+      "keywords": [
+        "open banking",
+        "account to account payments",
+        "alternative payment methods",
+        "pay by bank"
+      ],
+      "primary_keywords": [
+        "open banking",
+        "account to account payments",
+        "alternative payment methods"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "CEO",
+        "Head of Partnerships",
+        "Head of Product",
+        "Chief Business Officer"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Adoption depends on merchant reach."
+        },
+        {
+          "id": "p2",
+          "text": "Each new market needs local partners."
+        }
+      ],
+      "signals": [
+        "recent_funding",
+        "new_licence_emi_pi"
+      ],
+      "adjacent": [
+        "psp_processor",
+        "emi_pi_baas"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "RampMatch secondary (v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "emi_pi_baas",
+      "label": "EMIs, payment institutions and BaaS",
+      "vocabulary": [],
+      "keywords": [
+        "electronic money institution",
+        "e-money",
+        "payment institution",
+        "banking as a service"
+      ],
+      "primary_keywords": [
+        "electronic money institution",
+        "e-money",
+        "payment institution"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "CEO",
+        "Chief Business Officer",
+        "Head of Partnerships",
+        "Head of Product",
+        "Head of Payments"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "A new licence needs revenue lines fast."
+        },
+        {
+          "id": "p2",
+          "text": "Building card or merchant products in-house is slow."
+        }
+      ],
+      "signals": [
+        "new_licence_emi_pi",
+        "hiring_payments_roles",
+        "recent_funding"
+      ],
+      "adjacent": [
+        "neobank_fintech",
+        "apm_openbanking"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "ApeCard secondary; RampMatch secondary (EMIs with merchant accounts, v3)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "crypto_wallet",
+      "label": "Crypto wallet apps",
+      "vocabulary": [],
+      "keywords": [
+        "crypto wallet",
+        "web3 wallet",
+        "self-custody wallet",
+        "digital wallet"
+      ],
+      "primary_keywords": [
+        "crypto wallet",
+        "web3 wallet",
+        "self-custody wallet"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200"
+      ],
+      "ladder_default": "crypto_product",
+      "titles": [
+        "Founder",
+        "CEO",
+        "Chief Product Officer",
+        "Head of Product",
+        "Head of Partnerships"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Users leave the app to spend their crypto."
+        },
+        {
+          "id": "p2",
+          "text": "Issuing a card in-house needs a BIN sponsor and a program manager."
+        }
+      ],
+      "signals": [
+        "recent_funding",
+        "headcount_growth",
+        "hiring_payments_roles"
+      ],
+      "adjacent": [
+        "crypto_exchange",
+        "onoff_ramp"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "ApeCard primary"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "crypto_exchange",
+      "label": "Crypto exchanges",
+      "vocabulary": [],
+      "keywords": [
+        "cryptocurrency exchange",
+        "crypto exchange",
+        "digital asset exchange",
+        "crypto trading platform"
+      ],
+      "primary_keywords": [
+        "cryptocurrency exchange",
+        "crypto exchange",
+        "digital asset exchange"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200"
+      ],
+      "ladder_default": "founder_led",
+      "titles": [
+        "CEO",
+        "Chief Business Officer",
+        "Head of Partnerships",
+        "Head of Payments"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Licensing changes (MiCA) reshape which products they can offer."
+        },
+        {
+          "id": "p2",
+          "text": "Keeping balances on the platform rather than withdrawn."
+        }
+      ],
+      "signals": [
+        "mica_casp_authorised",
+        "recent_funding",
+        "hiring_payments_roles"
+      ],
+      "adjacent": [
+        "crypto_wallet",
+        "crypto_gateway"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "ApeCard primary"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "neobank_fintech",
+      "label": "Neobanks and fintech apps",
+      "vocabulary": [],
+      "keywords": [
+        "neobank",
+        "digital banking",
+        "challenger bank",
+        "money app"
+      ],
+      "primary_keywords": [
+        "neobank",
+        "digital banking",
+        "challenger bank"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "founder_led",
+      "titles": [
+        "CEO",
+        "Chief Product Officer",
+        "Head of Partnerships",
+        "Head of Payments"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "A card programme takes long to build."
+        },
+        {
+          "id": "p2",
+          "text": "Competitors ship card and crypto features first."
+        }
+      ],
+      "signals": [
+        "hiring_payments_roles",
+        "recent_funding",
+        "new_licence_emi_pi"
+      ],
+      "adjacent": [
+        "emi_pi_baas",
+        "crypto_wallet"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "ApeCard secondary"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "igaming_operator",
+      "label": "iGaming operators",
+      "vocabulary": [],
+      "keywords": [
+        "online casino",
+        "igaming",
+        "sportsbook",
+        "online gambling"
+      ],
+      "primary_keywords": [
+        "online casino",
+        "igaming",
+        "sportsbook"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Head of Payments",
+        "Payments Manager",
+        "CFO",
+        "Finance Director",
+        "COO"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Declines and PSP churn cost deposits."
+        },
+        {
+          "id": "p2",
+          "text": "Each market needs its own payment mix."
+        }
+      ],
+      "signals": [
+        "hiring_payments_roles"
+      ],
+      "adjacent": [
+        "highrisk_merchant"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "Swipe Wire Pay, Sepa Mint (HCE router); RampMatch demand side (confirm)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "forex_broker",
+      "label": "Forex, CFD brokers and prop firms",
+      "vocabulary": [],
+      "keywords": [
+        "forex broker",
+        "cfd broker",
+        "prop trading firm",
+        "online trading"
+      ],
+      "primary_keywords": [
+        "forex broker",
+        "cfd broker",
+        "prop trading firm"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Head of Payments",
+        "CFO",
+        "COO",
+        "Founder"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Deposit methods and declines limit funded accounts."
+        },
+        {
+          "id": "p2",
+          "text": "PSPs offboard trading businesses."
+        }
+      ],
+      "signals": [
+        "hiring_payments_roles"
+      ],
+      "adjacent": [
+        "highrisk_merchant"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "AltPay (HCE router)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "highrisk_merchant",
+      "label": "High-risk merchants (nutra, adult, other)",
+      "vocabulary": [],
+      "keywords": [
+        "nutraceuticals",
+        "dietary supplements",
+        "adult entertainment",
+        "cbd"
+      ],
+      "primary_keywords": [
+        "nutraceuticals",
+        "dietary supplements",
+        "adult entertainment"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Owner",
+        "Founder",
+        "Head of Payments",
+        "Head of Ecommerce"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Processors terminate accounts with little notice."
+        },
+        {
+          "id": "p2",
+          "text": "Few providers accept the category."
+        }
+      ],
+      "signals": [
+        "hiring_payments_roles"
+      ],
+      "adjacent": [
+        "igaming_operator",
+        "forex_broker"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "Pure Labs Pay, Card Payz (HCE); not a RampMatch buyer (PA §2b)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    },
+    {
+      "id": "affiliate_network",
+      "label": "Affiliate networks and payout-heavy platforms",
+      "vocabulary": [],
+      "keywords": [
+        "affiliate network",
+        "affiliate program",
+        "performance marketing network"
+      ],
+      "primary_keywords": [
+        "affiliate network",
+        "affiliate program",
+        "performance marketing network"
+      ],
+      "keywords_status": "to_verify",
+      "tech_uids": [],
+      "size_default": [
+        "11,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "ladder_default": "payments_buyer",
+      "titles": [
+        "Founder",
+        "Head of Affiliates",
+        "Finance Lead",
+        "Head of Operations"
+      ],
+      "pains": [
+        {
+          "id": "p1",
+          "text": "Paying many recipients in many countries."
+        },
+        {
+          "id": "p2",
+          "text": "Reconciling payouts across rails."
+        }
+      ],
+      "signals": [
+        "recent_funding",
+        "headcount_growth"
+      ],
+      "adjacent": [
+        "igaming_operator"
+      ],
+      "leave_outs_default": [
+        "consultants_brokers",
+        "media_events",
+        "agencies_devshops"
+      ],
+      "brand_fit": [
+        "Offrampr (HCE)"
+      ],
+      "sources": [
+        "PA 2a-2c; engine find-companies.md"
+      ]
+    }
+  ],
+  "role_ladders": [
+    {
+      "id": "payments_buyer",
+      "label": "Finance and payments first (team default)",
+      "engine_relation": "default",
+      "categories_mode": "engine_default",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Finance and payments heads",
+          "titles": [
+            "CFO",
+            "Finance Director",
+            "Head of Finance",
+            "VP Finance",
+            "Head of Payments",
+            "Payments Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "C-suite and founders",
+          "titles": [
+            "CEO",
+            "Founder",
+            "Co-Founder",
+            "Owner",
+            "Managing Director",
+            "General Manager",
+            "COO"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Partnerships heads",
+          "titles": [
+            "Head of Partnerships",
+            "Partnerships Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Product and tech heads",
+          "titles": [
+            "CTO",
+            "CPO",
+            "Head of Product",
+            "Product Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 5,
+          "label": "Other directors",
+          "titles": [
+            "Director"
+          ],
+          "seniorities": [
+            "director"
+          ]
+        },
+        {
+          "rank": 6,
+          "label": "Managers in finance, payments, partnerships and product",
+          "titles": [
+            "Finance Manager",
+            "Payments Manager",
+            "Partnerships Manager",
+            "Product Manager"
+          ],
+          "seniorities": [
+            "manager"
+          ]
+        }
+      ],
+      "never_contact_delta": [],
+      "source": "ENG defaults.md 1-2"
+    },
+    {
+      "id": "founder_led",
+      "label": "Founders and CEOs first",
+      "engine_relation": "order_change",
+      "categories_mode": "order_change",
+      "note": "Chief Business Officer is not recognised by leads.py; the engine moves it by hand.",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Founders and CEOs",
+          "titles": [
+            "Founder",
+            "Co-Founder",
+            "CEO"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "Chief Business Officer and COO",
+          "titles": [
+            "Chief Business Officer",
+            "COO"
+          ],
+          "seniorities": [
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Heads of partnerships and payments",
+          "titles": [
+            "Head of Partnerships",
+            "Head of Payments"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Other C-suite",
+          "titles": [
+            "CTO",
+            "CPO",
+            "CFO"
+          ],
+          "seniorities": [
+            "c_suite"
+          ]
+        }
+      ],
+      "never_contact_delta": [],
+      "source": "ApeCard brief"
+    },
+    {
+      "id": "crypto_product",
+      "label": "Founder, then product and partnerships",
+      "engine_relation": "order_change",
+      "categories_mode": "order_change",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Founders and CEOs",
+          "titles": [
+            "Founder",
+            "Co-Founder",
+            "CEO"
+          ],
+          "seniorities": [
+            "c_suite",
+            "founder",
+            "owner"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "Product leads",
+          "titles": [
+            "CPO",
+            "Head of Product"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Head of Partnerships",
+          "titles": [
+            "Head of Partnerships"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Payments and fiat leads",
+          "titles": [
+            "Head of Payments",
+            "Head of Fiat"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        }
+      ],
+      "never_contact_delta": [],
+      "source": "PA 2b wallets"
+    },
+    {
+      "id": "partner_growth",
+      "label": "Partnerships, BD, sales, growth, marketing",
+      "engine_relation": "replaces",
+      "categories_mode": "replace",
+      "tiers": [
+        {
+          "rank": 1,
+          "label": "Head, VP or Director of Partnerships",
+          "titles": [
+            "Head of Partnerships",
+            "VP Partnerships",
+            "Director of Partnerships",
+            "Partnerships Director"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 2,
+          "label": "Head, VP or Director of Business Development",
+          "titles": [
+            "Head of Business Development",
+            "VP Business Development",
+            "Director of Business Development"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 3,
+          "label": "Head, VP or Director of Sales, or CRO",
+          "titles": [
+            "Head of Sales",
+            "VP Sales",
+            "Director of Sales",
+            "Sales Director",
+            "Chief Revenue Officer"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 4,
+          "label": "Head, VP or Director of Growth",
+          "titles": [
+            "Head of Growth",
+            "VP Growth",
+            "Director of Growth"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director"
+          ]
+        },
+        {
+          "rank": 5,
+          "label": "Head, VP or Director of Marketing, or CMO",
+          "titles": [
+            "Head of Marketing",
+            "VP Marketing",
+            "Director of Marketing",
+            "Marketing Director",
+            "Chief Marketing Officer"
+          ],
+          "seniorities": [
+            "head",
+            "vp",
+            "director",
+            "c_suite"
+          ]
+        },
+        {
+          "rank": 6,
+          "label": "Managers in those areas: partnerships, BD, then marketing",
+          "titles": [
+            "Partnerships Manager",
+            "Business Development Manager",
+            "Marketing Manager"
+          ],
+          "seniorities": [
+            "manager"
+          ]
+        }
+      ],
+      "never_contact_delta": [
+        "marketing",
+        "sales",
+        "business development",
+        "affiliates"
+      ],
+      "source": "RampMatch v3",
+      "note": "Removes marketing, sales, business development and affiliates from the never-contact list. HR, legal, compliance, design, support and junior roles stay excluded."
+    }
+  ],
+  "signals": [
+    {
+      "id": "hiring_payments_roles",
+      "label": "Hiring payments roles",
+      "description": "Companies with open jobs such as head of payments or payments manager posted in the last 90 days: they are building out payments now. Found with Apollo's job filters, which are tested free first. Puts them on the priority list; nobody is dropped.",
+      "detect": "apollo",
+      "apollo": {
+        "q_organization_job_titles": [
+          "head of payments",
+          "payments manager",
+          "payments product manager",
+          "payment operations"
+        ],
+        "organization_job_posted_at_range": {
+          "min": "{today-90d}"
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 90,
+      "angle": "They are building out payments now",
+      "source": "PA 1b, 2a"
+    },
+    {
+      "id": "hiring_partnerships",
+      "label": "Hiring partnerships or BD",
+      "description": "Companies with open partnerships or business development jobs posted in the last 90 days: they are investing in partner channels. Found with Apollo's job filters, tested free first. Puts them on the priority list and gives email 1 its angle.",
+      "detect": "apollo",
+      "apollo": {
+        "q_organization_job_titles": [
+          "head of partnerships",
+          "partnerships manager",
+          "business development manager"
+        ],
+        "organization_job_posted_at_range": {
+          "min": "{today-90d}"
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 90,
+      "angle": "They are investing in partner channels",
+      "source": "PA 1b"
+    },
+    {
+      "id": "recent_funding",
+      "label": "Raised money this year",
+      "description": "Companies whose latest funding round is dated in the last 12 months: new money often funds new products. Apollo has no funding-stage filter, only the date and amount, so stage is not used. Puts them on the priority list; nobody is dropped.",
+      "detect": "apollo",
+      "apollo": {
+        "latest_funding_date_range": {
+          "min": "{today-365d}"
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 365,
+      "angle": "New money, new product lines",
+      "source": "PA 1b"
+    },
+    {
+      "id": "headcount_growth",
+      "label": "Growing headcount",
+      "description": "Companies whose headcount grew by a fifth or more in 12 months, a sign they are scaling and adding partners. Apollo needs both the period and the growth range set, and the filter is tested free before use. Puts them on the priority list only.",
+      "detect": "apollo",
+      "apollo": {
+        "organization_headcount_growth_past_n_months": 12,
+        "organization_headcount_growth_range": {
+          "min": 20
+        }
+      },
+      "cost": "free_lookup_to_verify; 1 credit per page on details search",
+      "recency_days": 365,
+      "angle": "Scaling teams need partners",
+      "source": "PA 1a"
+    },
+    {
+      "id": "crypto_checkout_tech",
+      "label": "Uses a crypto checkout",
+      "description": "Companies Apollo sees using BitPay or Coinbase Commerce, the two crypto checkouts it detects. They already take crypto, so card or fiat settlement offers fit. A fit filter, not a timing signal; it narrows the list a lot.",
+      "detect": "apollo",
+      "apollo": {
+        "currently_using_any_of_technology_uids": [
+          "bitpay",
+          "coinbase_commerce"
+        ]
+      },
+      "cost": "free",
+      "recency_days": null,
+      "angle": "Already takes crypto",
+      "source": "ENG find-companies.md"
+    },
+    {
+      "id": "mica_casp_authorised",
+      "label": "New MiCA licence",
+      "description": "Crypto firms newly authorised on ESMA's MiCA register in the last 180 days, loaded as a domain list. A new licence often brings new products. The register file is imported by hand, so this adds a manual step before the run.",
+      "detect": "register",
+      "apollo": {
+        "q_organization_domains_list": "$from_register_import"
+      },
+      "cost": "free; manual import of the ESMA interim MiCA register",
+      "recency_days": 180,
+      "angle": "New licence, new products",
+      "source": "PA 2c"
+    },
+    {
+      "id": "new_licence_emi_pi",
+      "label": "New EMI or PI licence",
+      "description": "Firms newly listed on the EBA register of payment and e-money institutions in the last 180 days, loaded as a domain list. A new licence needs revenue lines. Imported by hand from the register, so it adds a manual step.",
+      "detect": "register",
+      "apollo": {
+        "q_organization_domains_list": "$from_register_import"
+      },
+      "cost": "free; manual import of the EBA payment institutions register",
+      "recency_days": 180,
+      "angle": "New licence needs revenue lines",
+      "source": "PA 2c"
+    },
+    {
+      "id": "competitor_customer",
+      "label": "Buys from a competitor",
+      "description": "Companies publicly named as customers or partners of a competitor, found with the engine's market research step; only confirmed pairings are used. They have the need and the budget. Free, but the research takes a separate step.",
+      "detect": "research",
+      "apollo": {
+        "q_organization_domains_list": "$from_market_research"
+      },
+      "cost": "free",
+      "recency_days": null,
+      "angle": "Has the need and budget",
+      "source": "ENG research-market.md"
+    }
+  ],
+  "leave_outs": [
+    {
+      "id": "psp_directories",
+      "label": "Other PSP directories and comparison sites",
+      "not_keywords": [
+        "payment directory",
+        "psp comparison",
+        "payment provider reviews",
+        "comparison website"
+      ],
+      "why": "They compete with a directory brand and are not buyers (v3)."
+    },
+    {
+      "id": "consultants_brokers",
+      "label": "Payment consultants and brokers",
+      "not_keywords": [
+        "payments consultancy",
+        "payment consultant",
+        "merchant account broker"
+      ],
+      "why": "Advisers, not buyers (v3)."
+    },
+    {
+      "id": "banks",
+      "label": "Banks",
+      "not_keywords": [
+        "commercial bank",
+        "retail bank",
+        "banking group"
+      ],
+      "why": "Slow cycles; out for partner brands (v3; PA 2b)."
+    },
+    {
+      "id": "card_schemes",
+      "label": "Card schemes",
+      "not_keywords": [
+        "card network",
+        "card scheme"
+      ],
+      "why": "Not buyers (v3)."
+    },
+    {
+      "id": "media_events",
+      "label": "Payments media, blogs and events",
+      "not_keywords": [
+        "payments news",
+        "fintech media",
+        "payments conference",
+        "fintech events"
+      ],
+      "why": "Keyword search returns blogs about the topic (ENG prepare-list.md)."
+    },
+    {
+      "id": "agencies_devshops",
+      "label": "Agencies and software dev shops",
+      "not_keywords": [
+        "software development agency",
+        "web development agency",
+        "digital agency"
+      ],
+      "why": "They match payments words because they build for payments clients (ENG prepare-list.md)."
+    }
+  ],
+  "facets": [
+    {
+      "id": "rails",
+      "header": "Rails",
+      "question": "Which payment rails are in scope?",
+      "recommended_rule": "crypto and fiat words both on the site -> both; only crypto words -> crypto; only fiat words -> fiat",
+      "options": [
+        {
+          "label": "Crypto and fiat (Recommended)",
+          "description": "Both card or bank payment companies and crypto payment companies are searched, with crypto keywords added to the primary group. Widest list, as RampMatch v3 asked. Crypto firms bring more MiCA and sanctions checks into the review.",
+          "sets": "facets.rails=both",
+          "value": "both"
+        },
+        {
+          "label": "Fiat only",
+          "description": "Card, bank transfer and alternative-method companies only; crypto keywords become exclusions and crypto segments are dropped. A cleaner story for banks and acquirers reading the emails, but it leaves out a fast-moving part of the market.",
+          "sets": "rails=fiat; crypto keywords -> not_keywords",
+          "value": "fiat"
+        },
+        {
+          "label": "Crypto only",
+          "description": "Crypto gateways, ramps, wallets and exchanges only; fiat-only processors are dropped. Fits crypto products such as card issuing for wallets. Expect a smaller list and more firms in grey-list or restricted countries, which stay excluded.",
+          "sets": "rails=crypto",
+          "value": "crypto"
+        }
+      ],
+      "effects": {
+        "both": {
+          "add_keywords": [
+            "crypto payment processing"
+          ]
+        },
+        "fiat": {
+          "add_not_keywords": [
+            "crypto payments",
+            "cryptocurrency payments"
+          ],
+          "drop_segments": [
+            "crypto_gateway",
+            "onoff_ramp",
+            "crypto_wallet",
+            "crypto_exchange"
+          ]
+        },
+        "crypto": {
+          "replace_keywords_from_segments": [
+            "crypto_gateway",
+            "onoff_ramp"
+          ]
+        }
+      }
+    },
+    {
+      "id": "high_risk",
+      "header": "High-risk",
+      "question": "Are high-risk specialists in scope?",
+      "recommended_rule": "the site mentions high-risk -> include; otherwise exclude",
+      "options": [
+        {
+          "label": "Include them (Recommended)",
+          "description": "High-risk payment specialists and merchant account providers are searched alongside the rest, as RampMatch v3 asked for both high-risk and mainstream PSPs. More targets, but more of them sit in countries on the soft exclusion list.",
+          "sets": "high_risk=include",
+          "value": "include"
+        },
+        {
+          "label": "Leave them out",
+          "description": "High-risk phrases become Apollo exclusions, so specialists in iGaming, adult or nutra payments drop out. Use it when the brand or its partners cannot serve high-risk sectors. Some mainstream firms that mention high-risk may drop too.",
+          "sets": "high_risk=exclude",
+          "value": "exclude"
+        },
+        {
+          "label": "Only high-risk",
+          "description": "Searches only high-risk payment specialists and merchant account providers. A sharp segment for brands built for high-risk sectors, with its own pains and message. Smaller list, and acquirer appetite changes often, so leave-outs need care.",
+          "sets": "high_risk=only",
+          "value": "only"
+        }
+      ],
+      "effects": {
+        "include": {
+          "note": "No change to the primary keywords: high-risk specialists are covered by the highrisk_merchant_accounts secondary search."
+        },
+        "exclude": {
+          "add_not_keywords": [
+            "high risk payments",
+            "high risk merchant account"
+          ]
+        },
+        "only": {
+          "replace_keywords_from_segments": [
+            "highrisk_merchant_accounts"
+          ]
+        }
+      }
+    }
+  ],
+  "quick_fallback": {
+    "q2_buyers": [
+      {
+        "label": "PSPs, payfacs, aggregators (Recommended)",
+        "description": "Payment processors, payment facilitators and aggregators, crypto and fiat, treated as one buyer group with one message, as in RampMatch v3. Gateways, ISOs and on/off-ramps are proposed as secondaries for you to accept or drop.",
+        "sets": {
+          "primary": [
+            "psp_processor",
+            "payfac_aggregator"
+          ],
+          "secondary": {
+            "status": "proposed",
+            "segments": [
+              "payment_gateway",
+              "iso_acquirer",
+              "onoff_ramp"
+            ]
+          },
+          "as_one_group": true
+        }
+      },
+      {
+        "label": "Crypto wallets and exchanges",
+        "description": "Crypto wallet apps, exchanges and crypto payment gateways that could offer a card or payment feature to their users, as in the ApeCard brief. Neobanks and fintech apps are proposed as secondaries. Many already work with large card issuers.",
+        "sets": {
+          "primary": [
+            "crypto_wallet",
+            "crypto_exchange",
+            "crypto_gateway"
+          ],
+          "secondary": {
+            "status": "proposed",
+            "segments": [
+              "neobank_fintech",
+              "emi_pi_baas"
+            ]
+          },
+          "as_one_group": true
+        }
+      },
+      {
+        "label": "High-risk merchants",
+        "description": "Merchants in iGaming, forex, nutra and other high-risk sectors that need payment acceptance, the buyers of most ZepaPay processing brands. Each sector becomes its own segment with its own pains, since one message rarely fits all of them.",
+        "sets": {
+          "primary": [
+            "igaming_operator",
+            "forex_broker",
+            "highrisk_merchant"
+          ],
+          "secondary": {
+            "status": "none",
+            "segments": []
+          },
+          "as_one_group": false,
+          "segments_basis": "buyer_type"
+        }
+      }
+    ],
+    "q5_roles": [
+      {
+        "label": "Finance and payments first (Recommended)",
+        "description": "Finance and payments heads, then founders and C-suite, then partnerships, then product, at most 3 per company. The engine's own default, so no rule override is needed. Best when the brand sells something finance or payments teams buy.",
+        "sets": {
+          "ladder": "payments_buyer",
+          "categories_mode": "engine_default"
+        }
+      },
+      {
+        "label": "Founders and CEOs first",
+        "description": "Founder, co-founder and CEO first, then chief business officer or COO, then heads of partnerships and payments, as in the ApeCard brief. Fits companies under 200 people. Changes the engine's order, so it is saved as a run rule.",
+        "sets": {
+          "ladder": "founder_led",
+          "categories_mode": "order_change"
+        }
+      },
+      {
+        "label": "Partnerships and growth",
+        "description": "Heads of partnerships, BD, sales, growth and marketing, then managers in those areas, as RampMatch v3 used. Right when the offer is a partner channel. These roles are on the engine's never-contact list, so this becomes a run-only override.",
+        "sets": {
+          "ladder": "partner_growth",
+          "categories_mode": "replace"
+        }
+      }
+    ]
+  },
+  "claims_notes": [
+    "No approval promises, rates, fees, reserves, settlement times or KYC statements.",
+    "Partner outreach (directory, channel): no promise of merchant volume, leads or approvals.",
+    "Scheme rules for payfacs are not stated in outreach.",
+    "No market-wide processor shutdown claims. De-risking is checked per named competitor."
+  ],
+  "maintainers_note": "Keywords stay to_verify until a free count returns more than 0 for each. The research step records the result in the profile, never in this file. A pack never contains countries."
+}

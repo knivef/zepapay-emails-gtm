@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "lookahead_days": 14,
+  "lookahead_note": "Sending a list takes days (25 per mailbox per day), so the check looks at start date + sequence span + this many days.",
+  "windows": [
+    {
+      "id": "year_end",
+      "from_md": "12-24",
+      "to_md": "01-03",
+      "regions": "all",
+      "source": "RampMatch v3 (rep rule)",
+      "status": "verified"
+    }
+  ],
+  "not_shipped": "Lunar New Year, Ramadan, Golden Week and similar move every year and are not sourced here. Add them per profile through 'Other' in I3 (run.blackouts[]).",
+  "waves_rule": "Wave A = leads whose whole sequence fits, or whose last email can be placed on or after the first weekday after the window. Email 1 goes before the window, later emails are delayed so none lands inside it. Wave A capacity = ready mailboxes x 25 x weekdays before the window. Wave B = the rest: separate campaigns starting on the first weekday after the window, with normal delays. The engine shows the Wave A count and a day-by-day calendar before loading."
+}

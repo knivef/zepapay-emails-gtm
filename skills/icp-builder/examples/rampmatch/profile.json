@@ -1,0 +1,1637 @@
+{
+  "$schema": "../../schema/profile.schema.json",
+  "meta": {
+    "profile_id": "rampmatch",
+    "version": 3,
+    "status": "approved",
+    "mode_last_used": "import",
+    "created": "2026-12-10",
+    "updated": "2026-12-10",
+    "pack": {
+      "id": "payments",
+      "version": 1
+    },
+    "engine_defaults_version": 8,
+    "data_versions": {
+      "exclusions": "2026-12-10",
+      "regions": "2026-12-10",
+      "consent": "2026-12-10"
+    },
+    "evidence_level": "hypothesis",
+    "success_metric": "positive_and_meetings",
+    "review_by": "2027-01-22",
+    "engine_overrides": [
+      {
+        "section": "PEOPLE",
+        "rule": "defaults.md section 1, category 1",
+        "default": "C-suite, finance, payments, partnerships, product heads and managers",
+        "profile": "Partnerships, BD, sales, growth, marketing (replaces the categories)",
+        "engine_note": "Titles leads.py does not recognise are moved by hand (the zepapay-gtm plugin's find-people.md, section 3)"
+      },
+      {
+        "section": "PEOPLE",
+        "rule": "defaults.md section 1, never contacted",
+        "default": "marketing, sales, business development, affiliates, HR, legal, compliance, design, support, junior (analyst, assistant, intern)",
+        "profile": "HR, legal, compliance, design, support, junior roles (analyst, assistant, intern)"
+      },
+      {
+        "section": "PEOPLE",
+        "rule": "defaults.md section 2, order",
+        "default": "finance and payments heads first",
+        "profile": "Partnerships, BD, sales, growth, marketing, in that order"
+      },
+      {
+        "section": "SEGMENTS AND CAMPAIGNS",
+        "rule": "defaults.md section 6, one campaign per role segment",
+        "default": "finance, leadership, tech",
+        "profile": "one campaign per region"
+      },
+      {
+        "section": "SEGMENTS AND CAMPAIGNS",
+        "rule": "defaults.md section 7, TEST in campaign names",
+        "default": "<List name> | TEST | <Brand> | <Segment>",
+        "profile": "real run: RampMatch PSP Partners | RampMatch | <Region>"
+      },
+      {
+        "section": "EMAILS",
+        "rule": "defaults.md section 6, 3 emails, day 0, +2, +3",
+        "default": "3 emails",
+        "profile": "2 emails; holiday waves around 2026-12-24 to 2027-01-03"
+      }
+    ],
+    "open_items": [
+      {
+        "id": "hce_brand_unknown",
+        "text": "RampMatch is not one of the brands the highrisk-cold-email skill knows. The pre-run check must confirm it will write for RampMatch.",
+        "owner": "engine_pre_run"
+      },
+      {
+        "id": "cta_not_live",
+        "text": "https://rampmatch.com/partners was in development at save time. No start is offered until it is live with a working form.",
+        "owner": "engine_pre_run"
+      },
+      {
+        "id": "hce_no_link_email_1",
+        "text": "The email skill keeps links out of email 1; this profile asks for the link in email 1. The email skill decides email 1's wording.",
+        "owner": "engine_pre_run"
+      },
+      {
+        "id": "hce_two_contacts",
+        "text": "The email skill's router says at most 2 contacts per company per sequence; this profile keeps 3 (the team default). The sales lead settles which rule wins.",
+        "owner": "sales_lead"
+      },
+      {
+        "id": "to_verify_exclusions",
+        "text": "The other occupied regions of Ukraine, Myanmar and the FATF grey list are excluded but marked to verify (review by 2027-02-28).",
+        "owner": "data_maintainer"
+      },
+      {
+        "id": "import_mica_noncompliant",
+        "text": "Import ESMA interim MiCA register, non-compliant entities CSV into the exclusions before the run.",
+        "owner": "data_maintainer"
+      },
+      {
+        "id": "local_mailboxes",
+        "text": "Fill in the sender names and mailbox addresses in local.json (git ignores it; copy local.example.json).",
+        "owner": "rep"
+      },
+      {
+        "id": "consent_counsel",
+        "text": "LATAM, EU, MEA, SEA, APAC_REST splits over 500 leads need counsel review before sending.",
+        "owner": "counsel"
+      }
+    ],
+    "completeness": {
+      "v3_bar": "32/32",
+      "extras": "2/2",
+      "label": "v3-ready",
+      "missing": [],
+      "checked": "2026-12-10"
+    },
+    "changelog": [
+      {
+        "version": 1,
+        "date": "2026-12-10",
+        "mode": "import",
+        "why": "Imported from the reps' RampMatch brief v1.",
+        "changes": [
+          {
+            "path": "*",
+            "to": "brief v1",
+            "reason": "first profile"
+          }
+        ],
+        "inputs": [
+          "RampMatch brief v1"
+        ]
+      },
+      {
+        "version": 3,
+        "date": "2026-12-10",
+        "mode": "import",
+        "why": "Imported from the reps' RampMatch brief v3; v2 is not on file. New team defaults applied: soft tier, consent, pack pains.",
+        "changes": [
+          {
+            "path": "people.priority_order",
+            "from": "sorted by hierarchy",
+            "to": "6 ranked tiers",
+            "reason": "brief v3"
+          },
+          {
+            "path": "targeting.leave_outs",
+            "from": "none",
+            "to": "psp_directories, consultants_brokers, banks, card_schemes",
+            "reason": "brief v3"
+          },
+          {
+            "path": "exclusions.country_tiers",
+            "from": "sanctioned countries",
+            "to": "hard + soft tiers named",
+            "reason": "brief v3 + D6-D8"
+          },
+          {
+            "path": "segments.basis",
+            "from": "none",
+            "to": "region",
+            "reason": "brief v3"
+          }
+        ],
+        "held": [],
+        "inputs": [
+          "RampMatch brief v3"
+        ],
+        "review_by": "2027-01-22"
+      }
+    ],
+    "source_answers": [
+      {
+        "q": "q.offer",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.buyers",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.size",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.regions",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.roles",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.emails",
+        "choice": "from_brief",
+        "version": 3
+      },
+      {
+        "q": "q.defaults",
+        "choice": "Use all defaults (Recommended)",
+        "version": 3
+      }
+    ]
+  },
+  "brand": {
+    "name": "RampMatch",
+    "slug": "rampmatch",
+    "website": "https://rampmatch.com/",
+    "what_it_does": "A directory for payment processors that connects merchants to PSPs.",
+    "lead_feature": "Create and set up an account for your payment brand and get connected to merchants looking for payment options in ecommerce, marketing, iGaming, nutra and other sectors. RampMatch is for both high-risk and non-high-risk PSPs.",
+    "outreach_type": "partner",
+    "email_skill_status": "unknown"
+  },
+  "targeting": {
+    "primary": {
+      "label": "Payment processors, payment facilitators and payment aggregators, crypto and fiat",
+      "segments": [
+        "psp_processor",
+        "payfac_aggregator"
+      ],
+      "as_one_group": true,
+      "do_not_ask_to_pick": true
+    },
+    "secondary": {
+      "status": "proposed",
+      "segments": [
+        "payment_gateway",
+        "orchestration",
+        "iso_acquirer",
+        "highrisk_merchant_accounts",
+        "crypto_gateway",
+        "onoff_ramp",
+        "apm_openbanking",
+        "emi_pi_baas"
+      ]
+    },
+    "leave_outs": [
+      "psp_directories",
+      "consultants_brokers",
+      "banks",
+      "card_schemes"
+    ],
+    "facets": {
+      "rails": "both",
+      "high_risk": "include"
+    },
+    "size": {
+      "label": "10 to 1,000 employees",
+      "min": 10,
+      "max": 1000
+    },
+    "regions": {
+      "basis": "hq",
+      "include": [
+        "GLOBAL"
+      ],
+      "note": "Apollo has no registration country; tell the rep if a better field is found."
+    },
+    "split_rule": {
+      "when_companies_over": 500,
+      "by": "region",
+      "labels": [
+        "LATAM",
+        "NA",
+        "EU",
+        "MEA",
+        "SEA",
+        "APAC_REST"
+      ],
+      "show_counts_before_people": true
+    },
+    "signals": "none",
+    "manual_checks": []
+  },
+  "apollo": {
+    "company_search": {
+      "q_organization_keyword_tags": [
+        "payment processing",
+        "payment facilitator",
+        "payment service provider",
+        "payment aggregator",
+        "merchant services",
+        "crypto payment processing"
+      ],
+      "q_not_organization_keyword_tags": [
+        "payment directory",
+        "psp comparison",
+        "payment provider reviews",
+        "comparison website",
+        "payments consultancy",
+        "payment consultant",
+        "merchant account broker",
+        "commercial bank",
+        "retail bank",
+        "banking group",
+        "card network",
+        "card scheme"
+      ],
+      "organization_num_employees_ranges": [
+        "10,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "organization_locations": [],
+      "organization_not_locations": [
+        "Cuba",
+        "Iran",
+        "North Korea",
+        "Crimea",
+        "Donetsk",
+        "Luhansk",
+        "Russia",
+        "Belarus",
+        "Syria",
+        "Zaporizhzhia",
+        "Kherson",
+        "Myanmar",
+        "Angola",
+        "Bolivia",
+        "Bosnia and Herzegovina",
+        "Cameroon",
+        "Haiti",
+        "Iraq",
+        "Kenya",
+        "Kuwait",
+        "Laos",
+        "Lebanon",
+        "Nepal",
+        "Papua New Guinea",
+        "South Sudan",
+        "Venezuela",
+        "Vietnam",
+        "British Virgin Islands",
+        "Yemen",
+        "Canada"
+      ]
+    },
+    "secondary_searches": {
+      "payment_gateway": {
+        "q_organization_keyword_tags": [
+          "payment gateway",
+          "online payments",
+          "checkout",
+          "payment api"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "orchestration": {
+        "q_organization_keyword_tags": [
+          "payment orchestration",
+          "orchestration platform",
+          "payment routing"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "iso_acquirer": {
+        "q_organization_keyword_tags": [
+          "independent sales organization",
+          "merchant acquiring",
+          "merchant acquirer",
+          "merchant accounts"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "highrisk_merchant_accounts": {
+        "q_organization_keyword_tags": [
+          "high risk merchant account",
+          "high risk payments",
+          "high risk payment processing"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "crypto_gateway": {
+        "q_organization_keyword_tags": [
+          "crypto payment gateway",
+          "crypto payments",
+          "crypto payment processing",
+          "cryptocurrency payments"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "onoff_ramp": {
+        "q_organization_keyword_tags": [
+          "fiat to crypto",
+          "crypto on-ramp",
+          "crypto off-ramp",
+          "ramp provider"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "apm_openbanking": {
+        "q_organization_keyword_tags": [
+          "open banking",
+          "account to account payments",
+          "alternative payment methods",
+          "pay by bank"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      },
+      "emi_pi_baas": {
+        "q_organization_keyword_tags": [
+          "electronic money institution",
+          "e-money",
+          "payment institution",
+          "banking as a service"
+        ],
+        "q_not_organization_keyword_tags": [
+          "payment directory",
+          "psp comparison",
+          "payment provider reviews",
+          "comparison website",
+          "payments consultancy",
+          "payment consultant",
+          "merchant account broker",
+          "commercial bank",
+          "retail bank",
+          "banking group",
+          "card network",
+          "card scheme"
+        ],
+        "organization_num_employees_ranges": [
+          "10,49",
+          "50,200",
+          "201,500",
+          "501,1000"
+        ],
+        "organization_not_locations": [
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Crimea",
+          "Donetsk",
+          "Luhansk",
+          "Russia",
+          "Belarus",
+          "Syria",
+          "Zaporizhzhia",
+          "Kherson",
+          "Myanmar",
+          "Angola",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Cameroon",
+          "Haiti",
+          "Iraq",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lebanon",
+          "Nepal",
+          "Papua New Guinea",
+          "South Sudan",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Yemen",
+          "Canada"
+        ]
+      }
+    },
+    "signal_overlay": {},
+    "region_splits": {
+      "LATAM": [
+        "Mexico",
+        "Guatemala",
+        "Belize",
+        "Honduras",
+        "El Salvador",
+        "Nicaragua",
+        "Costa Rica",
+        "Panama",
+        "Dominican Republic",
+        "Jamaica",
+        "Puerto Rico",
+        "Trinidad and Tobago",
+        "Bahamas",
+        "Barbados",
+        "Cayman Islands",
+        "Turks and Caicos Islands",
+        "Anguilla",
+        "Antigua and Barbuda",
+        "Saint Kitts and Nevis",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Grenada",
+        "Dominica",
+        "Curaçao",
+        "Aruba",
+        "Sint Maarten",
+        "Colombia",
+        "Ecuador",
+        "Peru",
+        "Brazil",
+        "Paraguay",
+        "Uruguay",
+        "Argentina",
+        "Chile",
+        "Guyana",
+        "Suriname"
+      ],
+      "NA": [
+        "United States",
+        "Bermuda"
+      ],
+      "EU": [
+        "Albania",
+        "Andorra",
+        "Armenia",
+        "Austria",
+        "Azerbaijan",
+        "Belgium",
+        "Bulgaria",
+        "Croatia",
+        "Cyprus",
+        "Czech Republic",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Georgia",
+        "Germany",
+        "Gibraltar",
+        "Greece",
+        "Guernsey",
+        "Hungary",
+        "Iceland",
+        "Ireland",
+        "Isle of Man",
+        "Italy",
+        "Jersey",
+        "Kosovo",
+        "Latvia",
+        "Liechtenstein",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        "Moldova",
+        "Monaco",
+        "Montenegro",
+        "Netherlands",
+        "North Macedonia",
+        "Norway",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "San Marino",
+        "Serbia",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "Ukraine",
+        "United Kingdom"
+      ],
+      "MEA": [
+        "United Arab Emirates",
+        "Saudi Arabia",
+        "Qatar",
+        "Bahrain",
+        "Oman",
+        "Israel",
+        "Jordan",
+        "Turkey",
+        "Palestine",
+        "Egypt",
+        "Libya",
+        "Tunisia",
+        "Algeria",
+        "Morocco",
+        "Sudan",
+        "Ethiopia",
+        "Eritrea",
+        "Djibouti",
+        "Somalia",
+        "Uganda",
+        "Tanzania",
+        "Rwanda",
+        "Burundi",
+        "Democratic Republic of the Congo",
+        "Republic of the Congo",
+        "Gabon",
+        "Nigeria",
+        "Ghana",
+        "Côte d'Ivoire",
+        "Senegal",
+        "Mali",
+        "Burkina Faso",
+        "Niger",
+        "Chad",
+        "Central African Republic",
+        "Benin",
+        "Togo",
+        "Guinea",
+        "Guinea-Bissau",
+        "Sierra Leone",
+        "Liberia",
+        "Gambia",
+        "Mauritania",
+        "Cape Verde",
+        "Equatorial Guinea",
+        "São Tomé and Príncipe",
+        "Zambia",
+        "Zimbabwe",
+        "Malawi",
+        "Mozambique",
+        "Botswana",
+        "Namibia",
+        "South Africa",
+        "Lesotho",
+        "Eswatini",
+        "Madagascar",
+        "Mauritius",
+        "Seychelles",
+        "Comoros"
+      ],
+      "SEA": [
+        "Singapore",
+        "Malaysia",
+        "Indonesia",
+        "Thailand",
+        "Philippines",
+        "Cambodia",
+        "Brunei",
+        "Timor-Leste"
+      ],
+      "APAC_REST": [
+        "China",
+        "Hong Kong",
+        "Macau",
+        "Taiwan",
+        "Japan",
+        "South Korea",
+        "Mongolia",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Sri Lanka",
+        "Bhutan",
+        "Maldives",
+        "Afghanistan",
+        "Australia",
+        "New Zealand",
+        "Fiji",
+        "Solomon Islands",
+        "Vanuatu",
+        "Samoa",
+        "Tonga",
+        "Kazakhstan",
+        "Uzbekistan",
+        "Kyrgyzstan",
+        "Tajikistan",
+        "Turkmenistan"
+      ]
+    },
+    "people_search": {
+      "person_titles": [
+        "Head of Partnerships",
+        "VP Partnerships",
+        "Director of Partnerships",
+        "Partnerships Director",
+        "Head of Business Development",
+        "VP Business Development",
+        "Director of Business Development",
+        "Head of Sales",
+        "VP Sales",
+        "Director of Sales",
+        "Sales Director",
+        "Chief Revenue Officer",
+        "Head of Growth",
+        "VP Growth",
+        "Director of Growth",
+        "Head of Marketing",
+        "VP Marketing",
+        "Director of Marketing",
+        "Marketing Director",
+        "Chief Marketing Officer",
+        "Partnerships Manager",
+        "Business Development Manager",
+        "Marketing Manager",
+        "Founder",
+        "Co-Founder",
+        "CEO"
+      ],
+      "person_not_titles": [
+        "HR",
+        "Human Resources",
+        "Recruiter",
+        "Talent Acquisition",
+        "Legal",
+        "General Counsel",
+        "Compliance",
+        "Designer",
+        "Customer Support",
+        "Support",
+        "Intern",
+        "Assistant",
+        "Analyst"
+      ],
+      "include_similar_titles": false,
+      "person_seniorities": [
+        "founder",
+        "owner",
+        "c_suite",
+        "vp",
+        "head",
+        "director",
+        "manager"
+      ],
+      "person_not_locations": [
+        "Cuba",
+        "Iran",
+        "North Korea",
+        "Crimea",
+        "Donetsk",
+        "Luhansk",
+        "Russia",
+        "Belarus",
+        "Syria",
+        "Zaporizhzhia",
+        "Kherson",
+        "Myanmar",
+        "Angola",
+        "Bolivia",
+        "Bosnia and Herzegovina",
+        "Cameroon",
+        "Haiti",
+        "Iraq",
+        "Kenya",
+        "Kuwait",
+        "Laos",
+        "Lebanon",
+        "Nepal",
+        "Papua New Guinea",
+        "South Sudan",
+        "Venezuela",
+        "Vietnam",
+        "British Virgin Islands",
+        "Yemen",
+        "Canada"
+      ],
+      "contact_email_status": [
+        "verified"
+      ],
+      "not_organization_websites_list": [
+        "rampmatch.com"
+      ],
+      "organization_num_employees_ranges": [
+        "10,49",
+        "50,200",
+        "201,500",
+        "501,1000"
+      ],
+      "organization_ids": "$from_step_1"
+    },
+    "param_checks": {
+      "q_not_organization_keyword_tags": {
+        "result": "not_run"
+      },
+      "person_not_titles": {
+        "result": "not_run"
+      },
+      "person_seniorities": {
+        "result": "not_run"
+      },
+      "person_not_locations": {
+        "result": "not_run"
+      },
+      "contact_email_status": {
+        "result": "not_run"
+      },
+      "not_organization_websites_list": {
+        "result": "not_run"
+      }
+    },
+    "post_filters": [
+      {
+        "param": "q_not_organization_keyword_tags",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and drop companies whose name or description matches a leave-out phrase when you review the list."
+      },
+      {
+        "param": "person_not_titles",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and drop people with those titles when you sort and trim."
+      },
+      {
+        "param": "person_seniorities",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and check seniority by title when you sort and trim."
+      },
+      {
+        "param": "person_not_locations",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and drop people in those countries when you clean the list."
+      },
+      {
+        "param": "contact_email_status",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and keep only verified emails when you clean the list."
+      },
+      {
+        "param": "not_organization_websites_list",
+        "instruction": "Not tested yet. If Apollo rejects or ignores it, leave it out and drop those companies' domains when you clean the list."
+      },
+      {
+        "param": "organization_not_locations",
+        "instruction": "Crimea, Donetsk, Luhansk, Zaporizhzhia and Kherson may not match as Apollo locations: drop Ukrainian companies whose HQ city is in those regions at review."
+      }
+    ]
+  },
+  "people": {
+    "ladder": "partner_growth",
+    "categories_mode": "replace",
+    "priority_order": [
+      {
+        "rank": 1,
+        "label": "Head, VP or Director of Partnerships",
+        "titles": [
+          "Head of Partnerships",
+          "VP Partnerships",
+          "Director of Partnerships",
+          "Partnerships Director"
+        ],
+        "seniorities": [
+          "head",
+          "vp",
+          "director"
+        ]
+      },
+      {
+        "rank": 2,
+        "label": "Head, VP or Director of Business Development",
+        "titles": [
+          "Head of Business Development",
+          "VP Business Development",
+          "Director of Business Development"
+        ],
+        "seniorities": [
+          "head",
+          "vp",
+          "director"
+        ]
+      },
+      {
+        "rank": 3,
+        "label": "Head, VP or Director of Sales, or CRO",
+        "titles": [
+          "Head of Sales",
+          "VP Sales",
+          "Director of Sales",
+          "Sales Director",
+          "Chief Revenue Officer"
+        ],
+        "seniorities": [
+          "head",
+          "vp",
+          "director",
+          "c_suite"
+        ]
+      },
+      {
+        "rank": 4,
+        "label": "Head, VP or Director of Growth",
+        "titles": [
+          "Head of Growth",
+          "VP Growth",
+          "Director of Growth"
+        ],
+        "seniorities": [
+          "head",
+          "vp",
+          "director"
+        ]
+      },
+      {
+        "rank": 5,
+        "label": "Head, VP or Director of Marketing, or CMO",
+        "titles": [
+          "Head of Marketing",
+          "VP Marketing",
+          "Director of Marketing",
+          "Marketing Director",
+          "Chief Marketing Officer"
+        ],
+        "seniorities": [
+          "head",
+          "vp",
+          "director",
+          "c_suite"
+        ]
+      },
+      {
+        "rank": 6,
+        "label": "Managers in those areas: partnerships, BD, then marketing",
+        "titles": [
+          "Partnerships Manager",
+          "Business Development Manager",
+          "Marketing Manager"
+        ],
+        "seniorities": [
+          "manager"
+        ]
+      }
+    ],
+    "max_per_company": 3,
+    "include_similar_titles": false,
+    "fallback": {
+      "when": "no_priority_match",
+      "when_company_employees_below": 50,
+      "take": [
+        "Founder",
+        "Co-Founder",
+        "CEO"
+      ],
+      "up_to": 1
+    },
+    "never_contact": [
+      "HR",
+      "legal",
+      "compliance",
+      "design",
+      "support",
+      "junior roles (analyst, assistant, intern)"
+    ],
+    "email_rules": {
+      "verified_only": true,
+      "hold_catch_all": true,
+      "warn_verification_older_than_days": 180
+    }
+  },
+  "exclusions": {
+    "country_tiers": {
+      "data_as_of": "2026-12-10",
+      "hard": [
+        {
+          "id": "ofac_comprehensive",
+          "countries": [
+            "Cuba",
+            "Iran",
+            "North Korea"
+          ],
+          "status": "verified",
+          "basis": "OFAC FAQ 10",
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "ukraine_ofac_regions",
+          "countries": [
+            "Crimea",
+            "Donetsk",
+            "Luhansk"
+          ],
+          "status": "verified",
+          "basis": "OFAC FAQ 10",
+          "review_by": "2027-03-01"
+        }
+      ],
+      "soft_applied": [
+        {
+          "id": "russia_belarus",
+          "countries": [
+            "Russia",
+            "Belarus"
+          ],
+          "status": "verified",
+          "basis": "EU 20th package 2026-04-23; US programmes",
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "syria",
+          "countries": [
+            "Syria"
+          ],
+          "status": "verified",
+          "basis": "FATF grey list; residual US designations",
+          "review_by": "2027-02-28"
+        },
+        {
+          "id": "ukraine_other_occupied",
+          "countries": [
+            "Zaporizhzhia",
+            "Kherson"
+          ],
+          "status": "to_verify",
+          "basis": "EU Regulation 2022/263 (not read)",
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "fatf_call_for_action_myanmar",
+          "countries": [
+            "Myanmar"
+          ],
+          "status": "to_verify",
+          "basis": "FATF 2026-10-30 (secondary)",
+          "review_by": "2027-02-28"
+        },
+        {
+          "id": "fatf_grey_2026_10",
+          "countries": [
+            "Angola",
+            "Bolivia",
+            "Bosnia and Herzegovina",
+            "Cameroon",
+            "Haiti",
+            "Iraq",
+            "Kenya",
+            "Kuwait",
+            "Laos",
+            "Lebanon",
+            "Nepal",
+            "Papua New Guinea",
+            "South Sudan",
+            "Venezuela",
+            "Vietnam",
+            "British Virgin Islands",
+            "Yemen"
+          ],
+          "status": "to_verify",
+          "basis": "FATF 2026-10-30 (secondary only)",
+          "review_by": "2027-02-28"
+        },
+        {
+          "id": "consent_canada",
+          "countries": [
+            "Canada"
+          ],
+          "status": "verified",
+          "basis": "CASL (D7)",
+          "review_by": "2027-06-01"
+        }
+      ],
+      "soft_lifted": [],
+      "extra": []
+    },
+    "consent": {
+      "rules": {
+        "CA": {
+          "status": "soft_excluded",
+          "line": "Canada excluded (CASL) unless lifted with a reason."
+        },
+        "US": {
+          "status": "open",
+          "line": "US: brand postal address in the mailbox signature; working opt-out (CAN-SPAM)."
+        },
+        "GB": {
+          "status": "open_limited_companies",
+          "line": "UK: limited companies only. Skip sole traders, partnerships and free-mail addresses (PECR)."
+        },
+        "EU_EEA": {
+          "status": "allowed_li_note",
+          "line": "EU: legitimate interest logged. Counsel review before sending to more than 500 leads in this region in one run.",
+          "counsel_flag_over_leads": 500
+        },
+        "LATAM": {
+          "status": "allowed_li_note",
+          "line": "LATAM: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+          "counsel_flag_over_leads": 500
+        },
+        "MEA": {
+          "status": "allowed_li_note",
+          "line": "MEA: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+          "counsel_flag_over_leads": 500
+        },
+        "SEA": {
+          "status": "allowed_li_note",
+          "line": "SEA: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+          "counsel_flag_over_leads": 500
+        },
+        "APAC_REST": {
+          "status": "allowed_li_note",
+          "line": "Rest of APAC: legitimate interest logged; local rules not researched. Counsel review above 500 leads.",
+          "counsel_flag_over_leads": 500
+        }
+      },
+      "li_note": "Purpose: offer a free listing on a PSP directory to payment processors, payfacs and aggregators. Necessity: the contacts hold partnership, BD, sales, growth or marketing roles that decide on channels like this. Balance: business addresses only, role-relevant message, sender identified, opt-out in every email, objections suppressed at once."
+    },
+    "companies": {
+      "decision": "none",
+      "domains": [
+        "rampmatch.com"
+      ]
+    },
+    "domain_lists": [
+      {
+        "id": "mica_noncompliant",
+        "source": "ESMA interim MiCA register, non-compliant entities CSV",
+        "status": "to_import"
+      }
+    ],
+    "contact_history": {
+      "skip": [
+        "bounced",
+        "replied",
+        "unsubscribed"
+      ],
+      "one_brand_per_company": true,
+      "brand_lock_days": 90
+    },
+    "screening_note": "Sanctions screening of listed persons and companies is done by the brand's compliance before onboarding; this run does not screen."
+  },
+  "segments": {
+    "basis": "region",
+    "units": [
+      "LATAM",
+      "NA",
+      "EU",
+      "MEA",
+      "SEA",
+      "APAC_REST"
+    ],
+    "merge": {
+      "min_leads": 20,
+      "into": "nearest_timezone",
+      "tell_rep": true
+    },
+    "campaign_per_segment": true
+  },
+  "messaging": {
+    "pains": [
+      {
+        "segment": "psp_processor",
+        "text": "Each new merchant vertical needs its own sales effort and acquiring set-up.",
+        "source": "pack:payments/psp_processor/p1",
+        "precheck": "pass"
+      },
+      {
+        "segment": "payfac_aggregator",
+        "text": "Sub-merchant growth depends on a steady flow of new merchants.",
+        "source": "pack:payments/payfac_aggregator/p1",
+        "precheck": "pass"
+      }
+    ],
+    "proof": {
+      "policy": "lookalike_source",
+      "items": [],
+      "lookalike_source": {
+        "url": "https://nominal.top/en/catalog/psp",
+        "use": "Lookalikes of companies listed there, plus facts sourced from rampmatch.com. No names in emails."
+      },
+      "if_none": "write_without_proof"
+    },
+    "promo": {
+      "status": "active",
+      "text": "Set up an account and list your payment brand for free.",
+      "precheck": "pass",
+      "note": "No figure or percent sign. The email skill has the final word."
+    },
+    "claims_notes": [
+      "This is partner outreach to payment companies, not merchant outreach.",
+      "The claims rules still apply: no promise of merchant volume, leads or approvals."
+    ],
+    "cta": {
+      "type": "form",
+      "url": "https://rampmatch.com/partners",
+      "in_emails": [
+        1,
+        2
+      ],
+      "must_be_live": true,
+      "status_at_save": "in_development",
+      "email_skill_note": "highrisk-cold-email keeps links out of email 1; it decides how email 1 points to the form."
+    },
+    "sequence": {
+      "emails": 2,
+      "delays_days": [
+        0,
+        4
+      ],
+      "angles": "custom",
+      "email_plan": [
+        {
+          "n": 1,
+          "angle": "Lead with the feature and the free listing"
+        },
+        {
+          "n": 2,
+          "angle": "A different angle",
+          "thread": true
+        }
+      ]
+    },
+    "sign_off": "%signature%",
+    "language": "English"
+  },
+  "run": {
+    "list_name": "RampMatch PSP Partners",
+    "real_run": true,
+    "campaign_name_pattern": "{list_name} | {brand} | {segment}",
+    "credit_cap": {
+      "total": 500,
+      "above_cap": "split_by_region_and_ask_each"
+    },
+    "mailboxes": {
+      "domain": "rampmatch.com",
+      "only_this_domain": true,
+      "source": "local_json",
+      "confirm_in_smartlead": true,
+      "check_signature_name_title": true,
+      "shared_across_campaigns": true
+    },
+    "senders": [
+      {
+        "ref": "sender_1",
+        "title": "Head of Partnerships"
+      },
+      {
+        "ref": "sender_2",
+        "title": "Partnerships Lead"
+      },
+      {
+        "ref": "sender_3",
+        "title": "Partnerships Lead"
+      },
+      {
+        "ref": "sender_4",
+        "title": "Partnerships Lead"
+      }
+    ],
+    "mailbox_gates": [
+      {
+        "ref": "sender_1",
+        "not_before": "2026-12-17",
+        "still_needs_ready_check": true
+      }
+    ],
+    "per_mailbox_per_day": 25,
+    "timing": {
+      "window": "09:00-21:00",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "timezone": "segment_region",
+      "mixed_region_timezone": "UTC+01:00",
+      "confirm_timezones_with_rep": true
+    },
+    "blackouts": [
+      {
+        "from": "2026-12-24",
+        "to": "2027-01-03",
+        "reason": "year-end holidays"
+      }
+    ],
+    "waves": {
+      "enabled": true,
+      "blackout_index": 0,
+      "wave_a": {
+        "email_1_before": "2026-12-24",
+        "later_emails_not_before": "2027-01-04",
+        "delay_from_real_start": true
+      },
+      "wave_b": {
+        "email_1_from": "2027-01-04",
+        "delays_days": [
+          0,
+          4
+        ],
+        "separate_campaigns": true,
+        "name_suffix": " | Wave B"
+      },
+      "capacity_rule": "ready mailboxes x 25 x weekdays before 2026-12-24",
+      "show_count_and_calendar_before_load": true
+    },
+    "start": {
+      "when": "asap_after_checks",
+      "preconditions": [
+        {
+          "check": "mailboxes_ready"
+        },
+        {
+          "check": "url_live",
+          "url": "https://rampmatch.com/partners",
+          "needs_working_form": true
+        }
+      ],
+      "never_start_without_rep": true
+    },
+    "order": "none",
+    "test_recipients_ref": "local.json#/test_recipients"
+  }
+}
