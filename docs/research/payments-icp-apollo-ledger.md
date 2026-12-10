@@ -1,6 +1,6 @@
 # Payments ICP and Apollo mapping: research ledger
 
-Author: Vesper, Intelligence Scout (Lodestar Syndicate). Compiled 2026-12-10.
+Author: ZepaPay GTM research. Compiled 2026-12-10.
 Scope: ZepaPay outbound (ApeCard, RampMatch and sibling brands). Source types: **primary** (regulator, network, Apollo's own docs), **practitioner** (law firm, trade press), **vendor** (vendor blog, treat as a lead). "Not found" means I searched and did not locate it; nothing is filled from memory. Pages that returned 403 to my fetcher are marked.
 
 ---
@@ -207,7 +207,7 @@ Dated exclusions need a review date: FATF lists change three times a year (next 
 
 ## Candidate questions for the ICP walkthrough
 
-Format: Question | suggested MCQ options (first is the suggested default) | Apollo field filled. Atlas expands each option to 200-300 characters of context before asking.
+Format: Question | suggested MCQ options (first is the suggested default) | Apollo field filled. The skill expands each option to 200-300 characters of context before asking.
 
 | # | Question | Suggested options | Apollo field |
 |---|---|---|---|

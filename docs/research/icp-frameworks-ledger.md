@@ -1,6 +1,6 @@
 # ICP Frameworks Research Ledger
 
-Prepared by Vesper, Intelligence Scout (Lodestar Syndicate). Research date: 2026-12-10.
+Prepared by ZepaPay GTM research. Research date: 2026-12-10.
 Purpose: ground an MCQ walkthrough skill that produces an ICP for ZepaPay's cold-email engine (Apollo search, Smartlead sending).
 
 ## How to read this ledger

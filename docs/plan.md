@@ -1,6 +1,6 @@
 # Plan: ICP Builder skill
 
-Owner: Atlas (PM). Team: the Lodestar Syndicate (`.claude/agents/TEAM.md`).
+Owner: ZepaPay GTM.
 
 ## Goal
 A skill that helps any ZepaPay rep identify and refine the ICP for a brand,
@@ -29,13 +29,13 @@ sitting.
 
 | # | Package | Owner | Model | Output | Done when |
 |---|---|---|---|---|---|
-| 1 | Research: ICP frameworks of top sales teams | Vesper | sonnet | `docs/research/icp-frameworks-ledger.md` | Sourced ledger + candidate questions |
-| 2 | Research: payments ICP, Apollo filter map, exclusions | Vesper | sonnet | `docs/research/payments-icp-apollo-ledger.md` | Field → Apollo map + segments + exclusions |
-| 3 | Design decisions from the user (MCQ) | Atlas | opus | answers recorded below | 4 decisions made |
-| 4 | Design: ICP schema, question banks, scoring, flow | Oracle | opus | `docs/design/icp-builder-design.md` | Every question maps to a schema field and a downstream use |
-| 5 | Build the skill | Forge | sonnet | `skills/icp-builder/` | SKILL.md, flows, question banks, schema, template, examples, evals |
-| 6 | QA | Sentinel + Ledger | opus + haiku | review notes | PASS; every MCQ option 200-300 chars where the skill asks the user |
-| 7 | Fixes, commit, hand-off | Atlas | opus | commit on a branch | User has the skill + how to run it |
+| 1 | Research: ICP frameworks of top sales teams | Research | sonnet | `docs/research/icp-frameworks-ledger.md` | Sourced ledger + candidate questions |
+| 2 | Research: payments ICP, Apollo filter map, exclusions | Research | sonnet | `docs/research/payments-icp-apollo-ledger.md` | Field → Apollo map + segments + exclusions |
+| 3 | Design decisions from the user (MCQ) | PM | opus | answers recorded below | 4 decisions made |
+| 4 | Design: ICP schema, question banks, scoring, flow | Strategy | opus | `docs/design/icp-builder-design.md` | Every question maps to a schema field and a downstream use |
+| 5 | Build the skill | Build | sonnet | `skills/icp-builder/` | SKILL.md, flows, question banks, schema, template, examples, evals |
+| 6 | QA | QA | opus + haiku | review notes | PASS; every MCQ option 200-300 chars where the skill asks the user |
+| 7 | Fixes, commit, hand-off | PM | opus | commit on a branch | User has the skill + how to run it |
 
 ## Decisions (user, 2026-12-10)
 
@@ -62,11 +62,11 @@ sitting.
    note, flagged for counsel before large sends.
 8. **FATF grey list:** stored as "to verify" until someone confirms it on
    FATF's 30 Oct 2026 page.
-9. **Role overrides (Atlas):** a profile may widen or change the engine's
+9. **Role overrides (team):** a profile may widen or change the engine's
    people categories for its brand (as RampMatch v3 did), stored as run rules,
    never as edits to `defaults.md`. Fixed rules still win.
 
-Team defaults (Atlas, not asked): sanctioned-country exclusion list applied by
+Team defaults (not asked): sanctioned-country exclusion list applied by
 default with a one-line confirm; segments under 20 leads merged, as the
 engine's defaults already say.
 10. **Team data:** sender names, mailbox addresses and test recipients live in

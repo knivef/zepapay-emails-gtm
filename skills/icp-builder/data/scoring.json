@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Weights are a design decision (Oracle). Apollo's own 30/30/20/15/5 is a vendor example.",
+  "note": "Weights are a design decision. Apollo's own 30/30/20/15/5 is a vendor example.",
   "weights": {
     "buyer_primary": 40,
     "buyer_secondary": 20,

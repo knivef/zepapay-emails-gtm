@@ -1,6 +1,6 @@
 # ICP Builder: profile schema
 
-Companion to `docs/design/icp-builder-design.md`. Forge writes §2 to
+Companion to `docs/design/icp-builder-design.md`. The build writes §2 to
 `skills/icp-builder/schema/profile.schema.json`, §3 to
 `skills/icp-builder/examples/rampmatch/profile.json`, and §4 to
 `schema/local.schema.json`. `icp.py validate` implements the same rules in

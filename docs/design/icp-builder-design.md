@@ -1,7 +1,7 @@
 # ICP Builder: design
 
-Author: Oracle (Chief Strategist), Lodestar Syndicate. Date: 2026-12-10.
-Status: design for Forge to build. Binding inputs: `docs/plan.md` (the user's 9
+Author: ZepaPay GTM. Date: 2026-12-10.
+Status: design to build. Binding inputs: `docs/plan.md` (the user's 9
 decisions), the reps' briefs (ApeCard draft, RampMatch v1, RampMatch v3), the
 two research ledgers, and the `zepapay-gtm` engine (defaults v8).
 
@@ -113,7 +113,7 @@ icp-profiles/
     local.json               # git-ignored: sender names, mailbox addresses, test recipients
 ```
 
-Forge adds `icp-profiles/*/local.json` and `gtm-runs/` to the repo `.gitignore`.
+The build adds `icp-profiles/*/local.json` and `gtm-runs/` to the repo `.gitignore`.
 
 ### 1.2 Why this shape
 
@@ -123,7 +123,7 @@ Forge adds `icp-profiles/*/local.json` and `gtm-runs/` to the repo `.gitignore`.
 | Question banks as data, not prose in flows | The script can check option lengths; flows stay short | TEAM.md rule 2 |
 | Packs separate from banks | Banks are generic (D5); packs carry industry vocabulary | D5 |
 | Data files carry dates and status | Lists change: the FATF plenary meets three times a year, the EU adds packages | PA §4 |
-| `examples/rampmatch` | It is the v3 quality bar; evals and Forge both compare against it | plan.md |
+| `examples/rampmatch` | It is the v3 quality bar; evals compare against it | plan.md |
 
 ---
 
@@ -251,7 +251,7 @@ and shown in the brief as "manual check". Source: Rework's "searchable or flagge
 - Claude Code: use the question tool (AskUserQuestion). Up to 4 questions per call, a header of 12 characters or fewer, 2-4 options, `multiSelect` where the bank says so.
 - No question tool (Claude chat): render the same round as numbered MCQ text, one question per block, with options A-D and "or type your own". The rep answers like "1B 2A 3C".
 
-### 2.6 SKILL.md outline (Forge writes, under 300 lines)
+### 2.6 SKILL.md outline (written by the build, under 300 lines)
 
 | Section | Lines (approx.) | Content |
 |---|---|---|
@@ -266,7 +266,7 @@ and shown in the brief as "manual check". Source: Rework's "searchable or flagge
 | Precedence with the engine | 12 | Section 9.6 |
 | Lines not to cross | 15 | Fixed rules, short form |
 
-**Fixed rules text** (Forge copies verbatim):
+**Fixed rules text** (copied verbatim):
 
 1. **Free only.** Never spend Apollo credits. Use only `apollo_organizations_lookup` and `apollo_mixed_people_api_search` (per_page 1 for counts). Credits belong to the zepapay-gtm run, which asks for them.
 2. **Read-only everywhere.** Create nothing in Apollo, Smartlead or Notion: no lists, accounts, contacts, campaigns or log rows.
@@ -754,7 +754,7 @@ JSON form in `meta.changelog[]`: `{version, date, mode: quick|advanced|refine|im
 | `icp-profiles/<brand>/research.md` | ICP step 2 | refine, the team |
 | `icp-profiles/<brand>/local.json` | ICP step 3 (I1) | `icp.py render` merges it into `run-prompt.md` only. That file is then personal: `run-prompt.md` is written with placeholders `[FILL IN: sender_2 mailbox]` and a local copy `run-prompt.local.md` (git-ignored) carries the filled version |
 
-Forge adds `icp-profiles/*/run-prompt.local.md` to `.gitignore` too.
+The build adds `icp-profiles/*/run-prompt.local.md` to `.gitignore` too.
 
 Step 5 reply example:
 
@@ -1029,7 +1029,7 @@ first question round or the first reply.
 
 ---
 
-## 12. Risks and open items for Atlas
+## 12. Risks and open items
 
 1. **Unverified Apollo behaviour** (6.6): the self-tests make it visible at runtime; nothing in the design depends on a param working.
 2. **Free lookup pricing** is unverified (PA §0). The skill uses it only for the brand's own domain and the self-tests; counts come from people search, which the docs say is free.

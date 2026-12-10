@@ -1,6 +1,6 @@
 # ICP Builder: question banks
 
-Companion to `docs/design/icp-builder-design.md`. Forge transcribes this file into
+Companion to `docs/design/icp-builder-design.md`. The build transcribes this file into
 `skills/icp-builder/questions/{entry,quick,advanced,refine}.json` and
 `questions/option-rules.md`. Payments-specific option texts (facets, signals,
 quick fallbacks) also go into `packs/payments.json`.
@@ -506,7 +506,7 @@ Shared with quick: A2 = Q1 `q.offer`, C1 = Q2 `q.buyers`, C4 = Q3 `q.size`, D1 =
 | B | At most 2 | Matches the email skill's router rule of two contacts per company per sequence. Fewer emails per office and less spam risk, but one less chance to reach the real decision maker. Saved as a run rule, passed to the engine's sort step. | 230 | max=2 |
 | C | Only 1 | One person per company, the top of the role order. The lightest touch and the cleanest for small companies, but replies depend on one inbox. Best for very small firms or a sensitive market. Saved as a run rule for this brand. | 225 | max=1 |
 
-- See QUESTIONS_FOR_USER Q2 in Oracle's report: if the user picks "2 by default", A and B swap.
+- See QUESTIONS_FOR_USER Q2 in the design review: if the user picks "2 by default", A and B swap.
 
 #### E4 `e.fallback`: header `Fallback`, single
 
