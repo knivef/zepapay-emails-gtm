@@ -280,7 +280,7 @@ Format: `#. Question | framework (source) | path`. Paths: **Q** = QUICK (exactly
 | 14 | Regions and licence jurisdictions | Compliance and relevance gate for payments; also an Apollo filter. |
 | 21 | Primary buyer role | Apollo people search needs the title; frameworks agree on Authority/economic buyer. |
 
-Considered but left in ADVANCED: signals (Q27) and disqualifiers (Q31) are high value, but a QUICK path capped at 7 cannot hold them. Suggestion for Oracle: QUICK can apply a default compliance-exclusion list and a "no signal required" default, then offer to continue into ADVANCED. Question 35 (first segment) is a strong candidate to swap in for Q14 if region is defaulted.
+Considered but left in ADVANCED: signals (Q27) and disqualifiers (Q31) are high value, but a QUICK path capped at 7 cannot hold them. Suggestion: QUICK can apply a default compliance-exclusion list and a "no signal required" default, then offer to continue into ADVANCED. Question 35 (first segment) is a strong candidate to swap in for Q14 if region is defaulted.
 
 ---
 
