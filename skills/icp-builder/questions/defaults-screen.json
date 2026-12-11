@@ -123,8 +123,8 @@
     },
     {
       "field": "run.timing",
-      "default": "09:00-17:00 Mon-Fri in each region's timezone; GMT+1 for mixed campaigns",
-      "from": "design; RampMatch v3 brief timezone rule"
+      "default": "09:00-18:00 Mon-Fri in each region's timezone; GMT+1 for mixed campaigns",
+      "from": "engine defaults.md 8b hours; RampMatch v3 brief timezone rule"
     },
     {
       "field": "run.blackouts / waves",

@@ -4,6 +4,18 @@ Look the brand up before asking anything, so each question carries options
 specific to it. **Free only. Spend no Apollo credits.** Stop early when the
 answer is clear. Budget: 6 web fetches, 2 web searches, 16 Apollo calls.
 
+## 0. Reuse the engine's brand research
+
+The zepapay-gtm brand step ("Understand the brand") saves what it found to
+`gtm-runs/_brands/<brand>.md` in the work folder, and the buyer type the rep
+picked to `gtm-runs/<list>/buyer_type.md`. If the brand file is there and
+less than 30 days old (its "Researched" date), read it first and skip rows
+1 to 4 below for anything it already answers: what the brand sells, who it
+serves, problems, proof, competitors and limits, each with its source. A
+picked `buyer_type.md` is the Recommended answer to the buyers question.
+Say so in one bullet ("Research: reused the brand step's profile of 3 Dec").
+Do not write to either file: they belong to the engine.
+
 ## 1. The budget, in this order
 
 | # | Action | Tool | Limit | Feeds |

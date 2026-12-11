@@ -11,7 +11,7 @@
       "id": "payments",
       "version": 1
     },
-    "engine_defaults_version": 8,
+    "engine_defaults_version": 14,
     "data_versions": {
       "exclusions": "2026-12-10",
       "regions": "2026-12-10",
@@ -106,7 +106,7 @@
       "extras": "2/2",
       "label": "v3-ready",
       "missing": [],
-      "checked": "2026-12-10"
+      "checked": "2026-12-11"
     },
     "changelog": [
       {

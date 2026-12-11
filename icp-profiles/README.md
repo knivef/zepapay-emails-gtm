@@ -1,7 +1,9 @@
 # ICP profiles
 
 One folder per brand. Each is built by the `icp-builder` skill
-(`skills/icp-builder/`), versioned in git, and read by the `zepapay-gtm` workflow.
+(`skills/icp-builder/`) and read by the `zepapay-gtm` workflow. A rep's profiles
+live in their own work folder, next to `gtm-runs/`, and are versioned in git
+only when that folder is a repo. This folder holds the team's reference copies.
 
 ```
 icp-profiles/<brand-slug>/

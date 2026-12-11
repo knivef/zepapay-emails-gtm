@@ -1434,7 +1434,7 @@ def build_view(profile, local):
             pcs.append("the start date has been reached")
     v["render_preconditions"] = "; ".join(pcs)
     st = get(run, "start.when")
-    v["render_start"] = {"asap_after_checks": "as soon as the checks pass; tell me when they do", "date_after_checks": "not before %s, and only once the checks pass" % get(run, "start.date", ""), "hold": "hold: no start until I say"}.get(st, "")
+    v["render_start"] = {"asap_after_checks": "as soon as the checks pass (tell me when they do)", "date_after_checks": "not before %s, and only once the checks pass" % get(run, "start.date", ""), "hold": "not yet; hold until I say"}.get(st, "")
     v["region_split_summary"] = "; ".join("%s: %d countries" % (k, len(x)) for k, x in (g("apollo.region_splits", {}) or {}).items())
     v["post_filter_lines"] = "\n".join("- %s: %s" % (p["param"], p["instruction"]) for p in g("apollo.post_filters", []) or [])
     sec = g("targeting.secondary.status")
@@ -1862,7 +1862,7 @@ def default_profile(name, website, pack_id):
             "credit_cap": {"total": 500, "above_cap": "split_by_region_and_ask_each"},
             "mailboxes": {"domain": dom, "only_this_domain": True, "source": "smartlead_at_step_8", "confirm_in_smartlead": True, "check_signature_name_title": True, "shared_across_campaigns": True},
             "senders": "from_mailbox_signatures", "mailbox_gates": [], "per_mailbox_per_day": ed["per_mailbox_per_day"],
-            "timing": {"window": "09:00-17:00", "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "timezone": "segment_region", "mixed_region_timezone": "UTC+01:00", "confirm_timezones_with_rep": True},
+            "timing": {"window": "09:00-18:00", "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "timezone": "segment_region", "mixed_region_timezone": "UTC+01:00", "confirm_timezones_with_rep": True},
             "blackouts": [], "waves": {"enabled": False},
             "start": {"when": "asap_after_checks", "preconditions": [{"check": "mailboxes_ready"}], "never_start_without_rep": True},
             "order": "primary first, then secondaries if accepted",
@@ -2015,7 +2015,8 @@ def cmd_selftest(args):
         check("similar titles default false", g["apollo"]["people_search"]["include_similar_titles"] is False)
         rc = cmd_render(argparse.Namespace(profile=str(pf), local=None, out=None, check=False))
         check("generic B2B SaaS renders", (out / "run-prompt.md").exists() and "Accountancy firms" in (out / "run-prompt.md").read_text(encoding="utf-8"))
-        check("run prompt: engine never starts", "Never start, schedule or attach mailboxes" in (out / "run-prompt.md").read_text(encoding="utf-8"))
+        rp = (out / "run-prompt.md").read_text(encoding="utf-8")
+        check("run prompt: nothing pre-approves the start", "Nothing in this profile pre-approves them" in rp and "then choose Start on the list you show me" in rp and "by hand in Smartlead" not in rp)
     for b in bad:
         print("FAIL " + b)
     if bad:
