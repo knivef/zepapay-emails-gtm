@@ -1,7 +1,7 @@
 {
   "name": "zepapay-icp-builder",
-  "version": "0.1.0",
-  "description": "ZepaPay's ICP Builder: a quick (7 questions) or advanced multiple-choice walkthrough that defines and refines a brand's ideal customer profile and full run brief, saved as an Apollo-ready profile the zepapay-gtm engine can run.",
+  "version": "0.2.0",
+  "description": "ZepaPay's ICP Builder: a quick (7 questions) or advanced multiple-choice walkthrough that defines and refines a brand's ideal customer profile and full run brief, saved as an Apollo-ready profile the zepapay-gtm workflow reads directly. Recommended with zepapay-gtm.",
   "author": {
     "name": "ZepaPay GTM"
   },

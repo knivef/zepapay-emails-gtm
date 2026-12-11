@@ -17,8 +17,10 @@ Fix every `ERROR` and re-run. Warnings are shown, not hidden. Exit codes:
 ## 2. Check the engine's live defaults
 
 Glob `**/zepapay-gtm/rules/defaults.md` under `~/.claude/plugins` (the zepapay-gtm plugin's `rules/defaults.md`, not a file in this repo). If its "Rules
-version" is not 8, say so in one bullet and use the live file's values where they
-differ. Add a snapshot refresh to the next commit.
+version" is not 14, say so in one bullet and use the live file's values where they
+differ. The snapshot (`data/engine-defaults.json`) is part of this plugin, not
+the rep's folder: say it needs a refresh in the ICP builder's repo, and do not
+edit it from a rep's session.
 
 ## 3. Claims and the email skill
 

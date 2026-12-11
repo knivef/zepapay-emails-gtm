@@ -14,21 +14,42 @@ Smartlead or Notion.
 | You get | Where |
 |---|---|
 | `profile.json`: Apollo search filters, people rules, exclusions, segments, messaging, sending plan | `icp-profiles/<brand>/` |
-| `brief.md` (to approve) and `run-prompt.md` (to paste into a zepapay-gtm session) | `icp-profiles/<brand>/` |
+| `brief.md` (to approve) and `run-prompt.md` (for a zepapay-gtm session in another folder or in Claude chat) | `icp-profiles/<brand>/` |
 | A worked example, RampMatch v3 | `icp-profiles/rampmatch/` |
 
 ### Install
 
-In Claude Code, add this repo as a plugin marketplace, then install the plugin:
+It is recommended with the [zepapay-gtm](https://github.com/iam-joey/zepapay-gtm)
+outbound workflow and is listed in its marketplace. In Claude Code, if you
+already have zepapay-gtm:
 
 ```
-/plugin marketplace add /path/to/zepapay-emails-gtm     # a local path, or the remote (owner/repo)
+/plugin marketplace update zepapay-gtm
+/plugin install zepapay-icp-builder@zepapay-gtm
+```
+
+Or straight from this repo:
+
+```
+/plugin marketplace add knivef/zepapay-emails-gtm
 /plugin install zepapay-icp-builder@zepapay-emails-gtm
 ```
+
+In Claude chat or Cowork, upload `dist/icp-builder.skill` under Settings > Skills.
+
+Open Claude in your outbound work folder (the one zepapay-gtm uses). Profiles
+are saved there in `icp-profiles/<brand>/`, and a zepapay-gtm session in the
+same folder runs one when you say "run <Brand>'s ICP".
 
 The skill is `icp-builder`. Sender names, mailbox addresses and test recipients
 go in a git-ignored `local.json` (start from
 `skills/icp-builder/templates/local.example.json`), never in the profile.
+
+Build the upload file again after changing the skill, from the repo's top folder:
+
+```
+(cd skills && zip -q -r -X ../dist/icp-builder.skill icp-builder -x 'icp-builder/evals/*' -x '*.pyc' -x '*__pycache__*' -x '*.DS_Store')
+```
 
 ### Run it
 

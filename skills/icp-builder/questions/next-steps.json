@@ -152,6 +152,28 @@
           "description": "Leaves .gitignore as it is and ends the hand-off. Choose this if the rule lives somewhere else, such as a global gitignore, and you want to fix it yourself. Nothing is committed, and the run prompt is not offered until local.json is ignored."
         }
       ]
+    },
+    {
+      "id": "ns.export_nogit",
+      "header": "Next step",
+      "question": "The profile is saved. What next?",
+      "multi_select": false,
+      "options_source": "static",
+      "used_after": "ICP step 5, the work folder is not a git repo",
+      "options": [
+        {
+          "label": "Run it in zepapay-gtm (Recommended)",
+          "description": "Open a zepapay-gtm session in this same folder and say \"run <Brand>'s ICP\". It reads profile.json, searches with its Apollo filters from step 1 and applies its rules to that run only. This skill stops here: nothing is started, sent or spent."
+        },
+        {
+          "label": "Change something first",
+          "description": "Go back before running it: change an answer, add a promo, fix a sender role or update the website. I rebuild the filters, render the brief and run prompt again and show the checks. The files in this folder are overwritten with the new version."
+        },
+        {
+          "label": "Show the run prompt here",
+          "description": "Prints the run prompt in this chat, for a zepapay-gtm session in another folder or in Claude chat. It shows the filters, the rules for this run only and the sending plan, with placeholders where sender names and mailboxes belong. Nothing changes."
+        }
+      ]
     }
   ]
 }

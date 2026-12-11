@@ -1,6 +1,6 @@
 {
-  "defaults_version": 8,
-  "snapshot_of": "the zepapay-gtm plugin's rules/defaults.md, Rules version 8 (2026-11-18)",
+  "defaults_version": 14,
+  "snapshot_of": "the zepapay-gtm plugin's rules/defaults.md, Rules version 14 (2026-12-08)",
   "categories_1": [
     "CEO",
     "Founder",
@@ -138,9 +138,23 @@
   "per_mailbox_per_day": 25,
   "fixed": [
     "credits need a named yes",
-    "drafts only, never attach, schedule or start",
+    "campaigns load as drafts; attaching confirmed mailboxes, the test email to the rep, the timing and the start each need the rep's yes in the chat, and a start only after the rep asks and then confirms",
     "log every step",
     "claims rules"
   ],
-  "size_bands_note": "Apollo employee bands as the engine uses them, plus 1-10 and the bands above 1000. build-apollo cuts the end bands to the rep's exact min and max and merges 1-10 with 11-49 when the minimum is 10 or below."
+  "size_bands_note": "Apollo employee bands as the engine uses them, plus 1-10 and the bands above 1000. build-apollo cuts the end bands to the rep's exact min and max and merges 1-10 with 11-49 when the minimum is 10 or below.",
+  "sending": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "window": "09:00-18:00",
+    "timezone": "where most of the list's companies are based; ask the rep when it is spread over regions",
+    "minutes_between_emails": 10,
+    "tracking": true,
+    "note": "defaults.md section 8b. The days, hours and timezone are the rep's call on every run; the engine suggests these and applies the rep's answer."
+  }
 }

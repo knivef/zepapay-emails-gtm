@@ -1,7 +1,7 @@
 # RampMatch ICP v3 (approved)
 
 Completeness: 32 of 32 checks pass (ready to run); extras 2 of 2.
-Profile: icp-profiles/rampmatch/profile.json | Pack: Payments and fintech v1 | Engine defaults: v8 | Review by: 2027-01-22
+Profile: icp-profiles/rampmatch/profile.json | Pack: Payments and fintech v1 | Engine defaults: v14 | Review by: 2027-01-22
 
 Rendered from the profile. Change the profile (refine or edit), never this file.
 
@@ -67,11 +67,11 @@ Rendered from the profile. Change the profile (refine or edit), never this file.
 - Senders (roles only; names and addresses are in local.json): sender_1, Head of Partnerships [FILL IN: sender_1 name and mailbox in local.json]; sender_2, Partnerships Lead [FILL IN: sender_2 name and mailbox in local.json]; sender_3, Partnerships Lead [FILL IN: sender_3 name and mailbox in local.json]; sender_4, Partnerships Lead [FILL IN: sender_4 name and mailbox in local.json]
 - Mailbox domain: rampmatch.com only
 - Window: 09:00-21:00 local time, Monday to Friday; mixed campaigns UTC+01:00
-- Start: as soon as the checks pass; tell me when they do. Checks first: every attached mailbox passes the ready check (warmup on, reputation 95 or more, 14 days or more, connects); https://rampmatch.com/partners loads and its form works
-- The engine never starts, schedules or attaches mailboxes. The rep does that by hand in Smartlead. Campaigns are drafts.
+- Start: as soon as the checks pass (tell me when they do). Checks first: every attached mailbox passes the ready check (warmup on, reputation 95 or more, 14 days or more, connects); https://rampmatch.com/partners loads and its form works
+- Campaigns load as drafts. The engine attaches mailboxes, sends the test email to the rep, sets the timing and starts only on the rep's yes in the chat (steps 9 to 12), and starts only after the rep asks and then confirms. Nothing here pre-approves them.
 
 ## RULES FOR THIS RUN ONLY
-These differ from the engine defaults (defaults.md v8). They are never saved to defaults.md or my-rules.md.
+These differ from the engine defaults (defaults.md v14). They are never saved to defaults.md or my-rules.md.
 - PEOPLE: defaults.md section 1, category 1. Default: C-suite, finance, payments, partnerships, product heads and managers. This profile: Partnerships, BD, sales, growth, marketing (replaces the categories). Note: Titles leads.py does not recognise are moved by hand (the zepapay-gtm plugin's find-people.md, section 3).
 - PEOPLE: defaults.md section 1, never contacted. Default: marketing, sales, business development, affiliates, HR, legal, compliance, design, support, junior (analyst, assistant, intern). This profile: HR, legal, compliance, design, support, junior roles (analyst, assistant, intern).
 - PEOPLE: defaults.md section 2, order. Default: finance and payments heads first. This profile: Partnerships, BD, sales, growth, marketing, in that order.
@@ -124,7 +124,7 @@ These differ from the engine defaults (defaults.md v8). They are never saved to 
 | run.real_run / naming | Test run, <List> / TEST / <Brand> / <Segment> | engine defaults section 7 |
 | run.mailboxes | Mailboxes on the brand's domain, listed at the engine's mailbox step | ApeCard ("show me what is available") |
 | run.senders | Each mailbox's own signature (%signature%) | engine write-emails step |
-| run.timing | 09:00-17:00 Mon-Fri in each region's timezone; GMT+1 for mixed campaigns | design; RampMatch v3 brief timezone rule |
+| run.timing | 09:00-18:00 Mon-Fri in each region's timezone; GMT+1 for mixed campaigns | engine defaults.md 8b hours; RampMatch v3 brief timezone rule |
 | run.blackouts / waves | Year-end window applied if the run overlaps; waves default | RampMatch v3 brief |
 | run.start | When mailboxes are ready and any CTA page is live; never without your go | RampMatch v3 brief; engine fixed rules |
 | run.order | Primary first, then secondaries if accepted | ApeCard |

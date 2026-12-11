@@ -61,7 +61,7 @@ Rendered from the profile. Change the profile (refine or edit), never this file.
 - Mailbox domain: {{run.mailboxes.domain}} only
 - Window: {{run.timing.window}} local time, {{v.days_label}}; mixed campaigns {{run.timing.mixed_region_timezone}}
 - Start: {{render_start}}. Checks first: {{render_preconditions}}
-- The engine never starts, schedules or attaches mailboxes. The rep does that by hand in Smartlead. Campaigns are drafts.
+- Campaigns load as drafts. The engine attaches mailboxes, sends the test email to the rep, sets the timing and starts only on the rep's yes in the chat (steps 9 to 12), and starts only after the rep asks and then confirms. Nothing here pre-approves them.
 
 ## RULES FOR THIS RUN ONLY
 These differ from the engine defaults (defaults.md v{{engine_default_version}}). They are never saved to defaults.md or my-rules.md.

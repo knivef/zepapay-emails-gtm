@@ -1192,8 +1192,8 @@
         {
           "opt": "A",
           "label": "Office hours, local (Recommended)",
-          "description": "09:00 to 17:00, Monday to Friday, in each campaign's region timezone, and GMT+1 for a campaign that mixes regions. Emails land in the working day. The engine shows the timezone it proposes for each campaign for your answer.",
-          "sets": "09:00-17:00 Mon-Fri, region tz, mixed UTC+01:00"
+          "description": "09:00 to 18:00, Monday to Friday, in each campaign's region timezone, and GMT+1 for a campaign that mixes regions. The same hours as the engine's own sending default. The engine shows the timezone it proposes for each campaign and waits for your answer.",
+          "sets": "09:00-18:00 Mon-Fri, region tz, mixed UTC+01:00"
         },
         {
           "opt": "B",
@@ -1204,7 +1204,7 @@
         {
           "opt": "C",
           "label": "One timezone for all",
-          "description": "Every campaign sends 09:00 to 17:00, Monday to Friday, in one timezone you name in Other. Simplest to schedule and check, but companies far from that timezone get emails at night and may reply less. Fits a single-region run.",
+          "description": "Every campaign sends 09:00 to 18:00, Monday to Friday, in one timezone you name in Other. Simplest to schedule and check, but companies far from that timezone get emails at night and may reply less. Fits a single-region run.",
           "sets": "fixed tz"
         }
       ]
@@ -1227,13 +1227,13 @@
         {
           "opt": "A",
           "label": "When checks pass (Recommended)",
-          "description": "As soon as every attached mailbox is ready and any CTA page is live with a working form. The engine shows both results, then you start by hand in Smartlead: it never starts, schedules or attaches anything itself.",
+          "description": "As soon as every attached mailbox is ready and any CTA page is live with a working form. The engine shows both results; it starts only when you ask for it in the chat and then choose Start on the list it shows. Nothing here pre-approves a start.",
           "sets": "start=asap_after_checks"
         },
         {
           "opt": "B",
           "label": "On a set date",
-          "description": "Not before a date you give in Other, and only once the same checks pass. Useful for a product launch or after a holiday. The engine never starts a campaign itself: it reports the checks on that date, and you start by hand in Smartlead.",
+          "description": "Not before a date you give in Other, and only once the same checks pass. Useful for a product launch or after a holiday. On that date the engine reports the checks; it starts only when you ask in the chat and then choose Start on its list.",
           "sets": "start=date"
         },
         {

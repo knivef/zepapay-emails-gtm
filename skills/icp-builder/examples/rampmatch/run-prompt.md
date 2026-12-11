@@ -74,9 +74,9 @@ SENDING
 - The mailboxes are shared by all the campaigns. Work out the daily load per mailbox across every campaign together, not per campaign.
 - Order: none.
 - Timing: 09:00-21:00 in each campaign's own region timezone, Monday to Friday. Where a campaign mixes regions, use UTC+01:00. Show me the timezone you propose for each campaign and wait for my answer.
-- Test emails go to [FILL IN: test recipients from local.json].
-- Never start, schedule or attach mailboxes; I do that by hand in Smartlead. Before I do, check and show me: every attached mailbox passes the ready check (warmup on, reputation 95 or more, 14 days or more, connects); https://rampmatch.com/partners loads and its form works. If one fails, tell me.
-- Start (by me, by hand): as soon as the checks pass; tell me when they do.
+- Test emails go to my own address only, as the engine's rules say. I forward them to [FILL IN: test recipients from local.json] myself.
+- Attaching the mailboxes I confirm, the test email, the timing and the start (steps 9 to 12) each need my yes in the chat. Nothing in this profile pre-approves them. Before you attach, check and show me: every attached mailbox passes the ready check (warmup on, reputation 95 or more, 14 days or more, connects); https://rampmatch.com/partners loads and its form works. If one fails, tell me.
+- Start: only when I ask for it in the chat and then choose Start on the list you show me. Earliest: as soon as the checks pass (tell me when they do).
 
 APOLLO FILTERS (from the profile; use as written, except the untested ones listed at the end)
 Company search: {
